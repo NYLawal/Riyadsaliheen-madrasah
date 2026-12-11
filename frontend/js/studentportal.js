@@ -21,10 +21,62 @@ const termAveragePercent = document.getElementById("avgpercent")
 const tableReport = document.getElementById("table-report")
 const thirdTermReportTable = document.getElementById("table-report-thirdterm")
 
-const attendanceTableHeadRow = document.getElementById("stdattendance-tblheadrow")
-const attendanceTableBodyRow = document.getElementById("stdattendance-tblbodyrow")
+const token = localStorage.getItem('access_token');
+const getAuthToken = () => localStorage.getItem('access_token');
 
-const token = localStorage.getItem('access_token')
+// check if user is logged in
+const checkUserAuthentication = async () => {
+    const currentToken = getAuthToken();
+
+    if (!currentToken) {
+        // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
+        window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+        return false;
+    }
+
+    try {
+        await axios.get(`${baseUrl}/user/checkStatus`);
+        return true;
+
+    } catch (error) {
+        console.log(error);
+
+        if (error.response && (
+            error.response.status === 401 ||
+            error.response.status === 403
+        )) {
+            localStorage.removeItem("access_token");
+            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
+            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Authentication Check Failed",
+                text: "Unable to verify your login. Please try again."
+            });
+        }
+
+        return false;
+    }
+};
+
+axios.interceptors.request.use(
+    (config) => {
+        const currentToken = getAuthToken();
+
+        if (currentToken) {
+            config.headers = config.headers || {};
+            config.headers.Authorization = `Bearer ${currentToken}`;
+        }
+
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
+document.addEventListener("DOMContentLoaded", async () => {
+    await checkUserAuthentication();
+});
 
 //display sidebar
 toggler.addEventListener("click", (e) => {
@@ -268,6 +320,7 @@ const reportCardPresent = document.getElementById("detail-present")
 const reportCardAbsent = document.getElementById("detail-absent")
 const reportCardMaxAttendance = document.getElementById("detail-maxattendance")
 const reportCardClassNumber = document.getElementById("detail-classnumber")
+const reportCardPosition = document.getElementById("detail-position")
 const reportCardTeacherComment = document.getElementById("detail-tcomment")
 const reportCardAmeedComment = document.getElementById("detail-ameedcomment")
 const reportCardTeacherSignature = document.getElementById("detail-tsignature")
@@ -318,6 +371,7 @@ generateResultBtn.addEventListener("click", (e) => {
     }
     else {
         downloadScores(admNo, termName, sessionName)
+        console.log(admNo)
     }
 });
 
@@ -363,12 +417,17 @@ downloadbtn.addEventListener("click", (e) => {
 //         });
 //     }
 //     downloadPDF()
-   
+
 // });
 
 // view student result
+
 const downloadScores = (admNo, term, session) => {
     let errorMsg;
+    console.log("here")
+
+    console.log(admNo)
+
     axios
         .get(`${baseUrl}/scores/viewScores/?admNo=${admNo}&termName=${term}&sessionName=${session}`,
             {
@@ -392,7 +451,10 @@ const downloadScores = (admNo, term, session) => {
             reportCardSession.innerText = response.data.sessionName
             reportCardTerm.innerText = response.data.termName
             reportCardClassNumber.innerText = response.data.noInClass
+            reportCardPosition.innerText = response.data.stdPosition
             reportCardMaxAttendance.innerText = response.data.maxAttendance
+            reportCardPresent.innerText = response.data.timesPresent
+            reportCardAbsent.innerText = response.data.timesAbsent
             reportCardTeacherComment.innerText = response.data.comment
             reportCardAmeedComment.innerText = response.data.ameedComment
             reportCardNextTermBegins.innerText = response.data.nextTermDate
@@ -405,20 +467,16 @@ const downloadScores = (admNo, term, session) => {
             reportCardTeacherSignature.innerHTML = `<img crossorigin="anonymous" src= "${response.data.teacherSignature}?t= + ${timestamp}" alt="teacher signature" width="60">`
             reportCardPrincipalSignature.innerHTML = `<img crossorigin="anonymous" src= "${response.data.principalSign}?t= + ${timestamp}" alt="principal signature" width="60">`
             reportCardProprietorSignature.innerHTML = `<img crossorigin="anonymous" src= "${response.data.proprietorSign}?t= + ${timestamp}" alt="proprietor signature" width="60">`
-    
-            function calculateAttendance() {
-                let maxAttendance = response.data.maxAttendance;
-                let timesPresent = 0;
-                let timesAbsent = 0;
-                for (let i = 0; i < response.data.attendance.length; i++) {
-                    if (response.data.attendance[i].presence == 'yes') {
-                        timesPresent = timesPresent + 1
-                    }
-                } reportCardMaxAttendance.innerText = maxAttendance
-                reportCardAbsent.innerText = maxAttendance - timesPresent
-                reportCardPresent.innerText = timesPresent
+
+            if (!response.data.timesPresent) {
+                reportCardPresent.innerText = "N/A"
             }
-            calculateAttendance()
+            if (!response.data.timesAbsent) {
+                reportCardAbsent.innerText = "N/A"
+            }
+            if (!response.data.stdPosition) {
+                reportCardPosition.innerText = "N/A"
+            }
 
             // append student scores to report sheet
             for (let i = 0; i < response.data.report.length; i++) {
@@ -443,8 +501,6 @@ const downloadScores = (admNo, term, session) => {
                 tblrow.appendChild(tblremark)
                 dwnresultBody.appendChild(tblrow)
                 if (response.data.termName == 'third') {
-                    // firstSecondTermTbl.style.display = "none";
-                    // thirdTermTbl.style.display = "block";
                     let ttblrow = document.createElement("tr")
                     let tblserialno = document.createElement("th")
                     let tblsubject = document.createElement("td")
@@ -481,7 +537,7 @@ const downloadScores = (admNo, term, session) => {
                     else if (tblcumaverage.innerText >= 0 && tblcumaverage.innerText < 50) {
                         tblremark.innerText = "راسب"
                     }
-                    // tblremark.innerText = response.data.result[i].remark 
+
                     ttblrow.appendChild(tblserialno)
                     ttblrow.appendChild(tblsubject)
                     ttblrow.appendChild(tbltestscore)
@@ -614,7 +670,7 @@ const viewBill = (admNo) => {
             billingViewClassName.innerText = response.data.astudentbill.classname
             billingViewSession.innerText = response.data.astudentbill.session
             billingViewTerm.innerText = response.data.astudentbill.term
-           console.log(response.data.astudentbill.session)
+            console.log(response.data.astudentbill.session)
             console.log(response.data.astudentbill.term)
             billingViewLastPayment.value = response.data.astudentbill.lastpaymentmade
             billingViewBalanceDue.value = response.data.astudentbill.balancedue
@@ -747,11 +803,11 @@ billingViewGenerateBtn.addEventListener("click", (e) => {
 
 // LOGOUT ********************************************************************
 // ***************************************************************************
+const logoutLink = document.getElementById("logout");
 
-const logoutLink= document.getElementById("logout")
 logoutLink.addEventListener("click", (e) => {
-    e.preventDefault(); 
-    localStorage.clear()
+    e.preventDefault();
+    localStorage.removeItem("access_token");
     window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
     // window.location.href = "http://127.0.0.1:5500/RiyadNew/index.html"
 });

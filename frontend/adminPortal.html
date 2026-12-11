@@ -197,8 +197,18 @@
             <a href="#" id="resultsheet">Download Student Report</a>
         </ul>
         <ul class="list-unstyled components components2">
+          <!-- Set Details with two options -->
           <li>
-            <a href="#" id="setclassdetails">Set Report Card Details</a>
+            <a href="" data-bs-toggle="collapse" aria-expanded="false" role="button" class="dropdown-toggle"
+              data-bs-target="#setDetailsSubmenu" aria-controls="setDetailsSubmenu">Set Details</a>
+            <ul class="collapse list-unstyled" id="setDetailsSubmenu">
+              <li>
+                <a href="#" id="setcarddetails">Report Card</a>
+              </li>
+              <li>
+                <a href="#" id="attendancetrackerbtn">Attendance Tracker</a>
+              </li>
+            </ul>
           </li>
           <li class="">
             <a href="" data-bs-toggle="collapse" aria-expanded="false" role="button" class="dropdown-toggle"
@@ -211,7 +221,7 @@
                 <a href="#" id="deletescores">Term Scores</a>
               </li>
             </ul>
-          </li> 
+          </li>
           <li>
             <a href="#" id="changeclass">Change Students Class</a>
           </li>
@@ -287,7 +297,12 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="awwal mutawasith">awwal mutawasith</option>
+                  <option value="thaani mutawasith">thaani mutawasith</option>
+                  <option value="thaalith mutawasith">thaalith mutawasith</option>
+                  <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                  <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                  <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -354,7 +369,12 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="awwal mutawasith">awwal mutawasith</option>
+                  <option value="thaani mutawasith">thaani mutawasith</option>
+                  <option value="thaalith mutawasith">thaalith mutawasith</option>
+                  <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                  <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                  <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -395,15 +415,6 @@
                   <option value="barnamij">Barnamij</option>
                 </select>
               </div>
-              <!-- <div class="question">
-        <p>Privacy Policy<span class="required">*</span></p>
-        <div class="question-answer checkbox-item">
-          <div>
-            <input type="checkbox" value="none" id="check_1" name="check" required/>
-            <label for="check_1" class="check"><span>I agree to the <a href="">code of conduct</a></span></label>
-          </div>
-        </div>
-      </div> -->
               <div class="btn-block">
                 <button type="submit" href="/" id="send-btn">Send</button>
               </div>
@@ -437,14 +448,12 @@
                   <div class="row gy-2 overflow-hidden">
                     <div class="col-12">
                       <label for="addclass-classname" class="form-label">Class Name</label>
-                      <input type="text" class="form-control" name="" id="addclass-classname"
-                        placeholder="" required>
+                      <input type="text" class="form-control" name="" id="addclass-classname" placeholder="" required>
                     </div>
                     <div class="col-12">
                       <label for="addclass-programme" class="form-label">Pogramme</label>
-                      <input type="text" class="form-control" name="" id="addclass-programme"
-                        placeholder="" required>
-                    </div>                  
+                      <input type="text" class="form-control" name="" id="addclass-programme" placeholder="" required>
+                    </div>
                     <div class="col-12 submitbtn-div">
                       <div class="d-grid my-3 mt-4">
                         <button class="btn btn-lg" type="submit" id="submitaddclass-btn">Add Class</button>
@@ -485,7 +494,7 @@
                   <p id="staff-number"></p>
                 </div>
                 <!-- </div> -->
-                <div class="table-responsive overflow-auto mb-3" style="height: 300px;"> 
+                <div class="table-responsive overflow-auto mb-3" style="height: 300px;">
                   <table class="table table-dark bsb-table-xl text-nowrap align-middle" id="viewstaff-table">
                     <thead id="thheading">
                       <tr id="tclass">
@@ -536,7 +545,7 @@
                 <h4 class="mb-2">View Students</h4>
                 <div class="item mb-4">
                   <select id="viewstudent-select">
-                    <!-- <option value="all">All</option> -->
+                    <option value="all">Weekend</option>
                     <option value="bycriteria">By Search</option>
                   </select>
                 </div>
@@ -712,7 +721,9 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                  <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                  <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -785,7 +796,9 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                  <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                  <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -862,9 +875,12 @@
                   </a>
                 </div>
                 <h3 class="fs-6 fw-normal text-secondary mb-3" id="" style="text-align: justify;">By
-                  submitting this form, you're confirming that you want to change status of the student whose admission number appears below.
+                  submitting this form, you're confirming that you want to change status of the student whose admission
+                  number appears below.
                 </h3>
-                <h3 class="fs-6 fw-normal green-text mb-4" id="" style="text-align: justify">If he/she is no longer a student of your school, choose the appropriate reason in the dropdown below before clicking the submit button.
+                <h3 class="fs-6 fw-normal green-text mb-4" id="" style="text-align: justify">If he/she is no longer a
+                  student of your school, choose the appropriate reason in the dropdown below before clicking the submit
+                  button.
                 </h3>
                 <form action="#!">
                   <div class="row gy-2 overflow-hidden">
@@ -942,7 +958,9 @@
                           <option value="awwal idaadiy">awwal idaadiy</option>
                           <option value="thaani idaadiy">thaani idaadiy</option>
                           <option value="thaalith idaadiy">thaalith idaadiy</option>
-                          <option value="mutawasith">mutawasith</option>
+                          <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                          <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                          <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                         </select>
                       </div>
                     </div>
@@ -968,7 +986,7 @@
                 <div>
                   <label for="subjectstable" class="form-label mb-0"> Class Subjects</label>
                   <table class="table mt-2 text-center table-dark" id="subjectstable">
-                    <tbody id="subjectsviewtblbody">   
+                    <tbody id="subjectsviewtblbody">
                     </tbody>
                   </table>
                 </div>
@@ -1015,7 +1033,9 @@
                           <option value="awwal idaadiy">awwal idaadiy</option>
                           <option value="thaani idaadiy">thaani idaadiy</option>
                           <option value="thaalith idaadiy">thaalith idaadiy</option>
-                          <option value="mutawasith">mutawasith</option>
+                          <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                          <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                          <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                         </select>
                       </div>
                     </div>
@@ -1063,7 +1083,7 @@
                           <option value="السيرة">السيرة</option>
                           <option value="درس من القرآن">درس من القرآن</option>
                           <option value="القراءة والكتابة">القراءة والكتابة</option>
-                          <option value="لدرس العام">الدرس العام</option>
+                          <option value="الدرس العام">الدرس العام</option>
                           <option value="قراءة القرآن">قراءة القرآن</option>
                           <option value="Other">Other</option>
                         </select>
@@ -1142,7 +1162,9 @@
                         <option value="awwal idaadiy">awwal idaadiy</option>
                         <option value="thaani idaadiy">thaani idaadiy</option>
                         <option value="thaalith idaadiy">thaalith idaadiy</option>
-                        <option value="mutawasith">mutawasith</option>
+                        <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                        <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                        <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                       </select>
                     </div>
                     <div class="col-6 submitbtn-div">
@@ -1198,7 +1220,7 @@
                 <div>
                   <label for="classestable" class="form-label mb-0"> Assigned Classes </label>
                   <table class="table mt-2 text-center table-light" id="classestable">
-                    <tbody id="assignedclasses-tblbody">   
+                    <tbody id="assignedclasses-tblbody">
                     </tbody>
                   </table>
                 </div>
@@ -1269,7 +1291,8 @@
                     <img src="../images/logo2.png" alt="Logo" width="50" height="50">
                   </a>
                 </div>
-                <h2 class="fs-6 fw-normal text-center text-secondary mb-4" id="staffedit-h2">You are about to promote or demote students. Type in or select inputs for each field as appropriate.</h2>
+                <h2 class="fs-6 fw-normal text-center text-secondary mb-4" id="staffedit-h2">You are about to promote or
+                  demote students. Type in or select inputs for each field as appropriate.</h2>
                 <form action="#!">
                   <div class="row gy-2 overflow-hidden">
                     <div class="col-12">
@@ -1284,10 +1307,12 @@
                       </div>
                       <div class="col-12 mt-2">
                         <div class="">
-                          <label for="promotestudents-choiceselect" class="form-label">Students to Promote/Demote</label>
+                          <label for="promotestudents-choiceselect" class="form-label">Students to
+                            Promote/Demote</label>
                           <select name="" id="promotestudents-choiceselect">
                             <option value="all">All</option>
                             <option value="one">One</option>
+                            <option value="merit">On Merit</option>
                           </select>
                         </div>
                         <div class="col-12 mt-2">
@@ -1300,17 +1325,21 @@
                         </div>
                         <div class="col-12 mt-2">
                           <div class="">
-                            <label for="promotestudents-minscore" class="form-label" id="promotestudents-minscorelabel">What's the minimum score for
+                            <label for="promotestudents-minscore" class="form-label"
+                              id="promotestudents-minscorelabel">What's the minimum score for
                               promotion?</label>
                             <input type="number" id="promotestudents-minscore" placeholder="type in the minimum score">
                           </div>
                         </div>
                         <div class="col-12 mt-2">
                           <div class="">
-                            <label for="sessiontopromote" class="form-label" id="promotestudents-sessionlabel">Session</label>
+                            <label for="sessiontopromote" class="form-label" id="promotestudents-sessionlabel">Session
+                              (which you're promoting from)</label>
                             <select name="" id="promotestudents-sessionselect">
                               <option value="2023/2024">2023/2024</option>
                               <option value="2024/2025">2024/2025</option>
+                              <option value="2025/2026">2025/2026</option>
+                              <option value="2026/2027">2026/2027</option>
                             </select>
                           </div>
                         </div>
@@ -1365,6 +1394,7 @@
       </div>
     </section>
 
+
     <!-- scores report form -->
     <section class="bg-light pt-3 pb-5 reportscores-form" id="reportscores-form">
       <div class="container" style="position:relative">
@@ -1407,6 +1437,8 @@
                       <select style="background-color: white" id="session-forreport">
                         <option value="2023/2024">2023/2024</option>
                         <option value="2024/2025">2024/2025</option>
+                        <option value="2025/2026">2025/2026</option>
+                        <option value="2026/2027">2026/2027</option>
                       </select>
                     </div>
                   </div>
@@ -1548,7 +1580,9 @@
                           <option value="awwal idaadiy">awwal idaadiy</option>
                           <option value="thaani idaadiy">thaani idaadiy</option>
                           <option value="thaalith idaadiy">thaalith idaadiy</option>
-                          <option value="mutawasith">mutawasith</option>
+                          <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                          <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                          <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                         </select>
                       </div>
                     </div>
@@ -1583,6 +1617,8 @@
                         <select style="background-color: white" id="session-forclassreport">
                           <option value="2023/2024">2023/2024</option>
                           <option value="2024/2025">2024/2025</option>
+                          <option value="2025/2026">2025/2026</option>
+                          <option value="2026/2027">2026/2027</option>
                         </select>
                       </div>
                     </div>
@@ -1608,6 +1644,28 @@
                   </div>
                 </form>
                 <div>
+                  <div class="card border-info mb-3" id="class-attendance-summary-card" style="display: none;">
+                    <div class="card-body">
+                      <h5 class="card-title">Class Attendance Summary</h5>
+
+                      <p class="mb-1">
+                        <strong>Expected Attendance Days:</strong>
+                        <span id="classreport-expected-days"></span>
+                      </p>
+
+                      <p class="mb-1">
+                        <strong>Recorded Attendance Days:</strong>
+                        <span id="classreport-recorded-days"></span>
+                      </p>
+
+                      <p class="mb-2">
+                        <strong>Attendance Completion:</strong>
+                        <span id="classreport-completion"></span>
+                      </p>
+
+                      <div id="classreport-attendance-message"></div>
+                    </div>
+                  </div>
                   <p id="student-number" class="mt-2 mb-2"></p>
                 </div>
                 <div class="table-responsive">
@@ -1618,20 +1676,6 @@
                       </tr>
                     </thead>
                     <tbody id="classreport-tblbody"></tbody>
-                  </table>
-                </div>
-                <div>
-                  <p id="attendance-label" class="mt-4 mb-2 green-text">Term Attendance</p>
-                </div>
-                <div class="table-responsive">
-                  <table class="table table-light table-striped bsb-table-xl text-nowrap align-middle text-center"
-                    id="">
-                    <thead id="classattendance-tblhead">
-                      <tr id="classattendance-tblheadrow">
-                      </tr>
-                    </thead>
-                    <tbody id="classattendance-tblbody">
-                    </tbody>
                   </table>
                 </div>
               </div>
@@ -1648,7 +1692,8 @@
           <div class="col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-8">
             <h3 class="mb-3 display-5 text-center">Attendance Report</h3>
             <p class="text-secondary mb-1 text-center">
-              You can view attendance report for weeks where students attendance have been recorded. You can as well delete attendance for the past term.
+              You can view attendance report for weeks where students attendance have been recorded. You can as well
+              delete attendance for the past term.
             </p>
             <hr class="w-50 mx-auto mb-3 mb-xl-9 border-dark-subtle" />
           </div>
@@ -1678,7 +1723,9 @@
                           <option value="awwal idaadiy">awwal idaadiy</option>
                           <option value="thaani idaadiy">thaani idaadiy</option>
                           <option value="thaalith idaadiy">thaalith idaadiy</option>
-                          <option value="mutawasith">mutawasith</option>
+                          <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                          <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                          <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                         </select>
                       </div>
                     </div>
@@ -1713,6 +1760,8 @@
                         <select style="background-color: white" id="session-forwklyattendancereport">
                           <option value="2023/2024">2023/2024</option>
                           <option value="2024/2025">2024/2025</option>
+                          <option value="2025/2026">2025/2026</option>
+                          <option value="2026/2027">2026/2027</option>
                         </select>
                       </div>
                     </div>
@@ -1735,10 +1784,51 @@
                 <div>
                   <p id="student-number" class="mt-2 mb-2"></p>
                 </div>
+                <div class="card mb-3" id="attendance-summary-card" style="display:none;">
+                  <div class="card-body">
+                    <h5 class="card-title mb-3">Attendance Summary</h5>
+
+                    <div class="row">
+                      <div class="col-md-3 mb-2">
+                        <strong>Students in Attendance</strong><br>
+                        <span id="attendance-student-count">0</span>
+                      </div>
+
+                      <div class="col-md-3 mb-2">
+                        <strong>Expected Days</strong><br>
+                        <span id="attendance-expected-days">0</span>
+                      </div>
+
+                      <div class="col-md-3 mb-2">
+                        <strong>Recorded Days</strong><br>
+                        <span id="attendance-recorded-days">0</span>
+                      </div>
+
+                      <div class="col-md-3 mb-2">
+                        <strong>Completion</strong><br>
+                        <span id="attendance-completion">0%</span>
+                      </div>
+                    </div>
+                    <hr>
+                    <h6>Missing Attendance Dates</h6>
+
+                    <div id="attendance-missing-dates" style="
+        max-height:180px;
+        overflow-y:auto;
+        border:1px solid #ddd;
+        border-radius:5px;
+        padding:10px;
+        background:#f8f9fa;
+      ">
+                      None
+                    </div>
+                  </div>
+                </div>
                 <div>
                   <p id="wklyattendance-label" class="mt-4 mb-2 green-text">Weekly Attendance</p>
                 </div>
-                <div class="table-responsive overflow-auto" style="height: 400px; display: none;" id="wklyattendancereport-table">
+                <div class="table-responsive overflow-auto" style="height: 400px; display: none;"
+                  id="wklyattendancereport-table">
                   <table class="table table-light bsb-table-xl text-nowrap align-middle text-center">
                     <thead id="wklyattendance-tblhead">
                     </thead>
@@ -1762,7 +1852,7 @@
               style="background-color: #d0f1c1; box-shadow: none">
               <div class="row justify-content-center mb-3 mt-2">
                 <div class="text-center">
-                  <p>Input/select the details below for your child/ward and click the button to populate the result
+                  <p>Input/select the details below for the student and click the button to populate the result
                     sheet.</p>
                 </div>
                 <div class="col-12 col-md-4">
@@ -1788,6 +1878,8 @@
                     <select style="background-color: white" id="resultsheet-session">
                       <option value="2023/2024">2023/2024</option>
                       <option value="2024/2025">2024/2025</option>
+                      <option value="2025/2026">2025/2026</option>
+                      <option value="2026/2027">2026/2027</option>
                     </select>
                   </div>
                 </div>
@@ -1895,13 +1987,14 @@
               </div>
               <div class="signaturesndremarks mt-3">
                 <div class="displayflex-col">
-                  <p class="detail-left" id="tcomment">Class Teacher's Comment: <span class="detail-right"> تعليق مدرس الفصل</span>
+                  <p class="detail-left" id="tcomment">Class Teacher's Comment: <span class="detail-right"> تعليق مدرس
+                      الفصل</span>
                   </p>
                   <p class="detail-left-span" id="detail-tcomment"></p>
                 </div>
                 <div>
-                <p class="detail-left teacher-sign">Class Teacher's Signature: <span class="detail-left-span"
-                    id="detail-tsignature"></span><span class="detail-right"> توقيع مدرس الفصل</span></p>
+                  <p class="detail-left teacher-sign">Class Teacher's Signature: <span class="detail-left-span"
+                      id="detail-tsignature"></span><span class="detail-right"> توقيع مدرس الفصل</span></p>
                 </div>
                 <div class="displayflex-col">
                   <p class="detail-left">Principal's Remark: <span class="detail-right"> ملاحظة العميد</span></p>
@@ -1911,13 +2004,15 @@
                     id="detail-nexttermdate"></span><span class="detail-right"> بداية فترة الجديدة</span></p>
                 <div class="pndpsignatures">
                   <div class="">
-                    <p class="detail-left psign"><span class="detail-left-span signature-box" id="detail-principalsign"></span><span
-                        class="detail-right"></span><span class="detail-right"> توقيع العميد مع
+                    <p class="detail-left psign"><span class="detail-left-span signature-box"
+                        id="detail-principalsign"></span><span class="detail-right"></span><span class="detail-right">
+                        توقيع العميد مع
                         التاريخ</span>Principal's Signature: </p>
                   </div>
                   <div class="">
-                    <p class="detail-left psign"><span class="detail-left-span signature-box" id="detail-proprietorsign"></span><span
-                        class="detail-right"></span><span class="detail-right"> توقيع المدير مع
+                    <p class="detail-left psign"><span class="detail-left-span signature-box"
+                        id="detail-proprietorsign"></span><span class="detail-right"></span><span class="detail-right">
+                        توقيع المدير مع
                         التاريخ</span>Proprietor's Signature: </p>
                   </div>
                 </div>
@@ -1965,7 +2060,7 @@
                     <div class="col-12 col-md-3">
                       <label for="admno-fordeletescores" class="form-label">Admission Number <span
                           class="text-danger">*</span></label>
-                          <input type="text" class="form-control" name="" id="admno-fordeletescores">
+                      <input type="text" class="form-control" name="" id="admno-fordeletescores">
                     </div>
                     <div class="col-12 col-md-3">
                       <label for="programme-fordeletescores" class="form-label">Programme <span
@@ -1998,6 +2093,8 @@
                         <select style="background-color: white" id="session-fordeletescores">
                           <option value="2023/2024">2023/2024</option>
                           <option value="2024/2025">2024/2025</option>
+                          <option value="2025/2026">2025/2026</option>
+                          <option value="2026/2027">2026/2027</option>
                         </select>
                       </div>
                     </div>
@@ -2024,7 +2121,6 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="testbox col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-6">
-            <!-- <form action="http://localhost:5000/api/v1/class/addDetails" method="post" enctype="multipart/form-data" id="form-classdetails">  -->
             <form action="" method="post" enctype="" id="form-classdetails">
               <div class="setdetails-instruction green-text">
                 <p>Please note that you can only input max attendance and date next term begins at once. Each signature
@@ -2049,8 +2145,25 @@
                   <option value="barnamij">Barnamij</option>
                 </select>
               </div>
+              <div>
+                <p class="mb-0">Session</p>
+                <select class="mt-0" name="carddetailsSession" id="selectsession-forreportcard">
+                  <!-- <option value="2023/2024">2023/2024</option> -->
+                  <!-- <option value="2024/2025">2024/2025</option> -->
+                  <!-- <option value="2025/2026">2025/2026</option> -->
+                  <option value="2026/2027">2026/2027</option>
+                </select>
+              </div>
+              <div>
+                <p class="mb-0">Term (The term you're setting details for)</p>
+                <select class="mt-0" name="carddetailsTerm" id="selectterm-forreportcard">
+                  <option value="first">First</option>
+                  <option value="second">Second</option>
+                  <option value="third">Third</option>
+                </select>
+              </div>
               <div class="item">
-                <label class="form-label" for="maxattendance">Maximum attendance for this term</label>
+                <label class="form-label" for="maxattendance">Maximum attendance for the term</label>
                 <input type="number" id="maxAttendance" name="maxAttendance" placeholder="input a number" min="1"
                   class="form-control" />
               </div>
@@ -2084,6 +2197,7 @@
       </div>
     </section>
 
+
     <!-- Delete a student -->
     <section class="py-5 py-md-3 mb-5" id="deletestudent-form">
       <div class="container">
@@ -2108,9 +2222,9 @@
                     <div class="col-12 col-md-6">
                       <label for="admno-fordeletestudent" class="form-label">Admission Number <span
                           class="text-danger">*</span></label>
-                          <input type="text" class="form-control" name="" id="admno-fordeletestudent">
+                      <input type="text" class="form-control" name="" id="admno-fordeletestudent">
                     </div>
-                    <div class="col"></div> 
+                    <div class="col"></div>
                   </div>
                   <div class="row">
                     <div class="col"></div>
@@ -2129,14 +2243,14 @@
       </div>
     </section>
 
-     <!-- Change Class for some students -->
-     <section class="py-5 py-md-3 mt-5 mb-5" id="changeclass-form">
+    <!-- Change Class for some students -->
+    <section class="py-5 py-md-3 mt-5 mb-5" id="changeclass-form">
       <div class="container">
         <div class="row justify-content-md-center">
           <div class="col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-8">
             <h4 class="mb-3 display-5 text-center">Change Students' Class</h4>
             <p class="text-secondary mb-1 text-center">
-             Ensure you pick the correct classes and programme before clicking each button as applicable.
+              Ensure you pick the correct classes and programme before clicking each button as applicable.
             </p>
             <hr class="w-50 mx-auto mb-3 mb-xl-9 border-dark-subtle" />
           </div>
@@ -2165,7 +2279,9 @@
                           <option value="awwal idaadiy">awwal idaadiy</option>
                           <option value="thaani idaadiy">thaani idaadiy</option>
                           <option value="thaalith idaadiy">thaalith idaadiy</option>
-                          <option value="mutawasith">mutawasith</option>
+                          <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                          <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                          <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                         </select>
                       </div>
                     </div>
@@ -2197,10 +2313,12 @@
                           <option value="awwal idaadiy">awwal idaadiy</option>
                           <option value="thaani idaadiy">thaani idaadiy</option>
                           <option value="thaalith idaadiy">thaalith idaadiy</option>
-                          <option value="mutawasith">mutawasith</option>
+                          <option value="al-awwal a-thaanawiy">al-awwal a-thaanawiy</option>
+                          <option value="a-thaani a-thaanawiy">a-thaani a-thaanawiy</option>
+                          <option value="a-thaalith a-thaanawiy">a-thaalith a-thaanawiy</option>
                         </select>
                       </div>
-                    </div>                     
+                    </div>
                   </div>
                 </form>
                 <div class="table-responsive">
@@ -2221,18 +2339,201 @@
                   <div class="col"></div>
                   <div class="col-12 col-md-4 btn-block">
                     <button type="button" id="viewstdsforclasschange-btn" href="/">
-                    View Students
+                      View Students
                     </button>
                   </div>
                   <div class="col-12 col-md-4 btn-block">
                     <button type="button" id="changestdsclass-btn" href="/">
-                    Change Class
+                      Change Class
                     </button>
                   </div>
                   <div class="col"></div>
                 </div>
               </div>
 
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Attendance Tracker Configuration -->
+    <section class="py-5 py-md-3 mt-5 mb-5" id="attendance-config-form">
+      <div class="container">
+        <div class="row justify-content-md-center">
+          <div class="col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-8">
+            <h3 class="mb-3 display-5 text-center">Attendance Configuration</h3>
+            <p class="text-secondary mb-1 text-center">
+              Configure attendance settings for the selected programme and classes.
+              This determines which programmes are active and how reminders operate
+              during the term.
+            </p>
+            <hr class="w-50 mx-auto mb-3 mb-xl-9 border-dark-subtle" />
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9 col-xl-9">
+            <div class="card widget-card border-light">
+              <div class="card-body p-4" style="box-shadow: 0 0 10px 0 #c9cac9;">
+                <button type="button" class="btn-close closebtn-icon" id="attendance-config-close"
+                  aria-label="Close"></button>
+
+                <form class="py-3 px-md-4 px-2" id="attendance-config" style="box-shadow: none">
+                  <!-- SESSION / TERM -->
+                  <div class="row gy-4 gy-xl-5 mb-2">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Session <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <select id="session-config" style="background-color:white">
+                          <!-- <option value="2025/2026">2025/2026</option> -->
+                          <option value="2026/2027">2026/2027</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Term <span class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <select id="term-config" style="background-color:white">
+                          <option value="first">First</option>
+                          <option value="second">Second</option>
+                          <option value="third">Third</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- TERM DATES -->
+                  <div class="row gy-4 gy-xl-5 mt-1 mb-2">
+                    <div class="item col-12 col-md-6">
+                      <p>Term Start Date</p>
+                      <input type="date" name="bdate" id="startdate-inputfield" required>
+                      <i class="fas fa-calendar-alt" id="startdatepick-icon"></i>
+                    </div>
+                    <div class="item col-12 col-md-6">
+                      <p>Term End Date</p>
+                      <input type="date" name="bdate" id="enddate-inputfield">
+                      <i class="fas fa-calendar-alt" id="enddatepick-icon"></i>
+                    </div>
+                  </div>
+                  <!-- PROGRAMME / CLASS -->
+                  <p class="text-secondary">
+                    Select the programme, classes change accordingly.
+                  </p>
+                  <div class="row gy-4 gy-xl-5 mb-2">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Programme <span class="text-danger">*</span></label>
+                      <select name="" id="attdtracker-programmeselect">
+                        <option value="children madrasah">Children Madrasah</option>
+                        <option value="adult madrasah">Adult Madrasah</option>
+                        <option value="female madrasah">Female Madrasah</option>
+                        <option value="barnamij">Barnamij</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Class <span class="text-danger">*</span></label>
+                      <select id="addtracker-classelect" multiple>
+                        <option value="tamhidi">tamhidi</option>
+                        <option value="hadoonah">hadoonah</option>
+                        <option value="rawdoh">rawdoh</option>
+                        <option value="awwal ibtidaahiy">awwal ibtidaahiy</option>
+                        <option value="thaani ibtidaahiy">thaani ibtidaahiy</option>
+                        <option value="thaalith ibtidaahiy">thaalith ibtidaahiy</option>
+                        <option value="raabi ibtidaahiy">raabi ibtidaahiy</option>
+                        <option value="khaamis ibtidaahiy">khaamis ibtidaahiy</option>
+                        <option value="awwal idaadiy">awwal idaadiy</option>
+                        <option value="thaani idaadiy">thaani idaadiy</option>
+                        <option value="thaalith idaadiy">thaalith idaadiy</option>
+                      </select>
+                    </div>
+                  </div>
+                  <!-- CLASS DAYS PICKER -->
+                  <p class="text-secondary mb-2">
+                    Select the days when this programme normally holds classes.
+                  </p>
+                  <div class="row gy-3 mb-">
+                    <div class=" col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-sat" value="Saturday">
+                      <label class="check" for="day-sat">Sat</label>
+                    </div>
+
+                    <div class=" col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-sun" value="Sunday">
+                      <label class="check" for="day-sun">Sun</label>
+                    </div>
+
+                    <div class=" col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-mon" value="Monday">
+                      <label class="check" for="day-mon">Mon</label>
+                    </div>
+
+                    <div class="col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-tue" value="Tuesday">
+                      <label class="check" for="day-tue">Tue</label>
+                    </div>
+
+                    <div class="col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-wed" value="Wednesday">
+                      <label class="check" for="day-wed">Wed</label>
+                    </div>
+
+                    <div class="col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-thu" value="Thursday">
+                      <label class="check" for="day-thu">Thu</label>
+                    </div>
+
+                    <div class="col form-check">
+                      <input class="day-checkbox" type="checkbox" id="day-fri" value="Friday">
+                      <label class="check" for="day-fri">Fri</label>
+                    </div>
+                  </div>
+                  <!-- REMINDER TIMES -->
+                  <p class="text-secondary mb-2">
+                    Set the times for automatic reminders and reports.
+                  </p>
+                  <div class="row gy-3 mb-3">
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">First Reminder (to teachers)</label>
+                      <input type="time" class="form-control" id="first-reminder-time" value="08:00">
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">Break Time Notice</label>
+                      <input type="time" class="form-control" id="break-time" value="10:00">
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">End-of-Day Report</label>
+                      <input type="time" class="form-control" id="end-of-day-time" value="15:00">
+                    </div>
+                  </div>
+                  <!-- ACTIVE / IGNORE -->
+                  <div class="row gy-4 gy-xl-5 mb-1">
+                    <div class="col-12">
+                      <label class="form-label"> Enable or disable attendance monitoring for this programme</label>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="attdtracker-active" checked
+                          style="display: block;">
+                        <label class="form-check-label" for="attdtracker-active">
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row gy-4 gy-xl-5 mb-0">
+                    <div class="col-12 mb-0">
+                      <p class="text-secondary"> Attendance tracker is now <span
+                          id="activestatus-text"><b>Active</b></span> for this programme</p>
+                    </div>
+                  </div>
+                </form>
+                <!-- SUBMIT BUTTON -->
+                <div class="row">
+                  <div class="col"></div>
+                  <div class="col-12 col-md-6 btn-block mt-0 mb-3">
+                    <button type="button" id="saveattendancetracker-btn">
+                      Save Settings
+                    </button>
+                  </div>
+                  <div class="col"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2397,6 +2698,40 @@
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="./js/adminportal.js" type="text/javascript"></script>
+
+  <!-- Modals -->
+  <div class="modal fade" id="nonTeachingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Review and Update Non-Teaching Days</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Select the dates on which classes did not hold.
+            These dates will no longer be counted when calculating attendance completion for this term.
+          </p>
+          <div class="alert alert-info py-2 mb-3" role="alert">
+            <strong>Instructions</strong><br>
+            Checked dates are already marked as non-teaching days. Check any additional non-teaching days and uncheck
+            any dates that were marked incorrectly before saving your changes.
+          </div>
+
+          <div id="missing-dates-list"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancel
+          </button>
+          <button class="btn btn-primary" id="save-nonteaching-btn">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 
 </html>

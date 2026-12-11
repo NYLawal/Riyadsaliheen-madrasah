@@ -1,22 +1,23 @@
-
-#bsbSidebar1 li a{
+#bsbSidebar1 li a {
     text-decoration: none;
     color: white;
 }
 
-#bsbSidebar1{
+#bsbSidebar1 {
     background-color: rgb(44, 77, 44);
     color: #d0f1c1;
     padding-top: 1rem;
     max-width: 300px;
     overflow-y: scroll;
 }
+
 #bsbSidebar1 .offcanvas-header {
     padding: 20px;
     background: #d0f1c1;
 }
+
 #bsbSidebar1 .offcanvas-title {
-   color: rgb(44, 77, 44)
+    color: rgb(44, 77, 44)
 }
 
 #bsbSidebar1 ul.components {
@@ -24,10 +25,11 @@
     /* border-bottom: 1px solid #d0f1c1; */
     border-bottom: 1px solid #7ff549;
 }
-#bsbSidebar1 ul.components2{
+
+#bsbSidebar1 ul.components2 {
     border-bottom: none;
     margin-top: -1rem;
- }
+}
 
 #bsbSidebar1 ul p {
     color: #7ff549;
@@ -41,184 +43,396 @@
     font-size: 1.1em;
     display: block;
 }
-#addSubmenu li a, #viewSubmenu li a, #editSubmenu li a, #deleteSubmenu li a, #studentBill li a, #reportSubmenu li a{
+
+#addSubmenu li a,
+#viewSubmenu li a,
+#editSubmenu li a,
+#deleteSubmenu li a,
+#studentBill li a,
+#reportSubmenu li a,
+#positionSubmenu li a,
+#termSubmenu li a,
+#setDetailsSubmenu li a {
     padding: 10px;
     font-size: 1.1em;
     display: block;
-    color:black
+    color: black
 }
-#addSubmenu li, #viewSubmenu li,  #editSubmenu li, #deleteSubmenu li, #studentBill li, #reportSubmenu li{
+
+#addSubmenu li,
+#viewSubmenu li,
+#editSubmenu li,
+#deleteSubmenu li,
+#studentBill li,
+#reportSubmenu li,
+#positionSubmenu li,
+#termSubmenu li,
+#setDetailsSubmenu li {
     line-height: 1;
 }
-#addSubmenu li a:hover, #viewSubmenu li a:hover, #editSubmenu li a:hover, #deleteSubmenu li a:hover, #studentBill li a:hover, #reportSubmenu li a:hover{
+
+#addSubmenu li a:hover,
+#viewSubmenu li a:hover,
+#editSubmenu li a:hover,
+#deleteSubmenu li a:hover,
+#studentBill li a:hover,
+#reportSubmenu li a:hover,
+#positionSubmenu li a:hover,
+#termSubmenu li a:hover,
+#setDetailsSubmenu li a:hover {
     background-color: rgb(44, 77, 44);
 }
+
 #bsbSidebar1 ul li a:hover {
     color: #7ff549;
 }
 
-#bsbSidebar1 ul li.active > a, a[aria-expanded="true"] {
+#bsbSidebar1 ul li.active>a,
+a[aria-expanded="true"] {
     color: rgb(44, 77, 44);
     background: #485841;
 }
+
 ul ul a {
     font-size: 0.9em !important;
     padding-left: 30px !important;
     background: #d0f1c1;
 }
-#bsbSidebar1 button.btn-close{
+
+#bsbSidebar1 button.btn-close {
     background-color: rgb(4, 201, 4);
 }
-.staffadd-form, .studentadd-form, #viewstaff-form, #viewstudent-form, #staffedit-queryform,  #staffupdate-form, #markattendance-form, #changeclass-form, #wklyattendance-form,
-#studentupdate-form, #staffremove-form, #teacherassign-form, #classesassigned-form, #switchclass-form, #teacher-class, #class-label, #teacher-prg, #programme-label, #subjectview-form,
-#updatescores-form, #reportscores-form, #viewclassscores-form, #deletescores-form, #deletestudent-form, #promotestudents-form, #addscores-form, #subjectedit-form, #editstudentstatus-form,
-#sessionselect-forvisualreport, #termselect-forvisualreport, #performance-report, .studentassessment-form, #setstudentassessment-form, #class-detailsform, #bill-form, #admno-biilingdiv,
-#classadd-form
-{ 
+
+.staffadd-form,
+.studentadd-form,
+#viewstaff-form,
+#viewstudent-form,
+#staffedit-queryform,
+#staffupdate-form,
+#markattendance-form,
+#changeclass-form,
+#wklyattendance-form,
+#studentupdate-form,
+#staffremove-form,
+#teacherassign-form,
+#classesassigned-form,
+#switchclass-form,
+#teacher-class,
+#class-label,
+#teacher-prg,
+#programme-label,
+#subjectview-form,
+#updatescores-form,
+#reportscores-form,
+#viewclassscores-form,
+#deletescores-form,
+#deletestudent-form,
+#promotestudents-form,
+#addscores-form,
+#subjectedit-form,
+#editstudentstatus-form,
+#sessionselect-forvisualreport,
+#termselect-forvisualreport,
+#performance-report,
+.studentassessment-form,
+#setstudentassessment-form,
+#class-detailsform,
+#bill-form,
+#admno-biilingdiv,
+#classadd-form,
+#generateposition-form,
+#attendance-config-form {
     display: none;
 }
-#cancel-btn:hover, #close-btn:hover, #clearfrm-btn:hover, #closefrm-btn:hover{
-color: #74e042;
+
+#cancel-btn:hover,
+#close-btn:hover,
+#clearfrm-btn:hover,
+#closefrm-btn:hover {
+    color: #74e042;
 }
 
 /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
 /* add student/staff form styles */
 /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
-html, body {
+html,
+body {
     min-height: 100%;
-    }
+}
+
 /* body, div, form, input, select, p { 
     padding: 0;
     margin: 0;
     outline: none;
     } */
-    #studentadd-form h1, #staffadd-form  h1, #staffupdate-form  h1, #studentupdate-form  h1, #addscores-form h1, .studentassessment-form h1 {
+#studentadd-form h1,
+#staffadd-form h1,
+#staffupdate-form h1,
+#studentupdate-form h1,
+#addscores-form h1,
+.studentassessment-form h1 {
     position: absolute;
     margin: 0;
     font-size: 28px;
     color: #fff;
     z-index: 2;
-    }
-    #studentadd-form  h2, #staffadd-form  h2, #staffupdate-form  h2, #studentupdate-form  h2, #addscores-form h2, .studentassessment-form h2 {
+}
+
+#studentadd-form h2,
+#staffadd-form h2,
+#staffupdate-form h2,
+#studentupdate-form h2,
+#addscores-form h2,
+.studentassessment-form h2 {
     font-weight: 400;
     font-size: 24px;
-    }
-    .testbox {
+}
+
+.testbox {
     display: flex;
     justify-content: center;
     align-items: center;
     height: inherit;
     /* padding: 20px; */
-    }
-    form#student-form, form#staff-form, form#staff-formupdate,  form#student-formupdate, form#scoresadd, form#scoresupdate, form#classcoresreport, form#form-deletescores, form#markattendance, 
-    form#student-assessment, form#form-classdetails, form#form-deletestudent, form#changeofclass, form#wklyattendancereport, form#billdetails{
+}
+
+form#student-form,
+form#staff-form,
+form#staff-formupdate,
+form#student-formupdate,
+form#scoresadd,
+form#scoresupdate,
+form#classcoresreport,
+form#form-deletescores,
+form#markattendance,
+form#student-assessment,
+form#form-classdetails,
+form#form-deletestudent,
+form#changeofclass,
+form#wklyattendancereport,
+form#billdetails,
+form#genpositionreport {
     /* width: 80%; */
     padding: 20px;
     border-radius: 6px;
     background: #fff;
-    box-shadow: 0 0 10px 0 #c9cac9; 
-    }
-    .banner {
+    box-shadow: 0 0 10px 0 #c9cac9;
+}
+
+.banner {
     position: relative;
     height: 180px;
-    background-color: rgb(42, 87, 42); 
+    background-color: rgb(42, 87, 42);
     color: #fff;
     background-size: cover;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    }
-    .banner::after {
+}
+
+.banner::after {
     content: "";
-    background-color: rgba(0, 0, 0, 0.4); 
+    background-color: rgba(0, 0, 0, 0.4);
     position: absolute;
     width: 100%;
     height: 100%;
-    }
-    #studentadd-form input, #studentadd-form select, #staffadd-form input, #staffadd-form select, #staffupdate-form input, #staffupdate-form select, #studentupdate-form input,  #promotestudents-form select, #promotestudents-form input, #classadd-form input,
-    #studentupdate-form select, #addscores-form input, #addscores-form select, #updatescores-form input, #updatescores-form select, #reportscores-form select, #reportscores-form input, #editstudentstatus-form select, #changeclass-form input, #changeclass-form select,
-    #editstudentstatus-form input, #teacherassign-form select, #switchclass-form select, #viewclassscores-form select,  #viewclassscores-form input, #deletescores-form input, #deletescores-form select, #subjectedit-form select, #subjectedit-form input, #markattendance-form input, #markattendance-form select,
-    .studentassessment-form select, .studentassessment-form input, #class-detailsform select, #class-detailsform input, #subjectview-form select, #subjectview-form input, #deletestudent-form input, #deletestudent-form select, #wklyattendance-form select, #wklyattendance-form input,  #bill-form select, #bill-form input{
+}
+
+#studentadd-form input,
+#studentadd-form select,
+#staffadd-form input,
+#staffadd-form select,
+#staffupdate-form input,
+#staffupdate-form select,
+#studentupdate-form input,
+#promotestudents-form select,
+#promotestudents-form input,
+#classadd-form input,
+#studentupdate-form select,
+#addscores-form input,
+#addscores-form select,
+#updatescores-form input,
+#updatescores-form select,
+#reportscores-form select,
+#reportscores-form input,
+#editstudentstatus-form select,
+#changeclass-form input,
+#changeclass-form select,
+#editstudentstatus-form input,
+#teacherassign-form select,
+#switchclass-form select,
+#viewclassscores-form select,
+#viewclassscores-form input,
+#deletescores-form input,
+#deletescores-form select,
+#subjectedit-form select,
+#subjectedit-form input,
+#markattendance-form input,
+#markattendance-form select,
+.studentassessment-form select,
+.studentassessment-form input,
+#class-detailsform select,
+#class-detailsform input,
+#subjectview-form select,
+#subjectview-form input,
+#deletestudent-form input,
+#deletestudent-form select,
+#wklyattendance-form select,
+#wklyattendance-form input,
+#bill-form select,
+#bill-form input,
+#generateposition-form select,
+#generateposition-form input,
+#attendance-config-form select,
+#attendance-config-form input {
     margin-bottom: 10px;
     border: 1px solid #ccc;
     border-radius: 3px;
-    }
-    #studentadd-form input, #staffadd-form input, #staffupdate-form input, #updatescores-form input, #studentupdate-form input, #addscores-form input, #reportscores-form input, #markattendance-form input,  #changeclass-form input, #wklyattendance-form input,
-    #viewclassscores-form input, #deletescores-form input, #deletestudent-form input, #subjectedit-form input, #subjectview-form input, #editstudentstatus-form input, .studentassessment-form input, #class-detailsform input, #promotestudents-form input, 
-    #bill-form input, #classadd-form input {
+}
+
+#studentadd-form input,
+#staffadd-form input,
+#staffupdate-form input,
+#updatescores-form input,
+#studentupdate-form input,
+#addscores-form input,
+#reportscores-form input,
+#markattendance-form input,
+#changeclass-form input,
+#wklyattendance-form input,
+#viewclassscores-form input,
+#deletescores-form input,
+#deletestudent-form input,
+#subjectedit-form input,
+#subjectview-form input,
+#editstudentstatus-form input,
+.studentassessment-form input,
+#class-detailsform input,
+#promotestudents-form input,
+#bill-form input,
+#classadd-form input,
+#generateposition-form input,
+#attendance-config-form input {
     width: calc(100% - 10px);
     padding: 5px;
-    }
-    #studentadd-form select, #staffadd-form select, #staffupdate-form select, #studentupdate-form select, #promotestudents-form select, #editstudentstatus-form select, .studentassessment-form select, #subjectview-form select, #deletestudent-form select, #changeclass-form select,
-    #addscores-form select, #teacherassign-form select, #switchclass-form select, #reportscores-form select, #updatescores-form select, #viewclassscores-form select, #deletescores-form select, #subjectedit-form select, #markattendance-form select, #class-detailsform select,
-    #wklyattendance-form select, #bill-form select{
+}
+
+#studentadd-form select,
+#staffadd-form select,
+#staffupdate-form select,
+#studentupdate-form select,
+#promotestudents-form select,
+#editstudentstatus-form select,
+.studentassessment-form select,
+#subjectview-form select,
+#deletestudent-form select,
+#changeclass-form select,
+#addscores-form select,
+#teacherassign-form select,
+#switchclass-form select,
+#reportscores-form select,
+#updatescores-form select,
+#viewclassscores-form select,
+#deletescores-form select,
+#subjectedit-form select,
+#markattendance-form select,
+#class-detailsform select,
+#wklyattendance-form select,
+#bill-form select,
+#generateposition-form select,
+#attendance-config-form select {
     width: 100%;
     padding: 7px 0;
     background: transparent;
-    }
-    .item:hover p, .item:hover i, .question:hover p, .question label:hover, input:hover::placeholder, a, option[selected] {
+}
+
+.item:hover p,
+.item:hover i,
+.question:hover p,
+.question label:hover,
+input:hover::placeholder,
+a,
+option[selected] {
     color: rgb(48, 122, 48);
-    }
-    .item input:hover, .item select:hover {
+}
+
+.item input:hover,
+.item select:hover {
     border: 1px solid transparent;
     box-shadow: 0 0 6px 0 #768b6d;
     color: #2b7a07;
-    }
-    .item {
+}
+
+.item {
     position: relative;
     margin: 14px 0;
-    }
-    .item p{
+}
+
+.item p {
     margin-bottom: 5px;
-    }
-    input[type="date"]::-webkit-inner-spin-button {
-        display: none;
-        }
-        .item i, input[type="date"]::-webkit-calendar-picker-indicator {
-        position: absolute;
-        font-size: 20px;
-        color: #a9a9a9;
-        }
-        .item i {
-        right: 2%;
-        top: 28px;
-        z-index: 1;
-        }
-        .item i.fa-calendar-alt {
-        right: 7%;
-        top: 36px;
-        z-index: 1;
-        }
-        [type="date"]::-webkit-calendar-picker-indicator {
-        right: 7%;
-        z-index: 2;
-        opacity: 0;
-        cursor: pointer;
-        }
-        .item i.fa-arrow-alt-circle-right {
-            right: 16px;
-            top:38px;
-            z-index: 1;
-            cursor: pointer;
-            }
-    input[type=checkbox]  {
+}
+
+input[type="date"]::-webkit-inner-spin-button {
     display: none;
-    }
-    label.check {
+}
+
+.item i,
+input[type="date"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    font-size: 20px;
+    color: #a9a9a9;
+}
+
+.item i {
+    right: 2%;
+    top: 28px;
+    z-index: 1;
+}
+
+.item i.fa-calendar-alt {
+    right: 7%;
+    top: 36px;
+    z-index: 1;
+}
+
+[type="date"]::-webkit-calendar-picker-indicator {
+    right: 7%;
+    z-index: 2;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.item i.fa-arrow-alt-circle-right {
+    right: 16px;
+    top: 38px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.question span {
+    margin-left: 30px;
+}
+
+span.required {
+    margin-left: 0;
+    color: red;
+}
+
+input[type=checkbox] {
+    /* display: none; */
+}
+
+label.check {
     position: relative;
     display: inline-block;
     margin: 5px 20px 10px 0;
     cursor: pointer;
-    }
-    .question span {
-    margin-left: 30px;
-    }
-    span.required {
-    margin-left: 0;
-    color: red;
-    }
-    label.check:before {
+     padding-left: 24px; /* <-- space for the checkbox */
+    
+}
+
+label.check:before {
     content: "";
     position: absolute;
     top: 2px;
@@ -227,11 +441,13 @@ html, body {
     height: 16px;
     border-radius: 2px;
     border: 1px solid #5ec52e;
-    }
-    input[type=checkbox]:checked + .check:before {
+}
+
+input[type=checkbox]:checked+.check:before {
     background: #5ec52e;
-    }
-    label.check:after {
+}
+
+label.check:after {
     content: "";
     position: absolute;
     top: 6px;
@@ -243,333 +459,515 @@ html, body {
     border-right: none;
     transform: rotate(-45deg);
     opacity: 0;
-    }
-    input[type=checkbox]:checked + label:after {
+}
+
+input[type=checkbox]:checked+label:after {
     opacity: 1;
-    }
-    .btn-block {
+} 
+
+
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-input:checked{
+    background-color: #5ec52e;
+    border-color: #5ec52e;
+}
+
+.form-check-label {
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+.btn-block {
     margin-top: 10px;
     text-align: center;
-    }
-    button#send-btn,  button#submit-btn , button#search-btn, button#update-btn,  button#studupd-btn, button#statusupd-btn, button#markattendance-btn, button#setquiz-btn, button#editquiz-btn, button#addcomment-btn, 
-    button#addscores-btn, button#updatescores-btn, button#createstudent-btn, button#viewclassreport-btn, button#deletescores-btn, button#assessment-btn, button#deleteassessment-btn, button#genresult-btn, 
-    button#viewreport-btn, button#closeupdateform-btn, button#submitscores-btn,  button#closereportform-btn, button#closeinputform-btn, button#editassessment-btn, button#dwnbtn, button#pdfdownload-btn, 
-    button#closeresultsheet-btn, button#addprincipalcomment-btn, button#setclassdetails-btn,  button#closeclassdetails-btn, button#downloadclassreport-btn, button#deletestudent-btn, button#viewstdsforclasschange-btn, 
-    button#changestdsclass-btn, button#viewwklyattendancereport-btn, button#deleteattendance-btn, #changedateattendance-btn, #editstdattendance-btn, #deletedayattendance-btn, #viewattendance-btn, #submitrequest-btn,  
-    button#setbilldetails-btn, button#viewstudentsforbill-btn, button#updatebill-btn, button#generatetotal-btn, button#ameedcomment-btn, button#billviewform-closebtn, button#billdownload-btn, button#billview-btn, 
-    button#billupdatepayment-btn {
+}
+
+button#send-btn,
+button#submit-btn,
+button#search-btn,
+button#update-btn,
+button#studupd-btn,
+button#statusupd-btn,
+button#markattendance-btn,
+button#setquiz-btn,
+button#editquiz-btn,
+button#addcomment-btn,
+button#addscores-btn,
+button#updatescores-btn,
+button#createstudent-btn,
+button#viewclassreport-btn,
+button#deletescores-btn,
+button#assessment-btn,
+button#deleteassessment-btn,
+button#genresult-btn,
+button#viewreport-btn,
+button#closeupdateform-btn,
+button#submitscores-btn,
+button#closereportform-btn,
+button#closeinputform-btn,
+button#editassessment-btn,
+button#dwnbtn,
+button#pdfdownload-btn,
+button#closeresultsheet-btn,
+button#addprincipalcomment-btn,
+button#setclassdetails-btn,
+button#closeclassdetails-btn,
+button#downloadclassreport-btn,
+button#deletestudent-btn,
+button#viewstdsforclasschange-btn,
+button#changestdsclass-btn,
+button#viewwklyattendancereport-btn,
+button#deleteattendance-btn,
+#changedateattendance-btn,
+#editstdattendance-btn,
+#deletedayattendance-btn,
+#viewattendance-btn,
+#submitrequest-btn,
+button#setbilldetails-btn,
+button#viewstudentsforbill-btn,
+button#updatebill-btn,
+button#generatetotal-btn,
+button#ameedcomment-btn,
+button#billviewform-closebtn,
+button#billdownload-btn,
+button#billview-btn,
+button#billupdatepayment-btn,
+button#generateposition-btn,
+button#generateattendance-btn,
+button#saveattendancetracker-btn,
+button#checkattendancestatus-btn {
     width: 150px;
     padding: 10px;
     border: none;
-    border-radius: 5px; 
+    border-radius: 5px;
     background: #5ec52e;
     font-size: 16px;
     color: #fff;
     cursor: pointer;
-    }
-    button#deleteassessment-btn{
-        width: fit-content;
-    }
-    button#search-btn{
-        width: 80px;
-        padding: 3px;
-    }
-    button::-webkit-file-upload-button {
-    background: #7ff549;
-    }
-    button:hover {
-    background: #7ff549;
-    }
-    #studentresult-form button:hover,  #studentbill-form button:hover{
-        color: #101b0f;
-    }
-    textarea {
-        width: calc(100% - 12px);
-        padding: 5px;
-        }
+}
 
-        input[type="time"]::-webkit-inner-spin-button {
-            margin: 2px 22px 0 0;
-            }
-            input[type=radio], input.other {
-            display: none;
-            }
-            label.radio {
-            position: relative;
-            display: inline-block;
-            margin: 5px 20px 10px 0;
-            cursor: pointer;
-            }
-            label.radio:before {
-            content: "";
-            position: absolute;
-            top: 2px;
-            left: 0;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            border: 2px solid #ccc;
-            }
-            #radio_5:checked ~ input.other {
-            display: block;
-            }
-            input[type=radio]:checked + label.radio:before {
-            border: 2px solid #444;
-            background: #444;
-            }
-            label.radio:after {
-            content: "";
-            position: absolute;
-            top: 7px;
-            left: 5px;
-            width: 7px;
-            height: 4px;
-            border: 3px solid #fff;
-            border-top: none;
-            border-right: none;
-            transform: rotate(-45deg);
-            opacity: 0;
-            }
-            input[type=radio]:checked + label:after {
-            opacity: 1;
-            }
-    @media (min-width: 568px) {
-    .name-item, .city-item {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+button#deleteassessment-btn {
+    width: fit-content;
+}
+
+button#search-btn {
+    width: 80px;
+    padding: 3px;
+}
+
+button::-webkit-file-upload-button {
+    background: #7ff549;
+}
+
+button:hover {
+    background: #7ff549;
+}
+
+#studentresult-form button:hover,
+#studentbill-form button:hover {
+    color: #101b0f;
+}
+
+textarea {
+    width: calc(100% - 12px);
+    padding: 5px;
+}
+
+input[type="time"]::-webkit-inner-spin-button {
+    margin: 2px 22px 0 0;
+}
+
+input[type=radio],
+input.other {
+    display: none;
+}
+
+label.radio {
+    position: relative;
+    display: inline-block;
+    margin: 5px 20px 10px 0;
+    cursor: pointer;
+}
+
+label.radio:before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+}
+
+#radio_5:checked~input.other {
+    display: block;
+}
+
+input[type=radio]:checked+label.radio:before {
+    border: 2px solid #444;
+    background: #444;
+}
+
+label.radio:after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 5px;
+    width: 7px;
+    height: 4px;
+    border: 3px solid #fff;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg);
+    opacity: 0;
+}
+
+input[type=radio]:checked+label:after {
+    opacity: 1;
+}
+
+@media (min-width: 568px) {
+
+    .name-item,
+    .city-item {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
     }
-    .name-item input, .city-item input {
-    width: calc(50% - 20px);
+
+    .name-item input,
+    .city-item input {
+        width: calc(50% - 20px);
     }
+
     .city-item select {
-    width: calc(50% - 8px);
+        width: calc(50% - 8px);
     }
-    }
-    @media (max-width: 767px) {
-       #addsubject {
+}
+
+@media (max-width: 767px) {
+    #addsubject {
         margin-bottom: -10px;
     }
-       .form-label-marks {
+
+    .form-label-marks {
         width: 70px;
         line-height: 1.2;
     }
-    #student-namebar{
+
+    #student-namebar {
         width: 100%;
         margin-left: 1px;
     }
-   
+
+}
+
+@media (max-width: 568px) {
+    form#scoresreport #table-report {
+        padding-left: 0px;
+        max-width: 100%;
     }
-    @media (max-width: 568px) {
-        form#scoresreport #table-report{
-            padding-left: 0px;
-           max-width:100%;
-        }
-    }
+}
 
 /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
 /* view staff  and student styles */
 /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
-    #viewstaff-form .card, #viewstudent-form .card, #viewclassscores-form .card, #wklyattendance-form .card, #deletescores-form .card, #deletestudent-form .card, #bill-form .card{
-        box-shadow: 0 0 5px 0 #bbbdbb;
-    }
-    #viewstaff-form .card .card-body h4,  #viewstaff-form .card .card-body .item{
-        text-align: center;
-    }
-     #viewstudent-form .card .card-body h4,  #viewstudent-form .card .card-body .item, #viewstudent-form .card .card-body #search-students {
-        text-align: center;
-    } 
-    #viewstaff-form table thead th, #viewstudent-form table thead th{
-       color: #74e042;
-    }
-    #viewstaff-form table thead, #viewstudent-form table thead{
-        border-bottom: 1px solid white;
-    }
-    #viewstaff-form .table-responsive table tr, #viewstudent-form .table-responsive table tr {
-       padding-left: 5px;
-    }
-    .pagination-color{
-        color: #5ec52e;
-    }
-    .component-active-bg{
-        background-color: #2b7a07;
-    }
-    .component-active-color{
-        color: #2b7a07;
-    }
-   #stud-searchkey{
-        background-color: #7ff549;
-        color: black;
-        border-width: 1px;
-    }
-    #search-students{
-        display:none;
-        background-color: #d0f1c1;
-    }
-    #viewstudent-select:active{
-        background-color: #7ff549;
-    }
-
-   #viewstudent-form .closebtn-icon,  #viewstaff-form .closebtn-icon, #viewclassscores-form .closebtn-icon, #deletescores-form .closebtn-icon,#deletestudent-form .closebtn-icon, 
-   #markattendance-form .closebtn-icon, #performance-report .closebtn-icon, #changeclass-form .closebtn-icon, #wklyattendance-form .closebtn-icon, #bill-form .closebtn-icon{
-   position: absolute;
-   right: 20px;
+#viewstaff-form .card,
+#viewstudent-form .card,
+#viewclassscores-form .card,
+#wklyattendance-form .card,
+#deletescores-form .card,
+#deletestudent-form .card,
+#bill-form .card,
+#generateposition-form .card {
+    box-shadow: 0 0 5px 0 #bbbdbb;
 }
+
+#viewstaff-form .card .card-body h4,
+#viewstaff-form .card .card-body .item {
+    text-align: center;
+}
+
+#viewstudent-form .card .card-body h4,
+#viewstudent-form .card .card-body .item,
+#viewstudent-form .card .card-body #search-students {
+    text-align: center;
+}
+
+#viewstaff-form table thead th,
+#viewstudent-form table thead th {
+    color: #74e042;
+}
+
+#viewstaff-form table thead,
+#viewstudent-form table thead {
+    border-bottom: 1px solid white;
+}
+
+#viewstaff-form .table-responsive table tr,
+#viewstudent-form .table-responsive table tr {
+    padding-left: 5px;
+}
+
+.pagination-color {
+    color: #5ec52e;
+}
+
+.component-active-bg {
+    background-color: #2b7a07;
+}
+
+.component-active-color {
+    color: #2b7a07;
+}
+
+#stud-searchkey {
+    background-color: #7ff549;
+    color: black;
+    border-width: 1px;
+}
+
+#search-students {
+    display: none;
+    background-color: #d0f1c1;
+}
+
+#viewstudent-select:active {
+    background-color: #7ff549;
+}
+
+#viewstudent-form .closebtn-icon,
+#viewstaff-form .closebtn-icon,
+#viewclassscores-form .closebtn-icon,
+#deletescores-form .closebtn-icon,
+#deletestudent-form .closebtn-icon,
+#markattendance-form .closebtn-icon,
+#performance-report .closebtn-icon,
+#changeclass-form .closebtn-icon,
+#wklyattendance-form .closebtn-icon,
+#bill-form .closebtn-icon,
+#generateposition-form .closebtn-icon,
+#attendance-config-form .closebtn-icon {
+    position: absolute;
+    right: 20px;
+}
+
 a.disable {
     background-color: #0c770c;
     pointer-events: none;
     cursor: default;
     cursor: pointer;
-    }
+}
 
 
 /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
 /* edit staff  and student styles */
 /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
-#staffedit-h2, #assignteacher-h2, #addclass-h2{
+#staffedit-h2,
+#assignteacher-h2,
+#addclass-h2 {
     line-height: 1.5;
 }
-#staffedit-queryform input{
+
+#staffedit-queryform input {
     margin-bottom: 10px;
 }
-#submiteditquery-btn, #submitremovequery-btn, #submitassignteacher-btn, #submitdeassignteacher-btn, #viewassignedclasses-btn, #switchclass-btn, 
-#demotestudents-btn, #promotestudents-btn, button#removenewsubject-btn, button#addnewsubject-btn, button#viewsubjects-btn, #editstudentstatus-btn,
-#submitaddclass-btn, #submitremoveclass-btn{
+
+#submiteditquery-btn,
+#submitremovequery-btn,
+#submitassignteacher-btn,
+#submitdeassignteacher-btn,
+#viewassignedclasses-btn,
+#switchclass-btn,
+#demotestudents-btn,
+#promotestudents-btn,
+button#removenewsubject-btn,
+button#addnewsubject-btn,
+button#viewsubjects-btn,
+#editstudentstatus-btn,
+#submitaddclass-btn,
+#submitremoveclass-btn {
     padding: 10px;
     border: none;
-    border-radius: 5px; 
+    border-radius: 5px;
     background: #5ec52e;
     font-size: 16px;
     color: #fff;
     cursor: pointer;
 }
-#staff-formupdate{
+
+#staff-formupdate {
     width: 80%;
 }
-#staffedit-queryform .closebtn-icon, #staffremove-form .closebtn-icon, #teacherassign-form .closebtn-icon, #classesassigned-form .closebtn-icon, #switchclass-form .closebtn-icon, #promotestudents-form .closebtn-icon, #subjecteditclose-icon, #subjectviewclose-icon,
-#editstudentstatus-form .closebtn-icon, #classadd-form .closebtn-icon {
+
+#staffedit-queryform .closebtn-icon,
+#staffremove-form .closebtn-icon,
+#teacherassign-form .closebtn-icon,
+#classesassigned-form .closebtn-icon,
+#switchclass-form .closebtn-icon,
+#promotestudents-form .closebtn-icon,
+#subjecteditclose-icon,
+#subjectviewclose-icon,
+#editstudentstatus-form .closebtn-icon,
+#classadd-form .closebtn-icon {
     position: absolute;
     right: 2.5rem;
     top: 2.5rem
- }
-#reportscores-form .closebtn-icon{
+}
+
+#reportscores-form .closebtn-icon {
     position: absolute;
     right: 2rem;
     top: 0;
 }
- #updateit-teacherclass, #upd-teacherclass, #upd-classlabel, #upd-programmelabel, #upd-teacherprogramme, #updateit-teacherprogramme, #upd-staffemail{
+
+#updateit-teacherclass,
+#upd-teacherclass,
+#upd-classlabel,
+#upd-programmelabel,
+#upd-teacherprogramme,
+#updateit-teacherprogramme,
+#upd-staffemail {
     display: none;
- }
- .admno-inputinstr{
+}
+
+.admno-inputinstr {
     width: 90%;
     font-weight: bold;
     color: #5ec52e;
     line-height: 1.35;
- }
- #updstdclose-icon{
+}
+
+#updstdclose-icon {
     color: white;
- }
- #teacherassign-form select, #classesassigned-form select, #switchclass-form select {
+}
+
+#teacherassign-form select,
+#classesassigned-form select,
+#switchclass-form select {
     padding: 7px;
- }
+}
 
 /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
 /* TEACHER'S PORTAL styles */
 /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
-#scoresadd .row{
+#scoresadd .row {
     padding-left: 0.75rem;
 }
-#student-namebar{
+
+#student-namebar {
     background-color: #0c520c;
     color: #a3f17f;
     padding: 2px 0;
 }
-.scores-inputinstr{
+
+.scores-inputinstr {
     color: #214710;
     line-height: 1.5;
- }
- 
- #addscores-form .row select {
-    width: calc(100% - 10px);
- }
- #reportscores-form .row select{
-   padding: 9px 7px;
- }
+}
 
- #table-report th
-  {
-    width:8rem;
+#addscores-form .row select {
+    width: calc(100% - 10px);
+}
+
+#reportscores-form .row select {
+    padding: 9px 7px;
+}
+
+#table-report th {
+    width: 8rem;
 }
 
 #table-report td {
-    width:5rem;
+    width: 5rem;
 }
 
- .delsubjecticon:hover{
-    cursor:pointer;
+.delsubjecticon:hover {
+    cursor: pointer;
     color: #57b62b;
- }
- form#scoresreport{
+}
+
+form#scoresreport {
     width: 100%;
- }
- .form-label-marks {
+}
+
+.form-label-marks {
     margin-bottom: 5px;
 }
-#attendance-label, #wklyattendance-label{
+
+#attendance-label,
+#wklyattendance-label {
     display: none;
     font-weight: bold;
     font-size: 24px;
 }
-#viewprogressreport-btn{
+
+#viewprogressreport-btn {
     border-radius: 5px;
     background-color: #57b62b;
     color: white;
     border: none;
-    padding:3px 5px
+    padding: 3px 5px
 }
-#viewprogressreport-btn:hover{
-color:black;
+
+#viewprogressreport-btn:hover {
+    color: black;
 }
-output img{
+
+output img {
     width: 80px;
 }
-#closesign:hover{
+
+#closesign:hover {
     cursor: pointer;
 }
-.setdetails-instruction{
+
+.setdetails-instruction {
     max-width: 400px;
     font-weight: 600;
-    text-align:justify;
+    text-align: justify;
 }
-#atdchoice-desc{
-    font-size: 12px; 
-    color: rgb(156, 5, 5); 
+
+#atdchoice-desc {
+    font-size: 12px;
+    color: rgb(156, 5, 5);
     margin-left: 5px;
 }
-.signaturesndremarks p{
+
+.signaturesndremarks p {
     margin-bottom: 10px;
- }
-.signaturesndremarks #detail-tcomment{
+}
+
+.signaturesndremarks #detail-tcomment {
     line-height: 1.3;
     margin-bottom: 5px;
 }
-.signaturesndremarks #detail-ameedcomment{
+
+.signaturesndremarks #detail-ameedcomment {
     line-height: 1.3;
     margin-bottom: 8px;
 }
-.signaturesndremarks #detail-tsignature{
+
+.signaturesndremarks #detail-tsignature {
     margin-top: 0;
 }
-.fees{
+
+.fees {
     margin-top: 10px;
-    border:none; 
-    min-width:60px; 
-    max-height:25px;
+    border: none;
+    min-width: 60px;
+    max-height: 25px;
 }
-.teacher-sign{
+
+.teacher-sign {
     height: 60px;
 }
-.signature-box{
+
+.signature-box {
     height: 50px;
 }
 
@@ -577,15 +975,11 @@ output img{
 /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
 /* BURSAR'S PORTAL styles */
 /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
-#bill-table th,td{
+#bill-table th,
+td {
     color: rgb(2, 53, 2);
 }
-#billingview-tbody{
+
+#billingview-tbody {
     border-right: 1px solid rgb(189, 188, 188);
 }
-
-
-
-
-
- 

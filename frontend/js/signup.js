@@ -1,5 +1,5 @@
-const baseUrl = "https://result-proc-system.onrender.com/api/v1"
-// const baseUrl = "http://localhost:5000/api/v1"
+// const baseUrl = "https://riyad-school-mgt-system.onrender.com/api/v1"
+const baseUrl = "http://localhost:5000/api/v1"
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("passwd");
 const passwordRepeatInput = document.getElementById("passwd-repeat");
@@ -15,6 +15,9 @@ const signUp = (userData) => {
         .post(`${baseUrl}/user/signup`, userData)
         .then(function (response) {
             console.log(response)
+            signup.disabled = false;
+            signup.textContent = "Sign Up";
+
             Swal.fire({
                 toast: true,
                 icon: "success",
@@ -32,9 +35,11 @@ const signUp = (userData) => {
             emailInput.value = "";
             passwordInput.value = "";
             passwordRepeatInput.value = "";
-
         })
         .catch(function (error) {
+            signup.disabled = false;
+            signup.textContent = "Sign Up";
+
             if (error.response) {
                 // The request was made and the server responded with a status code
                 // that falls out of the range of 2xx
@@ -65,6 +70,8 @@ const signUp = (userData) => {
 const signup = document.getElementById("signup-btn");
 signup.addEventListener("click", (e) => {
     e.preventDefault()
+    signup.disabled = true;
+    signup.textContent = "Please wait...";
     const email = emailInput.value;
     const password = passwordInput.value;
     const passwordRepeat = passwordRepeatInput.value;
@@ -99,43 +106,69 @@ function Redirect() {
             console.log(response);
             let userRole = response.data.role;
             let otherRole = response.data.other_role;
-            
-            if (otherRole == 'parent') {
+
+            if (otherRole != 'nil') {
                 Swal.fire({
-                    title: "You're also a parent.\nContinue as a parent instead?",
+                    title: `You are also a ${otherRole}.\nContinue as ${otherRole} instead?`,
                     showDenyButton: true,
                     showCancelButton: true,
-                    confirmButtonText: "Yes, parent",
+                    confirmButtonText: `Yes, ${otherRole}`,
                     denyButtonText: `No, ${userRole}`
                 }).then((result) => {
                     if (result.isConfirmed) {
-                          window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
-                        // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
-                    
-                    } else if (result.isDenied) {
-                        if (userRole == 'superadmin' || userRole == 'admin') {
+                        if (otherRole == 'superadmin' || otherRole == 'admin') {
                             window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
                             // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
                         }
-                        else if (userRole == 'bursar') {
+                        if (otherRole == 'parent') {
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
+                        }
+                        else if (otherRole == 'bursar') {
                             window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
                             // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
                         }
+                        else if (otherRole == 'teacher') {
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html"
+                        }
+                        else if (otherRole == 'student') {
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/studentPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/studentPortal.html"
+                        }
+
+                    } else if (result.isDenied) {
+                        if (userRole == 'superadmin' || userRole == 'admin') {
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
+                        }
+                        if (userRole == 'parent') {
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
+                        }
+                        else if (userRole == 'bursar') {
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
+                        }
                         else if (userRole == 'teacher') {
-                            window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
-                            // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html"
+                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
+                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html"
+                        }
+                        else if (userRole == 'student') {
+                            window.location.href = "https://riyadarabicschool.netlify.app/frontend/studentPortal.html"
+                            // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/studentPortal.html"
                         }
                     }
                 });
             }
-           
-            else if (userRole  == 'superadmin' || userRole == 'admin') {
-                 window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
-                //  window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
+
+            else if (userRole == 'superadmin' || userRole == 'admin') {
+                //  window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
+                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
             }
             else if (userRole == 'bursar') {
-                window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
-                // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
+                // window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
+                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
             }
             else if (userRole == 'teacher') {
                 window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
@@ -146,40 +179,32 @@ function Redirect() {
                 // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/studentPortal.html"
             }
             else if (userRole == 'parent') {
-                window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
-                // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
+                // window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
+                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
             }
             else {
                 window.location.href = "https://riyadarabicschool.netlify.app/index.html"
                 // window.location.href = "http://127.0.0.1:5500/RiyadNew/index.html"
             }
 
-            // Swal.fire({
-            //     toast: true,
-            //     icon: "success",
-            //     title: "Logged in successfully",
-            //     animation: false,
-            //     position: "center",
-            //     showConfirmButton: false,
-            //     timer: 3000,
-            //     timerProgressBar: true,
-            //     didOpen: (toast) => {
-            //         toast.addEventListener("mouseenter", Swal.stopTimer);
-            //         toast.addEventListener("mouseleave", Swal.resumeTimer);
-            //     },
-            // });
-
         })
-        .catch((err) => {
+        .catch(err => {
             console.log(err);
+
+            login.disabled = false;
+            login.value = "Log In";
+
+            const errorMsg = err.response
+                ? err.response.data.message
+                : "Unable to connect to the server. Please try again.";
+
             Swal.fire({
                 icon: "error",
                 title: "Error Processing Input",
-                text: err.response.data.message,
+                text: errorMsg
             });
         });
-};
-
+}
 
 const logIn = (userData) => {
     let errorMsg;
@@ -194,6 +219,9 @@ const logIn = (userData) => {
             }, 1000);
         })
         .catch(function (error) {
+            login.disabled = false;
+            login.value = "Log In";
+
             if (error.response) {
                 // The request was made and the server responded with a status code
                 // that falls out of the range of 2xx
@@ -212,7 +240,6 @@ const logIn = (userData) => {
                 console.log('Error', error.message);
                 errorMsg = error.message
             }
-
             Swal.fire({
                 icon: "error",
                 title: "Error Processing Input",
@@ -224,6 +251,8 @@ const logIn = (userData) => {
 const login = document.getElementById("login-btn");
 login.addEventListener("click", (e) => {
     e.preventDefault()
+    login.disabled = true;
+    login.value = "Please wait...";
 
     const email = emailLogin.value;
     const password = passwdLogin.value;

@@ -1,5 +1,5 @@
-const baseUrl = "https://result-proc-system.onrender.com/api/v1"
-// const baseUrl = "http://localhost:5000/api/v1"
+// const baseUrl = "https://result-proc-system.onrender.com/api/v1"
+const baseUrl = "http://localhost:5000/api/v1"
 
 const sidebartoggler = document.getElementById("sidebar-toggler")
 const toggler = document.getElementById("toggler-icon")
@@ -64,6 +64,56 @@ let teacherDetails = {
 }
 
 const token = localStorage.getItem('access_token')
+const getAuthToken = () => localStorage.getItem('access_token');
+
+axios.interceptors.request.use(
+    (config) => {
+        const currentToken = getAuthToken();
+
+        if (currentToken) {
+            config.headers.Authorization = `Bearer ${currentToken}`;
+        }
+
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
+const checkUserAuthentication = async () => {
+    const currentToken = getAuthToken();
+
+    if (!currentToken) {
+        window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+        return false;
+    }
+
+    try {
+        await axios.get(`${baseUrl}/user/checkStatus`);
+        return true;
+    } catch (error) {
+        console.log(error);
+
+        if (
+            error.response &&
+            (
+                error.response.status === 401 ||
+                error.response.status === 403 ||
+                error.response.data.message === "Error: unauthorised access! Log in to resume your tasks"
+            )
+        ) {
+            localStorage.removeItem("access_token");
+            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Authentication Check Failed",
+                text: "Unable to verify your login. Please try again."
+            });
+        }
+
+        return false;
+    }
+};
 
 //display sidebar
 toggler.addEventListener("click", (e) => {
@@ -88,6 +138,8 @@ const getTeacherClass = () => {
             addClass.value = response.data.teacher.teacherClass
             classnameForReportSelect.value = response.data.teacher.teacherClass
             programmeForReportSelect.value = response.data.teacher.teacherProgramme
+            classnameForgeneratePosition.value = response.data.teacher.teacherClass
+            programmeForgeneratePosition.value = response.data.teacher.teacherProgramme
             classnameForAttendanceSelect.value = response.data.teacher.teacherClass
             programmeForAttendanceSelect.value = response.data.teacher.teacherProgramme
             takeAssessmentStdClass.value = response.data.teacher.teacherClass
@@ -100,6 +152,8 @@ const getTeacherClass = () => {
             addClass.setAttribute("disabled", true)
             classnameForReportSelect.setAttribute("disabled", true)
             programmeForReportSelect.setAttribute("disabled", true)
+            classnameForgeneratePosition.setAttribute("disabled", true)
+            programmeForgeneratePosition.setAttribute("disabled", true)
             classnameForAttendanceSelect.setAttribute("disabled", true)
             programmeForAttendanceSelect.setAttribute("disabled", true)
             takeAssessmentStdClass.setAttribute("disabled", true)
@@ -125,8 +179,8 @@ const getTeacherClass = () => {
                 console.log(error.response.headers);
                 errorMsg = error.response.data.message
                 if (error.response.data.message == "Error: unauthorised access! Log in to resume your tasks")
-                    window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
-                    // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+                    // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
+                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
             } else if (error.request) {
                 // The request was made but no response was received
                 // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
@@ -158,9 +212,7 @@ const getClassSubjects = (teacherClass, teacherProgramme) => {
         })
         .then(function (response) {
             console.log(response)
-            // for (let i=0; i < response.data.classExists.subjects.length;i++){
-            //     classSubjectsReturned.push(response.data.classExists.subjects[i])
-            // }
+
             classSubjectsReturned = [...response.data.classExists.subjects];
             console.log("classSubjectsReturned", classSubjectsReturned)
         })
@@ -191,9 +243,13 @@ const getClassSubjects = (teacherClass, teacherProgramme) => {
         });
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-    getTeacherClass()
-    displayStudentsByClass(1)
+document.addEventListener("DOMContentLoaded", async () => {
+    const isAuthenticated = await checkUserAuthentication();
+
+    if (isAuthenticated) {
+        getTeacherClass();
+        displayStudentsByClass(1);
+    }
 });
 
 // display all students
@@ -635,7 +691,7 @@ subjTotalScore.addEventListener("click", (e) => {
             text: `${subjectSelected} is not a valid subject for your class`
         });
     }
-    else if (+subjTestScore.value > 40 || +subjExamScore.value > 60) {
+    else if (+subjTestScore.value > 40 || +subjExamScore.value > 60 || +subjExamScore.value < 0 || +subjTestScore.value < 0) {
         Swal.fire({
             icon: "error",
             title: "Invalid Score!",
@@ -737,6 +793,13 @@ updateScoresButton.addEventListener("click", (e) => {
             text: "Please fill out all necessary fields"
         });
     }
+    else if (testScore < 0 || examScore < 0) {
+        Swal.fire({
+            icon: "error",
+            title: "Invalid input detected",
+            text: "Score cannot be less than zero"
+        });
+    }
     else {
         const formData = {
             sessionName,
@@ -788,8 +851,6 @@ const termMarkObtained = document.getElementById("marksobtained")
 const termAveragePercent = document.getElementById("avgpercent")
 const tableReport = document.getElementById("table-report")
 const thirdTermReportTable = document.getElementById("table-report-thirdterm")
-const attendanceTableHeadRow = document.getElementById("stdattendance-tblheadrow")
-const attendanceTableBodyRow = document.getElementById("stdattendance-tblbodyrow")
 
 // view student scores
 const viewScores = (admNo, term, session) => {
@@ -834,8 +895,6 @@ const viewScores = (admNo, term, session) => {
                 tblrow.appendChild(tblremark)
                 resultBody.appendChild(tblrow)
                 if (response.data.termName == 'third') {
-                    // tableReport.style.display = "none"
-                    // thirdTermReportTable.style.display = "block"
                     let ttblrow = document.createElement("tr")
                     let tblserialno = document.createElement("th")
                     let tblsubject = document.createElement("td")
@@ -873,7 +932,6 @@ const viewScores = (admNo, term, session) => {
                         tblremark.innerText = "راسب"
                     }
 
-                    // tblremark.innerText = response.data.result[i].remark 
                     ttblrow.appendChild(tblserialno)
                     ttblrow.appendChild(tblsubject)
                     ttblrow.appendChild(tbltestscore)
@@ -893,22 +951,6 @@ const viewScores = (admNo, term, session) => {
             termMarkObtained.value = response.data.marksObtained.toFixed(2)
             termAveragePercent.value = response.data.avgPercentage.toFixed(2)
             nameBar.innerText = `Displaying ${response.data.termName} term result for ${response.data.message}`
-
-            for (let k = 0; k < response.data.attendance.length; k++) {
-                let tblattdncdate = document.createElement("th")
-                tblattdncdate.innerText = response.data.attendance[k].termdate
-                attendanceTableHeadRow.appendChild(tblattdncdate)
-                let tblattdncstatus = document.createElement("td")
-                // tblattdncstatus.innerText = response.data.attendance[k].presence
-                if (response.data.attendance[k].presence == 'yes') {
-                    tblattdncstatus.innerHTML = `<i class="fa fa-check ispresenticon" id="ispresenticon"></i>`
-                }
-                else {
-                    tblattdncstatus.innerHTML = `<i class="fa fa-minus isabsenticon" id="isabsenticon"></i>`
-                }
-                attendanceTableBodyRow.appendChild(tblattdncstatus)
-
-            }
         })
         .catch(function (error) {
             if (error.response) {
@@ -942,8 +984,6 @@ viewReportButton.addEventListener("click", (e) => {
     e.preventDefault();
     resultBody.innerHTML = "";
     thirdTermResultBody.innerHTML = "";
-    attendanceTableHeadRow.innerHTML = "";
-    attendanceTableBodyRow.innerHTML = "";
     termAveragePercent.value = "";
     termMarkObtained.value = "";
     nameBar.innerText = "";
@@ -988,8 +1028,6 @@ admissionNumberForReport.addEventListener("change", (e) => {
         if (studentNamesStore[i].admission_number == admissionNumberForReport.value) {
             nameBar.innerText = studentNamesStore[i].student_name
         }
-    attendanceTableHeadRow.innerHTML = "";
-    attendanceTableBodyRow.innerHTML = "";
 });
 // open report form
 viewReportLink.addEventListener("click", (e) => {
@@ -1121,7 +1159,14 @@ addSubjectSelect.addEventListener("change", (e) => {
                     title: "Invalid Score!",
                     text: "Please check the test or exam score inputted"
                 });
-            } else {
+            } else if (+tblcol2.firstElementChild.value < 0 || +tblcol3.firstElementChild.value < 0) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Invalid input detected",
+                    text: "Score cannot be less than zero"
+                });
+            }
+            else {
                 tblcol4.innerText = +tblcol2.firstElementChild.value + (+tblcol3.firstElementChild.value);
                 let addSubjecttotal = +tblcol4.innerText;
 
@@ -1144,9 +1189,9 @@ addSubjectSelect.addEventListener("change", (e) => {
             }
             let addSubjectremark = tblcol5.innerText;
         })
-         // check if subject is already entered
-        if (addResultBody.children.length > 1){
-            for (let count = 0; count < addResultBody.childElementCount-1; count++) {
+        // check if subject is already entered
+        if (addResultBody.children.length > 1) {
+            for (let count = 0; count < addResultBody.childElementCount - 1; count++) {
                 if (addResultBody.children[count].firstElementChild.nextElementSibling.innerText == addSubjectSelect.value) {
                     Swal.fire({
                         icon: "error",
@@ -1177,8 +1222,8 @@ addOtherSubject.addEventListener("keyup", (e) => {
             }
         }
         // check if subject is already entered
-        if (addResultBody.children.length > 1){
-            for (let count = 0; count < addResultBody.childElementCount-1; count++) {
+        if (addResultBody.children.length > 1) {
+            for (let count = 0; count < addResultBody.childElementCount - 1; count++) {
                 if (addResultBody.children[count].firstElementChild.nextElementSibling.innerText == addOtherSubject.value) {
                     Swal.fire({
                         icon: "error",
@@ -1210,8 +1255,344 @@ scoresTable.addEventListener("click", (e) => {
 // add student scores
 const addScores = ({ ...scoreinfo }, admNo) => {
     let errorMsg;
+
     axios
-        .post(`${baseUrl}/scores/addScores/?admNo=${admNo}`, scoreinfo,
+        .post(
+            `${baseUrl}/scores/addScores/?admNo=${admNo}`,
+            scoreinfo,
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        )
+        .then(function (response) {
+
+            console.log(response);
+
+            // ==============================
+            // NUMBER OF SUBJECTS NOT SET
+            // ==============================
+            if (response.data.status === "needs_subject_count") {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "Number of Subjects Not Set",
+                    text: "Please enter the total number of subjects offered for this class and term.",
+                    input: "number",
+                    inputAttributes: {
+                        min: 1,
+                        step: 1
+                    },
+                    inputPlaceholder: "e.g. 10",
+                    showCancelButton: true,
+                    confirmButtonText: "Save & Submit",
+                    cancelButtonText: "Cancel",
+                    inputValidator: (value) => {
+                        if (!value || Number(value) < 1) {
+                            return "Please enter a valid number of subjects";
+                        }
+
+                        if (!Number.isInteger(Number(value))) {
+                            return "Please enter a whole number";
+                        }
+                    }
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+
+                        const numberOfSubjects = Number(result.value);
+
+                        // Send the same score information again,
+                        // now including the subject count.
+                        const updatedScoreInfo = {
+                            ...scoreinfo,
+                            numberOfSubjects
+                        };
+
+                        addScores(updatedScoreInfo, admNo);
+                    }
+                });
+
+                return;
+            }
+
+            // ==============================
+            // NORMAL SUCCESS
+            // ==============================
+            Swal.fire({
+                icon: "success",
+                title: "Successful",
+                text: response.data.message
+            });
+
+            addTermComment.value = "";
+
+            for (
+                let count = 0;
+                count < addResultBody.childElementCount;
+                count++
+            ) {
+                let subjectNameTD =
+                    addResultBody.children[count]
+                        .firstElementChild
+                        .nextElementSibling;
+
+                let subjectName = subjectNameTD.innerText;
+
+                let testScoreTD =
+                    subjectNameTD.nextElementSibling;
+
+                testScoreTD.firstElementChild.value = "";
+
+                let examScoreTD =
+                    testScoreTD.nextElementSibling;
+
+                examScoreTD.firstElementChild.value = "";
+
+                let totalScoreTD =
+                    examScoreTD.nextElementSibling;
+
+                totalScoreTD.innerText = "";
+
+                let remarkTD =
+                    totalScoreTD.nextElementSibling;
+
+                remarkTD.innerText = "";
+            }
+        })
+
+        .catch(function (error) {
+
+            if (error.response) {
+
+                console.log(error.response.data);
+                console.log(error.response.status);
+                console.log(error.response.headers);
+
+                errorMsg = error.response.data.message;
+
+            } else if (error.request) {
+
+                console.log(error.request);
+
+                errorMsg = "Network Error";
+
+            } else {
+                console.log("Error", error.message);
+                errorMsg = error.message;
+            }
+
+            Swal.fire({
+                icon: "error",
+                title: "Error Processing Input",
+                text: errorMsg
+            });
+        });
+};
+
+// listen for click on the submit scores button
+submitScoresButton.addEventListener("click", (e) => {
+    let scores = [];
+    e.preventDefault();
+
+    let admNo = addAdmNo.value;
+    let sessionName = addSession.value;
+    let className = addClass.value;
+    let termName = addTerm.value;
+    let comment = addTermComment.value;
+    let programme = teacherDetails.teacherProgramme;
+
+    let subjects = [];
+
+    let formdata = {
+        programme,
+        sessionName,
+        className,
+        term: {
+            termName,
+            subjects,
+            comment
+        }
+    };
+
+    if (
+        admNo == "" ||
+        sessionName == "" ||
+        className == "" ||
+        termName == "" ||
+        comment == ""
+    ) {
+        Swal.fire({
+            icon: "error",
+            title: "Empty input detected",
+            text: "Please fill out all fields"
+        });
+    }
+
+    else if (
+        addResultBody.childElementCount !=
+        classSubjectsReturned.length
+    ) {
+        Swal.fire({
+            icon: "error",
+            title: "Something missing",
+            text: "Looks like you haven't inputted all subjects' scores for this student"
+        });
+    }
+
+    else {
+
+        // ==============================
+        // COLLECT SUBJECT SCORES
+        // ==============================
+
+        for (
+            let count = 0;
+            count < addResultBody.childElementCount;
+            count++
+        ) {
+            let subjectNameTD =
+                addResultBody.children[count]
+                    .firstElementChild
+                    .nextElementSibling;
+
+            let subjectName = subjectNameTD.innerText;
+
+            let testScoreTD =
+                subjectNameTD.nextElementSibling;
+
+            let testScore =
+                testScoreTD.firstElementChild.value;
+
+            let examScoreTD =
+                testScoreTD.nextElementSibling;
+
+            let examScore =
+                examScoreTD.firstElementChild.value;
+
+            let totalScoreTD =
+                examScoreTD.nextElementSibling;
+
+            let totalScore =
+                totalScoreTD.innerText;
+
+            let remarkTD =
+                totalScoreTD.nextElementSibling;
+
+            let remark =
+                remarkTD.innerText;
+
+            if (
+                testScore == "" ||
+                examScore == "" ||
+                totalScore == ""
+            ) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Empty input detected",
+                    text: "Please fill out all fields"
+                });
+
+                subjects = [];
+                break;
+            }
+
+            let subject = {
+                subjectName,
+                testScore,
+                examScore,
+                totalScore,
+                remark
+            };
+
+            subjects.push(subject);
+        }
+
+        // ==============================
+        // ONLY CONTINUE IF ALL SUBJECTS
+        // WERE COLLECTED
+        // ==============================
+        if (subjects.length === classSubjectsReturned.length) {
+            // ==========================================
+            // CHECK WHETHER ANY SUBJECT HAS TOTAL = 0
+            // ==========================================
+            const hasZeroScore = subjects.some(
+                subject => Number(subject.totalScore) === 0
+            );
+
+            formdata.term.subjects = subjects;
+
+            if (hasZeroScore) {
+                Swal.fire({
+                    icon: "question",
+                    title: "Number of subjects offered",
+                    text: "A subject has a total score of 0. How many subjects were offered for this class this term?",
+                    input: "number",
+                    inputAttributes: {
+                        min: 1,
+                        step: 1
+                    },
+                    inputValue: "",
+                    showCancelButton: true,
+                    confirmButtonText: "Save & Submit",
+                    cancelButtonText: "Cancel",
+                    inputValidator: (value) => {
+                        if (
+                            !value ||
+                            Number(value) < 1 ||
+                            !Number.isInteger(Number(value)) ||
+                            Number(value) > classSubjectsReturned.length
+                        ) {
+                            return `Please enter a valid number of subjects (1-${classSubjectsReturned.length})`;
+                        }
+                    }
+                }).then((result) => {
+
+                    if (result.isConfirmed) {
+                        formdata.numberOfSubjects = Number(result.value);
+                        addScores(formdata, admNo);
+                    }
+
+                });
+            } else {
+                addScores(formdata, admNo);
+            }
+        }
+    }
+});
+
+
+// ******************** GENERATE STUDENTS POSITIONS **********************
+// **********************************************************************
+const generatePositionLink = document.getElementById("generateposition-link")
+const generatePositionForm = document.getElementById("generateposition-form")
+const closegeneratePositionForm = document.getElementById("generateposition-closeicon")
+const classnameForgeneratePosition = document.getElementById("classname-forgenposition")
+const programmeForgeneratePosition = document.getElementById("programme-forgenposition")
+const termForgeneratePosition = document.getElementById("term-forgenposition")
+const sessionForgeneratePosition = document.getElementById("session-forgenposition")
+const generatePositionButton = document.getElementById("generateposition-btn")
+const generateAttendanceButton = document.getElementById("generateattendance-btn")
+
+// open generate position form
+generatePositionLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    generatePositionForm.style.display = "block";
+    sidebar.style.display = "none";
+});
+
+// close generate positions form
+closegeneratePositionForm.addEventListener("click", (e) => {
+    e.preventDefault();
+    generatePositionForm.style.display = "none";
+});
+
+// generate positions
+const generatePosition = (classname, programme, term, session) => {
+    let errorMsg;
+    axios
+        .get(`${baseUrl}/scores/generatePosition/?className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -1223,21 +1604,8 @@ const addScores = ({ ...scoreinfo }, admNo) => {
             Swal.fire({
                 icon: "success",
                 title: "Successful",
-                text: response.data.message
+                text: "Positons can now display on students' report cards"
             });
-            addTermComment.value = "";
-            for (let count = 0; count < addResultBody.childElementCount; count++) {
-                let subjectNameTD = addResultBody.children[count].firstElementChild.nextElementSibling;
-                let subjectName = subjectNameTD.innerText;
-                let testScoreTD = subjectNameTD.nextElementSibling
-                testScoreTD.firstElementChild.value = ""
-                let examScoreTD = testScoreTD.nextElementSibling
-                examScoreTD.firstElementChild.value = ""
-                let totalScoreTD = examScoreTD.nextElementSibling
-                totalScoreTD.innerText = ""
-                let remarkTD = totalScoreTD.nextElementSibling
-                remarkTD.innerText = ""
-            }
         })
         .catch(function (error) {
             if (error.response) {
@@ -1266,83 +1634,93 @@ const addScores = ({ ...scoreinfo }, admNo) => {
         });
 };
 
-// listen for click on the submit scores button
-submitScoresButton.addEventListener("click", (e) => {
-    let scores = []
+// click button to request positions generation
+generatePositionButton.addEventListener("click", (e) => {
     e.preventDefault();
-    let admNo = addAdmNo.value;
-    let sessionName = addSession.value;
-    let className = addClass.value;
-    let termName = addTerm.value;
-    let comment = addTermComment.value;
-    let subjects = [];
-    let formdata = {
-        sessionName,
-        className,
-        term: {
-            termName,
-            subjects,
-            comment
-        }
-    }
-    if (admNo == "" || sessionName == "" || className == "" || termName == "" || comment == "") {
+    const className = classnameForgeneratePosition.value
+    const programme = programmeForgeneratePosition.value
+    const sessionName = sessionForgeneratePosition.value
+    const termName = termForgeneratePosition.value
+
+    if (programme == "select a programme" || className == "select a class") {
         Swal.fire({
             icon: "error",
-            title: "Empty input detected",
-            text: "Please fill out all fields"
+            title: "Invalid Input",
+            text: "Check the programme or class you entered"
         });
     }
-    else if (addResultBody.childElementCount != classSubjectsReturned.length) {
-        Swal.fire({
-            icon: "error",
-            title: "Something missing",
-            text: "Looks like you haven't inputted all subjects' scores for this student"
-        });
-    }
-    else {
-        for (let count = 0; count < addResultBody.childElementCount; count++) {
-            let subjectNameTD = addResultBody.children[count].firstElementChild.nextElementSibling;
-            let subjectName = subjectNameTD.innerText;
-            let testScoreTD = subjectNameTD.nextElementSibling
-            let testScore = testScoreTD.firstElementChild.value
-            let examScoreTD = testScoreTD.nextElementSibling
-            let examScore = examScoreTD.firstElementChild.value
-            let totalScoreTD = examScoreTD.nextElementSibling
-            let totalScore = totalScoreTD.innerText
-            let remarkTD = totalScoreTD.nextElementSibling
-            let remark = remarkTD.innerText
+    else
+        generatePosition(className, programme, termName, sessionName)
+});
 
-            if (testScore == "" || examScore == "" || totalScore == "") {
-                Swal.fire({
-                    icon: "error",
-                    title: "Empty input detected",
-                    text: "Please fill out all fields"
-                });
-                subjects = [];
-                break;
-            }
-
-            if (totalScore != 0) {
-                let subject = {
-                    subjectName,
-                    testScore,
-                    examScore,
-                    totalScore,
-                    remark
+// generate attendance
+const generateAttendance = (classname, programme, term, session) => {
+    let errorMsg;
+    axios
+        .get(`${baseUrl}/scores/generateAttendance/?className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`,
+            {
+                headers: {
+                    'Authorization': 'Bearer ' + token
                 }
-                subjects.push(subject)
             }
+        )
+        .then(function (response) {
+            console.log(response)
+            Swal.fire({
+                icon: "success",
+                title: "Successful",
+                text: "Attendance has been generated"
+            });
+        })
+        .catch(function (error) {
+            if (error.response) {
+                // The request was made and the server responded with a status code
+                // that falls out of the range of 2xx
+                console.log(error.response.data);
+                console.log(error.response.status);
+                console.log(error.response.headers);
+                errorMsg = error.response.data.message
+            } else if (error.request) {
+                // The request was made but no response was received
+                // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
+                // http.ClientRequest in node.js
+                console.log(error.request);
+                errorMsg = "Network Error"
+            } else {
+                // Something happened in setting up the request that triggered an Error
+                console.log('Error', error.message);
+                errorMsg = error.message
+            }
+            Swal.fire({
+                icon: "error",
+                title: "Error Processing Input",
+                text: errorMsg
+            });
+        });
+};
 
-        }
-        if (subjects.length != 0)
-            addScores(formdata, admNo);
+// click button to request attendance generation
+generateAttendanceButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    const className = classnameForgeneratePosition.value
+    const programme = programmeForgeneratePosition.value
+    const sessionName = sessionForgeneratePosition.value
+    const termName = termForgeneratePosition.value
+
+    if (programme == "select a programme" || className == "select a class") {
+        Swal.fire({
+            icon: "error",
+            title: "Invalid Input",
+            text: "Check the programme or class you entered"
+        });
     }
-})
+    else
+        generateAttendance(className, programme, termName, sessionName)
+});
 
 
 // ******************** CLASS REPORT **************************************
 // **********************************************************************
-// const classReportLink = document.getElementById("viewclassreport-link")
 const reportClassScoresForm = document.getElementById("viewclassscores-form")
 const closeClassReportFormBtn = document.getElementById("viewclassreport-icon")
 const viewClassReportLink = document.getElementById("classreport-link")
@@ -1385,10 +1763,45 @@ const displayClassReport = (classname, programme, term, session) => {
         )
         .then(function (response) {
             console.log(response)
+            // to list the students who dont have scores for the term
+            let unscoredHtml = "";
+            if (response.data.unscoredStudents.length > 0) {
+                unscoredHtml = `
+        <br>
+        <div style="text-align:left;">
+            <strong>Students without scores for this term (${response.data.unscoredCount}):</strong>
+            <div style="
+                margin-top:10px;
+                max-height:220px;
+                overflow-y:auto;
+                border:1px solid #ddd;
+                border-radius:5px;
+                padding:10px;
+                background:#f8f9fa;
+            ">
+                ${response.data.unscoredStudents
+                        .map(
+                            (student, index) =>
+                                `<div style="margin-bottom:6px;">
+                                 ${index + 1}. ${student.firstName} ${student.lastName} (${student.admNo})
+                            </div>`
+                        )
+                        .join("")}
+            </div>
+        </div>
+    `;
+            }
+
             Swal.fire({
                 icon: "success",
                 title: "Successful",
-                // text:  response.data.message
+                html: `
+        <div style="text-align:left;">
+            ${response.data.message}
+            ${unscoredHtml}
+        </div>
+    `,
+                width: "650px"
             });
 
             let tblserialnohead = document.createElement("th")
@@ -1615,8 +2028,8 @@ submitRequestForAttendance.addEventListener("click", (e) => {
     }
     else if (attendanceOptionSelect.value == "edit student attendance") {
         let admNo = admissionNoForAttendance.value;
-        let attendanceDate = dateInputField.value;
-        if (admNo == "" || attendanceDate == "") {
+        let termdate = dateInputField.value;
+        if (admNo == "" || termdate == "") {
             Swal.fire({
                 icon: "error",
                 title: "Empty Input Detected",
@@ -1629,7 +2042,7 @@ submitRequestForAttendance.addEventListener("click", (e) => {
             const term = termForAttendance.value
             const session = sessionForAttendance.value
             const atdDate = {
-                attendanceDate
+                termdate
             }
             editStudentAttendance(admNo, classname, programme, term, session, atdDate)
         }
@@ -1733,22 +2146,21 @@ const markAttendanceRequest = () => {
                     let stdAttendance = {
                         admissionNumber,
                         student_name,
-                        termdate,
                         presence
                     }
                     attendance.push(stdAttendance)
                 }
-                markAttendance(attendance, classname, programme, term, session)
+                markAttendance(attendance, classname, programme, term, session, termdate)
             }
         });
     }
 };
 
 // mark attendance 
-const markAttendance = (stdattendance, classname, programme, term, session) => {
+const markAttendance = (stdattendance, classname, programme, term, session, termdate) => {
     let errorMsg;
     axios
-        .post(`${baseUrl}/attendance/markAttendance/?className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`, stdattendance,
+        .post(`${baseUrl}/attendance2/markAttendance/?className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}&termdate=${termdate}`, stdattendance,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -1795,7 +2207,7 @@ const markAttendance = (stdattendance, classname, programme, term, session) => {
 const displayWklyAttendanceReport = (classname, programme, term, session) => {
     let errorMsg;
     axios
-        .get(`${baseUrl}/attendance/viewAttendance/?className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`,
+        .get(`${baseUrl}/attendance2/viewAttendance/?className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -1809,60 +2221,82 @@ const displayWklyAttendanceReport = (classname, programme, term, session) => {
                 title: "Successful",
                 // text:  response.data.message
             });
-            tableWklyAttendance.style.display = "block"
-            // wklyAttendanceLabel.style.display = "block"
-            let atdtblrowhead = document.createElement("tr")
-            let atdtblserialnohead = document.createElement("th")
-            let atdtbladmnohead = document.createElement("th")
-            let atdtblnamehead = document.createElement("th")
-            atdtblserialnohead.innerText = "Serial No"
-            atdtbladmnohead.innerText = "Admission No"
-            atdtblnamehead.innerText = "Name"
-            atdtblrowhead.appendChild(atdtblserialnohead)
-            atdtblrowhead.appendChild(atdtbladmnohead)
-            atdtblrowhead.appendChild(atdtblnamehead)
-            tableHeadWklyAttendance.appendChild(atdtblrowhead)
+            tableWklyAttendance.style.display = "block";
 
-            for (let i = 0; i < response.data.attendanceExists.length; i++) {
-                let atdtblrow = document.createElement("tr")
-                let atdtblserialno = document.createElement("th")
-                let atdtbladmno = document.createElement("td")
-                let atdtblname = document.createElement("td")
-                atdtblserialno.innerText = i + 1
-                atdtbladmno.innerText = response.data.attendanceExists[i].admissionNumber
-                atdtblname.innerText = response.data.attendanceExists[i].student_name
-                atdtblrow.appendChild(atdtblserialno)
-                atdtblrow.appendChild(atdtbladmno)
-                atdtblrow.appendChild(atdtblname)
+            const students = response.data.students;
+            const dates = response.data.dates;
 
-                //attendance
-                const requestedsessionatd = response.data.attendanceExists[i].attendanceRecord.find(asession => asession.sessionName == session)
-                const requestedtermatd = requestedsessionatd.term.find(aterm => aterm.termName == term)
-                if (i == 0) {  //adding term dates as heading for attendance table
-                    for (let k = 0; k < requestedtermatd.attendance.length; k++) {
-                        const dateToAdd = requestedtermatd.attendance[k].termdate
-                        let tbldate = document.createElement("th")
-                        tbldate.innerText = dateToAdd
-                        atdtblrowhead.appendChild(tbldate)
+            // ---------- TABLE HEADER ----------
+            let headerRow = document.createElement("tr");
+
+            const thSerial = document.createElement("th");
+            const thAdmNo = document.createElement("th");
+            const thName = document.createElement("th");
+            const thPercent = document.createElement("th");
+
+            thSerial.innerText = "Serial No";
+            thAdmNo.innerText = "Admission No";
+            thName.innerText = "Name";
+            thPercent.innerText = "Attendance %";
+
+            headerRow.appendChild(thSerial);
+            headerRow.appendChild(thAdmNo);
+            headerRow.appendChild(thName);
+            headerRow.appendChild(thPercent);
+
+            // add term dates as columns
+            dates.forEach(dateStr => {
+                const thDate = document.createElement("th");
+                const dateObj = new Date(dateStr);
+                thDate.innerText = dateObj.toLocaleDateString();
+                headerRow.appendChild(thDate);
+            });
+
+            tableHeadWklyAttendance.appendChild(headerRow);
+
+            // ---------- STUDENT ROWS ----------
+            students.forEach((student, index) => {
+                const tr = document.createElement("tr");
+
+                const tdSerial = document.createElement("th");
+                tdSerial.innerText = index + 1;
+
+                const tdAdmNo = document.createElement("td");
+                tdAdmNo.innerText = student.admissionNumber;
+
+                const tdName = document.createElement("td");
+                tdName.innerText = student.student_name;
+
+                const tdPercent = document.createElement("td");
+                tdPercent.innerText = student.attendancePercentage + "%";
+
+                tr.appendChild(tdSerial);
+                tr.appendChild(tdAdmNo);
+                tr.appendChild(tdName);
+                tr.appendChild(tdPercent);
+
+                // add attendance per date
+                dates.forEach(dateStr => {
+                    const td = document.createElement("td");
+                    const status = student.attendanceByDate[dateStr];
+
+                    if (status === true) {
+                        td.innerText = "✔";
+                        td.style.backgroundColor = "#368014";
+                        td.style.color = "#fff";
+                    } else if (status === false) {
+                        td.innerText = "✖";
+                        td.style.backgroundColor = "#970202";
+                        td.style.color = "#fff";
+                    } else {
+                        td.innerText = "-"; // student joined late or no record
                     }
-                }
-                for (let k = 0; k < requestedtermatd.attendance.length; k++) {
-                    const presentStatus = requestedtermatd.attendance[k].presence
-                    let tblpresence = document.createElement("td")
-                    if (presentStatus == 'yes') {
-                        tblpresence.innerText = "Present"
-                        tblpresence.style.backgroundColor = "#368014"
-                        tblpresence.style.color = "#ffffff"
-                    }
-                    else {
-                        tblpresence.innerText = "-"
-                        tblpresence.style.backgroundColor = "#970202"
-                        tblpresence.style.color = "#FFFFFF"
-                    }
-                    atdtblrow.appendChild(tblpresence)
-                }
-                tableBodyForWklyAttendance.appendChild(atdtblrow)
-            }
+
+                    tr.appendChild(td);
+                });
+
+                tableBodyForWklyAttendance.appendChild(tr);
+            });
         })
         .catch(function (error) {
             if (error.response) {
@@ -1892,11 +2326,11 @@ const displayWklyAttendanceReport = (classname, programme, term, session) => {
         });
 };
 
-//change attendance date
-const editStudentAttendance = (admNo, classname, programme, term, session, atdDate) => {
+//change attendance status
+const editStudentAttendance = (admNo, classname, programme, term, session, termdate) => {
     let errorMsg;
     axios
-        .patch(`${baseUrl}/attendance/changeAttendanceStatus/?admissionNumber=${admNo}&className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`, atdDate,
+        .patch(`${baseUrl}/attendance2/changeAttendanceStatus/?admissionNumber=${admNo}&className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`, termdate,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -1978,7 +2412,7 @@ const editAttendanceDateRequest = () => {
 const editAttendanceDate = (prevdate, classname, programme, term, session, newdate) => {
     let errorMsg;
     axios
-        .patch(`${baseUrl}/attendance/changeAttendanceDate/?prevDate=${prevdate}&className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`, newdate,
+        .patch(`${baseUrl}/attendance2/changeAttendanceDate/?prevDate=${prevdate}&className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`, newdate,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -2056,7 +2490,7 @@ const deleteDayAttendanceRequest = () => {
 const deleteDayAttendance = (attendanceDate, classname, programme, term, session) => {
     let errorMsg;
     axios
-        .delete(`${baseUrl}/attendance/deleteDayAttendance/?atdDate=${attendanceDate}&className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`,
+        .delete(`${baseUrl}/attendance2/deleteDayAttendance/?termdate=${attendanceDate}&className=${classname}&programme=${programme}&termName=${term}&sessionName=${session}`,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -2544,6 +2978,8 @@ const deleteAssessment = (className, programme, taskInfo) => {
 // SET CLASS DETAILS
 const setClassDetailsLink = document.getElementById("set-classdetails")
 const setClassDetailsForm = document.getElementById("class-detailsform")
+const sessionForClassDetails = document.getElementById("setdetails-session")
+const termForClassDetails = document.getElementById("setdetails-term")
 const formToSubmitDetails = document.getElementById("form-classdetails")
 const noOfstudentsInClass = document.getElementById("noInClass")
 const imgFile = document.getElementById("imgfile")
@@ -2817,157 +3253,10 @@ switchClassCloseIcon.addEventListener("click", (e) => {
 // logout
 logoutLink.addEventListener("click", (e) => {
     e.preventDefault();
-    localStorage.clear()
-    window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
-    // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+    localStorage.removeItem("access_token");
+      // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
+    window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
 });
 
 
 
-const addStudentLink = document.getElementById("add-student")
-const addStudentForm = document.getElementById("studentadd-form")
-
-const studentFNameInput = document.getElementById("stud-name-first")
-const studentLNameInput = document.getElementById("stud-name-last")
-const stdadmissionNumber = document.getElementById("stud-admno")
-const studentEmailInput = document.getElementById("stud-email")
-const studentGenderInput = document.getElementById("stud-gender")
-const studentStreetlInput = document.getElementById("stud-street")
-const studentCityInput = document.getElementById("stud-city")
-const studentStateInput = document.getElementById("stud-state")
-const studentPhoneInput = document.getElementById("stud-phone")
-const parentEmailInput = document.getElementById("stud-parent-email")
-const studentEntryClass = document.getElementById("stud-entry-class")
-const studentOrigin = document.getElementById("stud-origin")
-const studentMaritalStatus = document.getElementById("stud-mstatus")
-const studentProgramme = document.getElementById("stud-prg")
-
-const clearStdFrmLink = document.getElementById("clearfrm-btn")
-const closeStdFrmLink = document.getElementById("closefrm-btn")
-
-const sendButton = document.getElementById("send-btn")
-
-// display add student form
-addStudentLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    addStudentForm.style.display = "block"
-    sidebar.style.display = "none"
-});
-
-// register a new student
-const registerStudent = (studentInfo) => {
-    let errorMsg;
-    axios
-        .post(`${baseUrl}/student/registerStudent`, studentInfo, {
-            headers: {
-                'Authorization': 'Bearer ' + token
-            }
-        })
-        .then(function (response) {
-            console.log(response)
-            Swal.fire({
-                icon: "success",
-                title: "Successful",
-                text: response.data.message
-            });
-            //clear the form fields after successful submission
-            stdadmissionNumber.value = "";
-            studentFNameInput.value = ""
-            studentLNameInput.value = "";
-            studentEmailInput.value = "";
-            studentGenderInput.value = "";
-            studentStreetlInput.value = "";
-            studentCityInput.value = "";
-            studentStateInput.value = "";
-            studentPhoneInput.value = "";
-            parentEmailInput.value = "";
-            studentEntryClass.value = "";
-            studentOrigin.value = "";
-            studentMaritalStatus.value = "";
-        })
-        .catch(function (error) {
-            if (error.response) {
-                // The request was made and the server responded with a status code
-                // that falls out of the range of 2xx
-                console.log(error.response.data);
-                console.log(error.response.status);
-                console.log(error.response.headers);
-                errorMsg = error.response.data.message
-            } else if (error.request) {
-                // The request was made but no response was received
-                // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
-                // http.ClientRequest in node.js
-                console.log(error.request);
-                errorMsg = "Network Error"
-            } else {
-                // Something happened in setting up the request that triggered an Error
-                console.log('Error', error.message);
-                errorMsg = error.message
-            }
-            Swal.fire({
-                icon: "error",
-                title: "Error Processing Input",
-                text: errorMsg
-            });
-        });
-};
-
-// submit student form
-sendButton.addEventListener("click", (e) => {
-    e.preventDefault();
-    const admNo = stdadmissionNumber.value;
-    const firstName = studentFNameInput.value
-    const lastName = studentLNameInput.value;
-    let email = studentEmailInput.value;
-    const gender = studentGenderInput.value;
-    const address = studentStreetlInput.value + " " + studentCityInput.value + " " + studentStateInput.value;
-    const phoneNumber = studentPhoneInput.value;
-    const parentEmail = parentEmailInput.value
-    const entryClass = studentEntryClass.value
-    const presentClass = studentEntryClass.value
-    const stateOfOrigin = studentOrigin.value
-    const maritalStatus = studentMaritalStatus.value
-    const programme = studentProgramme.value
-    if (email == "") email = "nothing@nil.com"
-    const formData = {
-        admNo,
-        firstName,
-        lastName,
-        email,
-        gender,
-        address,
-        phoneNumber,
-        parentEmail,
-        entryClass,
-        stateOfOrigin,
-        maritalStatus,
-        programme,
-        presentClass
-
-    }
-    registerStudent(formData);
-});
-
-//clear student form
-clearStdFrmLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    stdadmissionNumber.value = "";
-    studentFNameInput.value = ""
-    studentLNameInput.value = "";
-    studentEmailInput.value = "";
-    studentGenderInput.value = "";
-    studentStreetlInput.value = "";
-    studentCityInput.value = "";
-    studentStateInput.value = "";
-    studentPhoneInput.value = "";
-    parentEmailInput.value = "";
-    studentEntryClass.value = "";
-    studentOrigin.value = "";
-    studentMaritalStatus.value = "";
-});
-
-//close student form
-closeStdFrmLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    addStudentForm.style.display = "none"
-});

@@ -1,5 +1,5 @@
-const baseUrl = "https://result-proc-system.onrender.com/api/v1"
-// const baseUrl = "http://localhost:5000/api/v1"
+// const baseUrl = "https://result-proc-system.onrender.com/api/v1"
+const baseUrl = "http://localhost:5000/api/v1"
 
 const fullName = document.getElementById("fullname")
 const emailAddress = document.getElementById("email")
@@ -26,7 +26,7 @@ const sendMessage = (messageInfo) => {
             Swal.fire({
                 icon: "success",
                 title: "Successful",
-                text: response.data
+                text: response.data.message
             });
             fullName.value = "";
             emailAddress.value = "";
@@ -70,7 +70,7 @@ submitMessageButton.addEventListener("click", (e) => {
     let    subject = emailSubject.value
     let    message = emailMessage.value
 
-    if (fullname =="" || email =="" || subject =="" || message ==""){
+    if (fullname =="" || email =="" || message ==""){
         Swal.fire({
             icon: "error",
             title: "Empty input detected",

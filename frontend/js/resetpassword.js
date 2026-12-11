@@ -17,13 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
         queryDict[item.split("=")[0]] = item.split("=")[1];
       });
     const userId = queryDict.userId;
-    getUserEmail(userId)
+const token = queryDict.token;
+getUserEmail(userId, token);
 });
 
-const getUserEmail = (userId) => {
+const getUserEmail = (userId, token) => {
     let errorMsg;
   axios
-    .post(`${baseUrl}/user/getEmail/${userId}`)
+    .post(`${baseUrl}/user/getEmail/${userId}/${token}`)
     .then(function (response) {
       console.log(response);
         emailInput.value = response.data.user.email;

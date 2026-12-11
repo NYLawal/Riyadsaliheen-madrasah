@@ -130,30 +130,15 @@
           <li class="">
             <a href="#" id="view-students">View Students</a>
           </li>
-          <li>
+          <!-- <li>
             <a href="#" id="add-student">Add Student</a>
+          </li> -->
+          <li class="">
+            <a href="#" id="markattendance-link">Attendance</a>
           </li>
           <li class="">
             <a href="#" id="addscores-link">Add Scores</a>
           </li>
-          <li class="">
-            <a href="#" id="markattendance-link">Attendance</a>
-          </li>
-          <!-- <li class="">
-            <a href="" data-bs-toggle="collapse" aria-expanded="false" role="button" class="dropdown-toggle"
-              data-bs-target="#atdSubmenu" aria-controls="atdSubmenu">Attendance</a>
-            <ul class="collapse list-unstyled" id="atdSubmenu">
-              <li>
-                <a href="#" id="">View</a>
-              </li>
-              <li>
-                <a href="#" id="">Set/Edit</a>
-              </li>
-              <li>
-                <a href="#" id="">Delete</a>
-              </li>
-            </ul>
-          </li> -->
           <li>
             <a href="#" id="updatescores-link">Edit Scores</a>
           </li>
@@ -164,6 +149,9 @@
           <li>
             <!-- scores and attendance for all students in a particular term -->
             <a href="#" id="classreport-link">View Class Report</a>
+          </li>
+          <li>
+            <a href="#" id="generateposition-link">Generate Position&Attendance</a>
           </li>
           <li class="">
             <a href="" data-bs-toggle="collapse" aria-expanded="false" role="button" class="dropdown-toggle"
@@ -277,7 +265,7 @@
     </section>
 
     <!-- Add Student -->
-    <section class="bg-light py-3 studentadd-form" id="studentadd-form">
+    <!-- <section class="bg-light py-3 studentadd-form" id="studentadd-form">
       <div class="container">
         <div class="row justify-content-center">
           <div class="testbox col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-6">
@@ -318,7 +306,9 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="Al-Awwal A-thaanawiy">Al-Awwal A-thaanawiy</option>
+    <option value="A-thaani A-thaanawiy">A-thaani A-thaanawiy</option>
+    <option value="A-thaalith A-thaanawiy">A-thaalith A-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -370,7 +360,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> -->
 
 
     <!-- scores input form -->
@@ -423,8 +413,9 @@
                     <label for="addsession" class="form-label">Session <span class="text-danger">*</span></label>
                     <div class="input-group">
                       <select style="background-color: white" id="addsession">
-                        <option value="2023/2024">2023/2024</option>
-                        <option value="2024/2025">2024/2025</option>
+                        <!-- <option value="2023/2024">2023/2024</option> -->
+                        <!-- <option value="2024/2025">2024/2025</option> -->
+                        <option value="2025/2026">2025/2026</option>
                       </select>
                     </div>
                   </div>
@@ -474,6 +465,11 @@
                       <option value="الدرس العام">الدرس العام</option>
                       <option value="قراءة القرآن">قراءة القرآن</option>
                       <option value="المحفوظة">المحفوظة</option>
+                      <option value="البلاغة">البلاغة</option>
+                      <option value="النصوص">النصوص</option>
+                      <option value="مصطلح الحديث">مصطلح الحديث</option>
+                      <option value="أصول الفقه">أصول الفقه</option>
+                      <option value="علوم القرآن">علوم القرآن</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>
@@ -568,7 +564,8 @@
                     <div class="input-group">
                       <select style="background-color: white" id="session-forreport">
                         <!-- <option value="2023/2024">2023/2024</option> -->
-                        <option value="2024/2025">2024/2025</option>
+                        <!-- <option value="2024/2025">2024/2025</option> -->
+                        <option value="2025/2026">2025/2026</option>
                       </select>
                     </div>
                   </div>
@@ -630,22 +627,6 @@
                     <div class="col-12">
                       <label for="comment" class="form-label">Comment</label>
                       <textarea class="form-control" id="comment-report" rows="3" required></textarea>
-                    </div>
-                  </div>
-                  <div class="row mt-4">
-                    <p>Term Attendance</p>
-                    <div class="table-responsive">
-                      <table class="table table-light bsb-table-xl text-nowrap align-middle text-center"
-                        id="table-attendance">
-                        <thead id="classattendance-tblhead">
-                          <tr id="stdattendance-tblheadrow">
-                          </tr>
-                        </thead>
-                        <tbody id="stdattendance-tblbody">
-                          <tr id="stdattendance-tblbodyrow">
-                          </tr>
-                        </tbody>
-                      </table>
                     </div>
                   </div>
                   <div class="row mt-4" style="padding-left: 0">
@@ -720,6 +701,7 @@
                       <select style="background-color: white" id="session">
                         <!-- <option value="2023/2024">2023/2024</option> -->
                         <option value="2024/2025">2024/2025</option>
+                        <option value="2025/2026">2025/2026</option>
                       </select>
                     </div>
                   </div>
@@ -759,6 +741,11 @@
                       <option value="الدرس العام">الدرس العام</option>
                       <option value="قراءة القرآن">قراءة القرآن</option>
                       <option value="المحفوظة">المحفوظة</option>
+                      <option value="البلاغة">البلاغة</option>
+                      <option value="النصوص">النصوص</option>
+                      <option value="مصطلح الحديث">مصطلح الحديث</option>
+                      <option value="أصول الفقه">أصول الفقه</option>
+                      <option value="علوم القرآن">علوم القرآن</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>
@@ -798,7 +785,6 @@
                   </div>
                 </div>
                 <div class="row" style="padding-left: 0">
-                  <!-- <div class="col"></div> -->
                   <div class="col-12 col-md-6 btn-block">
                     <button type="button" id="updatescores-btn" href="/">
                       Update Score
@@ -907,6 +893,84 @@
       </div>
     </section>
 
+    <!-- Generate Students' Positions -->
+    <section class="py-3 mt-3 mt-md-5 mb-5" id="generateposition-form">
+      <div class="container">
+        <div class="row justify-content-md-center">
+          <div class="col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-8">
+            <h3 class="mb-3 display-5 text-center">Generate Positions and Attendance</h3>
+            <p class="text-secondary mb-1 text-center">
+              Use this form to generate students' positions and finalise their attendance for the term.
+            </p>
+            <hr class="w-50 mx-auto mb-3 mb-xl-9 border-dark-subtle" />
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9 col-xl-9">
+            <div class="card widget-card border-light">
+              <div class="card-body p-4">
+                <button type="button" class="btn-close btn-close closebtn-icon" id="generateposition-closeicon"
+                  aria-label="Close"></button>
+                <form action="/" class="py-3 px-md-4 px-2" id="genpositionreport" style=" box-shadow: none">
+                  <div class="row gy-4 gy-xl-5 mb-3">
+                    <div class="col-12 col-md-3">
+                      <label for="classname-forgenposition" class="form-label">Class <span
+                          class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <input id="classname-forgenposition">
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-3">
+                      <label for="programme-forgenposition" class="form-label">Programme <span
+                          class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <input id="programme-forgenposition">
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-3">
+                      <label for="term-forgenposition" class="form-label">Term <span
+                          class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <select style="background-color: white" id="term-forgenposition">
+                          <option value="first">First</option>
+                          <option value="second">Second</option>
+                          <option value="third">Third</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-3">
+                      <label for="session-forgenposition" class="form-label">Session <span
+                          class="text-danger">*</span></label>
+                      <div class="input-group">
+                        <select style="background-color: white" id="session-forgenposition">
+                          <!-- <option value="2023/2024">2023/2024</option> -->
+                          <!-- <option value="2024/2025">2024/2025</option> -->
+                          <option value="2025/2026">2025/2026</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col"></div>
+                    <div class="col-12 col-md-4 btn-block">
+                      <button type="button" id="generateposition-btn" href="/">
+                        Gen. Position
+                      </button>
+                    </div>
+                    <div class="col-12 col-md-4 btn-block">
+                      <button type="button" id="generateattendance-btn" href="/">
+                        Gen. Attendance
+                      </button>
+                    </div>
+                    <div class="col"></div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Attendance - Mark, View, Edit -->
     <section class="py-5 py-md-3 mt-5 mb-5" id="markattendance-form">
@@ -917,8 +981,8 @@
             <p class="text-secondary mb-1 text-center">
               Select or input values for each field as appropriate. Be sure to select the correct task
               you want to perform before clicking the submit button.
-              <span style="color: rgb(156, 5, 5);">Before submitting any request, make sure you have 
-                the correct term and session selected 
+              <span style="color: rgb(156, 5, 5);">Before submitting any request, make sure you have
+                the correct term and session selected
               </span>
             </p>
             <hr class="w-50 mx-auto mb-3 mb-xl-9 border-dark-subtle" />
@@ -962,7 +1026,7 @@
                       <div class="input-group">
                         <select style="background-color: white" id="session-forattendance">
                           <!-- <option value="2023/2024">2023/2024</option> -->
-                          <option value="2024/2025">2024/2025</option>
+                          <option value="2025/2026">2025/2026</option>
                         </select>
                       </div>
                     </div>
@@ -1063,7 +1127,9 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="Al-Awwal A-thaanawiy">Al-Awwal A-thaanawiy</option>
+                  <option value="A-thaani A-thaanawiy">A-thaani A-thaanawiy</option>
+                  <option value="A-thaalith A-thaanawiy">A-thaalith A-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -1123,7 +1189,9 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="Al-Awwal A-thaanawiy">Al-Awwal A-thaanawiy</option>
+                  <option value="A-thaani A-thaanawiy">A-thaani A-thaanawiy</option>
+                  <option value="A-thaalith A-thaanawiy">A-thaalith A-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -1191,7 +1259,9 @@
                   <option value="awwal idaadiy">awwal idaadiy</option>
                   <option value="thaani idaadiy">thaani idaadiy</option>
                   <option value="thaalith idaadiy">thaalith idaadiy</option>
-                  <option value="mutawasith">mutawasith</option>
+                  <option value="Al-Awwal A-thaanawiy">Al-Awwal A-thaanawiy</option>
+                  <option value="A-thaani A-thaanawiy">A-thaani A-thaanawiy</option>
+                  <option value="A-thaalith A-thaanawiy">A-thaalith A-thaanawiy</option>
                 </select>
               </div>
               <div class="item">
@@ -1235,16 +1305,31 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="testbox col-12 col-md-10 col-lg-8 col-xl-8 col-xxl-6">
-            <form action="https://result-proc-system.onrender.com/api/v1/class/addDetails" method="post"
-              enctype="multipart/form-data" id="form-classdetails">
+            <form action="" method="post" enctype="multipart/form-data" id="form-classdetails">
               <!-- Text input -->
               <div class="item">
-                <label class="form-label" for="pname">No of students in class</label>
+                <label class="form-label" for="setdetails-session">Session</label>
+                <select id="setdetails-session" name="sessionName">
+                  <!-- <option value="2023/2024">2023/2024</option> -->
+                  <!-- <option value="2024/2025">2024/2025</option> -->
+                  <option value="2025/2026">2025/2026</option>
+                </select>
+              </div>
+              <div class="item">
+                <label class="form-label" for="setdetails-term">Term</label>
+                <select id="setdetails-term" name="termName">
+                  <option value="first">First</option>
+                  <option value="second">Second</option>
+                  <option value="third">Third</option>
+                </select>
+              </div>
+              <div class="item">
+                <label class="form-label" for="noInClass">No of students in class</label>
                 <input type="number" id="noInClass" name="noInClass" class="form-control" />
               </div>
               <div class="item">
                 <label class="form-label" for="signature">Choose Signature</label>
-                <input type="file" id="imgfile" accept="image/jpeg, image/png, image/jpg" name="signatureImage">
+                <input type="file" id="imgfile" accept="image/png" name="signatureImage">
                 <output for="" id="output"> </output>
               </div>
               <!-- Submit button -->

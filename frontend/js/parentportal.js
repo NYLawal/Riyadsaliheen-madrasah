@@ -1,5 +1,5 @@
-const baseUrl = "https://result-proc-system.onrender.com/api/v1"
-// const baseUrl = "http://localhost:5000/api/v1"
+// const baseUrl = "https://result-proc-system.onrender.com/api/v1"
+const baseUrl = "http://localhost:5000/api/v1"
 
 const sidebartoggler = document.getElementById("sidebar-toggler")
 const toggler = document.getElementById("toggler-icon")
@@ -25,16 +25,61 @@ const attendanceTableHeadRow = document.getElementById("stdattendance-tblheadrow
 const attendanceTableBodyRow = document.getElementById("stdattendance-tblbodyrow")
 
 const token = localStorage.getItem('access_token')
+const getAuthToken = () => localStorage.getItem('access_token');
 const logoutLink = document.getElementById("logout")
 
+// check if user is logged in
+const checkUserAuthentication = async () => {
+    const currentToken = getAuthToken();
 
+    if (!currentToken) {
+        window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+        return false;
+    }
 
-// var callAddFont = function () {
-// this.addFileToVFS('arialuni-normal.ttf', font);
-// this.addFont('arialuni-normal.ttf', 'arialuni', 'normal');
-// };
-// jsPDF.API.events.push(['addFonts', callAddFont])
+    try {
+        await axios.get(`${baseUrl}/user/checkStatus`);
+        return true;
 
+    } catch (error) {
+        console.log(error);
+
+        if (error.response && (
+            error.response.status === 401 ||
+            error.response.status === 403
+        )) {
+            localStorage.removeItem("access_token");
+            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
+            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Authentication Check Failed",
+                text: "Unable to verify your login. Please try again."
+            });
+        }
+
+        return false;
+    }
+};
+
+axios.interceptors.request.use(
+    (config) => {
+        const currentToken = getAuthToken();
+
+        if (currentToken) {
+            config.headers = config.headers || {};
+            config.headers.Authorization = `Bearer ${currentToken}`;
+        }
+
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
+document.addEventListener("DOMContentLoaded", async () => {
+    await checkUserAuthentication();
+});
 
 //display sidebar
 toggler.addEventListener("click", (e) => {
@@ -143,23 +188,6 @@ const viewScores = (admNo, term, session) => {
             termGrandTotal.value = response.data.grandTotal
             termMarkObtained.value = response.data.marksObtained.toFixed(2)
             termAveragePercent.value = response.data.avgPercentage.toFixed(2)
-            // nameBar.innerText = `Displaying ${response.data.termName} term result for ${response.data.message}`
-
-            for (let k = 0; k < response.data.attendance.length; k++) {
-                let tblattdncdate = document.createElement("th")
-                tblattdncdate.innerText = response.data.attendance[k].termdate
-                attendanceTableHeadRow.appendChild(tblattdncdate)
-                let tblattdncstatus = document.createElement("td")
-                // tblattdncstatus.innerText = response.data.attendance[k].presence
-                if (response.data.attendance[k].presence == 'yes') {
-                    tblattdncstatus.innerHTML = `<i class="fa fa-check ispresenticon" id="ispresenticon"></i>`
-                }
-                else {
-                    tblattdncstatus.innerHTML = `<i class="fa fa-minus isabsenticon" id="isabsenticon"></i>`
-                }
-                attendanceTableBodyRow.appendChild(tblattdncstatus)
-
-            }
         })
         .catch(function (error) {
             if (error.response) {
@@ -814,6 +842,7 @@ const reportCardPresent = document.getElementById("detail-present")
 const reportCardAbsent = document.getElementById("detail-absent")
 const reportCardMaxAttendance = document.getElementById("detail-maxattendance")
 const reportCardClassNumber = document.getElementById("detail-classnumber")
+const reportCardPosition = document.getElementById("detail-position")
 const reportCardTeacherComment = document.getElementById("detail-tcomment")
 const reportCardAmeedComment = document.getElementById("detail-ameedcomment")
 const reportCardTeacherSignature = document.getElementById("detail-tsignature")
@@ -938,7 +967,10 @@ const downloadScores = (admNo, term, session) => {
             reportCardSession.innerText = response.data.sessionName
             reportCardTerm.innerText = response.data.termName
             reportCardClassNumber.innerText = response.data.noInClass
+            reportCardPosition.innerText = response.data.stdPosition
             reportCardMaxAttendance.innerText = response.data.maxAttendance
+            reportCardPresent.innerText = response.data.timesPresent
+            reportCardAbsent.innerText = response.data.timesAbsent
             reportCardTeacherComment.innerText = response.data.comment
             reportCardAmeedComment.innerText = response.data.ameedComment
             reportCardNextTermBegins.innerText = response.data.nextTermDate
@@ -951,21 +983,28 @@ const downloadScores = (admNo, term, session) => {
             reportCardTeacherSignature.innerHTML = `<img crossorigin="anonymous" src= "${response.data.teacherSignature}?t= + ${timestamp}" alt="teacher signature" width="60">`
             reportCardPrincipalSignature.innerHTML = `<img crossorigin="anonymous" src= "${response.data.principalSign}?t= + ${timestamp}" alt="principal signature" width="60">`
             reportCardProprietorSignature.innerHTML = `<img crossorigin="anonymous" src= "${response.data.proprietorSign}?t= + ${timestamp}" alt="proprietor signature" width="60">`
-    
-            function calculateAttendance() {
-                let maxAttendance = response.data.maxAttendance;
-                let timesPresent = 0;
-                let timesAbsent = 0;
-                for (let i = 0; i < response.data.attendance.length; i++) {
-                    if (response.data.attendance[i].presence == 'yes') {
-                        timesPresent = timesPresent + 1
-                    }
-                } reportCardMaxAttendance.innerText = maxAttendance
-                reportCardAbsent.innerText = maxAttendance - timesPresent
-                reportCardPresent.innerText = timesPresent
-            }
-            calculateAttendance()
 
+            if (!response.data.timesPresent) {
+                reportCardPresent.innerText = "N/A"
+            }
+            if (!response.data.timesAbsent) {
+                reportCardAbsent.innerText = "N/A"
+            }
+            if (!response.data.stdPosition) {
+                reportCardPosition.innerText = "N/A"
+            }
+            if (!response.data.noInClass || response.data.noInClass == 0) {
+                reportCardClassNumber.innerText = "N/A";
+            }
+            if (!response.data.teacherSignature) {
+                reportCardTeacherSignature.innerHTML = "Signed";
+            }
+            if (!response.data.principalSign) {
+                reportCardPrincipalSignature.innerHTML = "Signed";
+            }
+            if (!response.data.proprietorSign) {
+                reportCardProprietorSignature.innerHTML = "Signed";
+            }
             // append student scores to report sheet
             for (let i = 0; i < response.data.report.length; i++) {
                 let tblrow = document.createElement("tr")
@@ -989,8 +1028,6 @@ const downloadScores = (admNo, term, session) => {
                 tblrow.appendChild(tblremark)
                 dwnresultBody.appendChild(tblrow)
                 if (response.data.termName == 'third') {
-                    // firstSecondTermTbl.style.display = "none";
-                    // thirdTermTbl.style.display = "block";
                     let ttblrow = document.createElement("tr")
                     let tblserialno = document.createElement("th")
                     let tblsubject = document.createElement("td")
@@ -1027,7 +1064,7 @@ const downloadScores = (admNo, term, session) => {
                     else if (tblcumaverage.innerText >= 0 && tblcumaverage.innerText < 50) {
                         tblremark.innerText = "راسب"
                     }
-                    // tblremark.innerText = response.data.result[i].remark 
+
                     ttblrow.appendChild(tblserialno)
                     ttblrow.appendChild(tblsubject)
                     ttblrow.appendChild(tbltestscore)
@@ -1135,7 +1172,7 @@ closeWklyAttendanceFormBtn.addEventListener("click", (e) => {
 const displayAttendanceReport = (admno, term, session) => {
     let errorMsg;
     axios
-        .get(`${baseUrl}/attendance/viewOneAttendance/?admissionNumber=${admno}&termName=${term}&sessionName=${session}`,
+        .get(`${baseUrl}/attendance2/viewOneAttendance/?admissionNumber=${admno}&termName=${term}&sessionName=${session}`,
             {
                 headers: {
                     'Authorization': 'Bearer ' + token
@@ -1149,46 +1186,53 @@ const displayAttendanceReport = (admno, term, session) => {
                 title: "Successful",
                 // text:  response.data.message
             });
-            tableWklyAttendance.style.display = "block"
-            wklyAttendanceLabel.style.display = "block"
-            wklyAttendanceLabel.style.fontSize = "14px"
-            wklyAttendanceLabel.innerText = `Weekly Attendance for ${response.data.attendanceExists.student_name}`
-            let atdtblrowhead = document.createElement("tr")
-            let atdtbldatehead = document.createElement("th")
-            let atdtblstatushead = document.createElement("th")
-            atdtbldatehead.innerText = "Date"
-            atdtblstatushead.innerText = "Status"
-            atdtblrowhead.appendChild(atdtbldatehead)
-            atdtblrowhead.appendChild(atdtblstatushead)
-            tableHeadWklyAttendance.appendChild(atdtblrowhead)
+            tableWklyAttendance.style.display = "block";
+            wklyAttendanceLabel.style.display = "block";
+            wklyAttendanceLabel.style.fontSize = "14px";
 
-            //attendance
-            const requestedsessionatd = response.data.attendanceExists.attendanceRecord.find(asession => asession.sessionName == session)
-            const requestedtermatd = requestedsessionatd.term.find(aterm => aterm.termName == term)
-            //adding term dates as heading for attendance table
-            for (let k = 0; k < requestedtermatd.attendance.length; k++) {
-                const dateToAdd = requestedtermatd.attendance[k].termdate
-                let atdtblrow = document.createElement("tr")
-                let tbldate = document.createElement("td")
-                tbldate.innerText = dateToAdd
-                atdtblrow.appendChild(tbldate)
+            wklyAttendanceLabel.innerText =
+                `Weekly Attendance for ${response.data.attendanceExists.student_name}`;
 
-                let tblpresence = document.createElement("td")
-                const presentStatus = requestedtermatd.attendance[k].presence
-                if (presentStatus == 'yes') {
-                    tblpresence.innerText = "Present"
-                    tblpresence.style.backgroundColor = "#368014"
-                    tblpresence.style.color = "#ffffff"
+            let atdtblrowhead = document.createElement("tr");
+
+            let atdtbldatehead = document.createElement("th");
+            let atdtblstatushead = document.createElement("th");
+
+            atdtbldatehead.innerText = "Date";
+            atdtblstatushead.innerText = "Status";
+
+            atdtblrowhead.appendChild(atdtbldatehead);
+            atdtblrowhead.appendChild(atdtblstatushead);
+
+            tableHeadWklyAttendance.appendChild(atdtblrowhead);
+
+            // attendance rows
+            const studentAttendance = response.data.attendanceExists.attendance;
+
+            for (let k = 0; k < studentAttendance.length; k++) {
+
+                let atdtblrow = document.createElement("tr");
+
+                let tbldate = document.createElement("td");
+                tbldate.innerText = studentAttendance[k].termdate;
+                atdtblrow.appendChild(tbldate);
+
+                let tblpresence = document.createElement("td");
+
+                if (studentAttendance[k].presence === "yes") {
+                    tblpresence.innerText = "Present";
+                    tblpresence.style.backgroundColor = "#368014";
+                    tblpresence.style.color = "#ffffff";
+                } else {
+                    tblpresence.innerText = "-";
+                    tblpresence.style.backgroundColor = "#970202";
+                    tblpresence.style.color = "#FFFFFF";
                 }
-                else {
-                    tblpresence.innerText = "-"
-                    tblpresence.style.backgroundColor = "#970202"
-                    tblpresence.style.color = "#FFFFFF"
-                }
-                atdtblrow.appendChild(tblpresence)
-                tableBodyForWklyAttendance.appendChild(atdtblrow)
+
+                atdtblrow.appendChild(tblpresence);
+
+                tableBodyForWklyAttendance.appendChild(atdtblrow);
             }
-
         })
         .catch(function (error) {
             if (error.response) {
@@ -1434,9 +1478,10 @@ billingViewGenerateBtn.addEventListener("click", (e) => {
 // LOGOUT ********************************************************************
 // ***************************************************************************
 
+
 logoutLink.addEventListener("click", (e) => {
     e.preventDefault();
-    localStorage.clear()
+    localStorage.removeItem("access_token");
     window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
     // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
 });
