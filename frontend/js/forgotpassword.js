@@ -1,6 +1,5 @@
 
-const baseUrl = "https://result-proc-system.onrender.com/api/v1"
-// const baseUrl = "http://localhost:5000/api/v1"
+const baseUrl = window.APP_CONFIG.apiBaseUrl
 
 const forgotPasswordEmail = document.getElementById("forgotpassword-email");
 const forgotPasswordSubmitBtn = document.getElementById("forgotpassword-submitbtn");

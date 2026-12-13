@@ -31,7 +31,6 @@ playAnthemButton.addEventListener("click", (e) =>{
 
 programmeButton = document.getElementById("hero-button");
 programmeButton.addEventListener("click", (e) =>{
-    e.preventDefault();
-    window.location.href = "https://riyadarabicschool.netlify.app/frontend/programmes.html"      
-    // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/programmes.html"      
+    e.preventDefault();     
+    window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/programmes.html`      
 })

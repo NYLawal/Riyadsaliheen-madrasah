@@ -1,5 +1,4 @@
-// const baseUrl = "https://riyad-school-mgt-system.onrender.com/api/v1"
-const baseUrl = "http://localhost:5000/api/v1"
+const baseUrl = window.APP_CONFIG.apiBaseUrl;
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("passwd");
 const passwordRepeatInput = document.getElementById("passwd-repeat");
@@ -117,74 +116,60 @@ function Redirect() {
                 }).then((result) => {
                     if (result.isConfirmed) {
                         if (otherRole == 'superadmin' || otherRole == 'admin') {
-                            window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
-                            // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/adminPortal.html`
                         }
                         if (otherRole == 'parent') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
+                            
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/parentPortal.html`
                         }
                         else if (otherRole == 'bursar') {
-                            window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
-                            // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/bursarPortal.html`
                         }
                         else if (otherRole == 'teacher') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/teacherPortal.html`
                         }
                         else if (otherRole == 'student') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/studentPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/studentPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/studentPortal.html`
                         }
 
                     } else if (result.isDenied) {
                         if (userRole == 'superadmin' || userRole == 'admin') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/adminPortal.html`
                         }
                         if (userRole == 'parent') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
+                            
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/parentPortal.html`
                         }
                         else if (userRole == 'bursar') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/bursarPortal.html`
                         }
                         else if (userRole == 'teacher') {
-                            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
-                            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/teacherPortal.html`
                         }
                         else if (userRole == 'student') {
-                            window.location.href = "https://riyadarabicschool.netlify.app/frontend/studentPortal.html"
-                            // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/studentPortal.html"
+                            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/studentPortal.html`
                         }
                     }
                 });
             }
 
             else if (userRole == 'superadmin' || userRole == 'admin') {
-                //  window.location.href = "https://riyadarabicschool.netlify.app/frontend/adminPortal.html"
-                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/adminPortal.html"
+                window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/adminPortal.html`
             }
             else if (userRole == 'bursar') {
-                // window.location.href = "https://riyadarabicschool.netlify.app/frontend/bursarPortal.html"
-                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/bursarPortal.html"
+                window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/bursarPortal.html`
             }
             else if (userRole == 'teacher') {
-                window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
-                // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html"
+                window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/teacherPortal.html`
             }
             else if (userRole == 'student') {
-                window.location.href = "https://riyadarabicschool.netlify.app/frontend/studentPortal.html"
-                // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/studentPortal.html"
+                window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/studentPortal.html`
             }
             else if (userRole == 'parent') {
-                // window.location.href = "https://riyadarabicschool.netlify.app/frontend/parentPortal.html"
-                window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/parentPortal.html"
+                window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/parentPortal.html`
             }
             else {
-                window.location.href = "https://riyadarabicschool.netlify.app/index.html"
-                // window.location.href = "http://127.0.0.1:5500/RiyadNew/index.html"
+                window.location.href = `${window.APP_CONFIG.siteUrl}/index.html`
             }
 
         })

@@ -1,5 +1,5 @@
-// const baseUrl = "https://result-proc-system.onrender.com/api/v1"
-const baseUrl = "http://localhost:5000/api/v1"
+
+const baseUrl = window.APP_CONFIG.apiBaseUrl
 
 const sidebartoggler = document.getElementById("sidebar-toggler")
 const toggler = document.getElementById("toggler-icon")
@@ -33,7 +33,7 @@ const checkUserAuthentication = async () => {
     const currentToken = getAuthToken();
 
     if (!currentToken) {
-        window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+        window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/login.html`;
         return false;
     }
 
@@ -49,8 +49,7 @@ const checkUserAuthentication = async () => {
             error.response.status === 403
         )) {
             localStorage.removeItem("access_token");
-            // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
-            window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+            window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/login.html`
         } else {
             Swal.fire({
                 icon: "error",
@@ -1482,8 +1481,7 @@ billingViewGenerateBtn.addEventListener("click", (e) => {
 logoutLink.addEventListener("click", (e) => {
     e.preventDefault();
     localStorage.removeItem("access_token");
-    window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
-    // window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html"
+    window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/login.html`
 });
 
 

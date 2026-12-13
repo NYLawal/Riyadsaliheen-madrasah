@@ -1,5 +1,4 @@
-// const baseUrl = "https://riyad-school-mgt-system.onrender.com/api/v1"
-const baseUrl = "http://localhost:5000/api/v1";
+const baseUrl = window.APP_CONFIG.apiBaseUrl;
 const getAuthToken = () => localStorage.getItem('access_token');
 axios.interceptors.request.use(
     (config) => {
@@ -116,7 +115,7 @@ const checkUserAuthentication = () => {
     const currentToken = getAuthToken();
 
     if (!currentToken) {
-        window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+        window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/login.html`;
         return;
     }
 
@@ -142,8 +141,7 @@ const checkUserAuthentication = () => {
                     error.response.data.message ==
                     "Error: unauthorised access! Log in to resume your tasks"
                 )
-                    // window.location.href = "https://riyadarabicschool.netlify.app/frontend/login.html"
-                    window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+                    window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/login.html`;
             } else if (error.request) {
                 // The request was made but no response was received
                 // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
@@ -1132,9 +1130,8 @@ closeStdFrmLink.addEventListener("click", (e) => {
 // redirect to teacher's portal to be able to add scores for student
 addStudentScores.addEventListener("click", (e) => {
     e.preventDefault();
-    // window.location.href = "https://riyadarabicschool.netlify.app/frontend/teacherPortal.html"
     window.location.href =
-        "http://127.0.0.1:5500/RiyadNew/frontend/teacherPortal.html";
+        `${window.APP_CONFIG.siteUrl}/frontend/teacherPortal.html`;
 });
 
 // ***************************************************************************************
@@ -5800,7 +5797,6 @@ logoutLink.addEventListener("click", (e) => {
     e.preventDefault();
     localStorage.removeItem("access_token");
     window.location.href =
-        // "https://riyadarabicschool.netlify.app/frontend/login.html";
-        window.location.href = "http://127.0.0.1:5500/RiyadNew/frontend/login.html";
+        window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/login.html`;
 });
 
