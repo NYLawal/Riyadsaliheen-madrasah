@@ -9,713 +9,544 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" />
   <link href="./frontend/css/style.css" rel="stylesheet" type="text/css" media="screen" />
+  <link href="./frontend/css/homepage-refresh.css" rel="stylesheet" type="text/css" media="screen" />
 </head>
 
-<body>
+<body class="homepage">
   <main>
-    <!-- navigation bar begins-->
-    <nav class="navbar navbar-expand-lg fixed-top" style="background-color: #d0f1c1">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#"><img src="images/logo2.png" alt="logo" width="90" height="90" /></a>
+
+    <!-- Homepage navigation begins -->
+    <nav class="navbar navbar-expand-lg fixed-top homepage-navbar">
+      <div class="container">
+
+        <a class="navbar-brand homepage-brand" href="index.html" aria-label="Riyad Saliheen Home">
+          <img src="images/logo2.png" alt="Riyad Saliheen School logo" width="68" height="68">
+          <span>
+            <strong>Riyad Saliheen</strong>
+            <small>School of Arabic and Islamic Studies</small>
+          </span>
+        </a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
           aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="navbarNavDropdown">
-          <ul class="navbar-nav">
-            <li class="nav-item active">
-              <a class="nav-link" aria-current="page" href="#">Home</a>
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
             </li>
+
             <li class="nav-item">
               <a class="nav-link" href="frontend/about.html">About Us</a>
             </li>
+
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false">
-                Academics
-              </a>
+                aria-expanded="false">Academics</a>
               <ul class="dropdown-menu">
-                <li>
-                  <a class="dropdown-item" href="frontend/admissions.html">Admissions</a>
-                </li>
-                <li>
-                  <a class="dropdown-item" href="frontend/programmes.html">Programmes</a>
-                </li>
-                <li>
-                  <a class="dropdown-item" href="frontend/login.html">Online Studies</a>
-                </li>
+                <li><a class="dropdown-item" href="frontend/admissions.html">Admissions</a></li>
+                <li><a class="dropdown-item" href="frontend/programmes.html">Programmes</a></li>
+                <li><a class="dropdown-item" href="frontend/login.html">Online Studies</a></li>
               </ul>
             </li>
+
             <li class="nav-item">
               <a class="nav-link" href="frontend/careers.html">Careers</a>
             </li>
+
             <li class="nav-item">
               <a class="nav-link" href="frontend/contact.html">Contact Us</a>
             </li>
+
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false">
-                Quick Links
-              </a>
+                aria-expanded="false">Quick Links</a>
               <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="frontend/calendar.html">Term Calendar</a></li>
+                <li><a class="dropdown-item" href="frontend/newsandevents.html">News and Events</a></li>
+                <li><a class="dropdown-item" href="frontend/assessments.html">Take a Quiz</a></li>
+                <li><a class="dropdown-item" href="frontend/gallery.html">Gallery</a></li>
+                <li><a class="dropdown-item" href="frontend/donate.html">Donate</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">Portal</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="frontend/login.html">Staff</a></li>
+                <li><a class="dropdown-item" href="frontend/login.html">Parent</a></li>
+                <li><a class="dropdown-item" href="frontend/login.html">Student</a></li>
+              </ul>
+            </li>
+
+            <!-- School Anthem control -->
+            <li class="nav-item dropdown navbar-anthem-item">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="fas fa-music"></i> School Anthem
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end">
                 <li>
-                  <a class="dropdown-item" href="frontend/calendar.html">Term Calendar</a>
+                  <button type="button" class="dropdown-item" id="navbar-anthem-play">
+                    <i class="fas fa-play"></i> Play Again
+                  </button>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="frontend/newsandevents.html">News and Events</a>
+                  <button type="button" class="dropdown-item" id="navbar-anthem-pause">
+                    <i class="fas fa-pause"></i> Pause
+                  </button>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="frontend/assessments.html">Take a Quiz</a>
-                </li>
-                <li>
-                  <a class="dropdown-item" href="frontend/gallery.html">Gallery</a>
-                </li>
-                <li>
-                  <a class="dropdown-item" href="frontend/donate.html">Donate</a>
+                  <button type="button" class="dropdown-item" id="navbar-anthem-replay">
+                    <i class="fas fa-redo"></i> Resume
+                  </button>
                 </li>
               </ul>
             </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false">
-                Portal
-              </a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a class="dropdown-item" href="./frontend/login.html">Staff</a>
-                </li>
-                <li>
-                  <a class="dropdown-item" href="./frontend/login.html">Parent</a>
-                </li>
-                <li>
-                  <a class="dropdown-item" href="./frontend/login.html">Student</a>
-                </li>
-              </ul>
-            </li>
+
           </ul>
         </div>
       </div>
     </nav>
-    <!-- navigation bar ends-->
-    <div class="text-secondary px-4 py-5 mt-4 text-center homepage-header" id="header-wrapper">
-      <div class="py-2" id="welcome">
-        <h1 class="display-5 fw-bold text-white mt-5">Welcome To</h1>
-        <h1 class="display-5 fw-bold text-white mt-5">
-          مدرسة رياض الصالحين للدراسات العربية والإسلامية
-        </h1>
-        <p class="fs-4 text-white p-Arabic">أولمبي ولاية أوغن نيجيريا</p>
-        <div class="col-lg-6 mx-auto">
-          <h1>Riyad Saliheen School of Arabic and Islamic Studies</h1>
-          <p class="fs-4 mb-4 p-English">Olambe, Ogun State Nigeria</p>
-        </div>
-        <div class="col-lg-6 mx-auto">
-          <p class="fs-4 text-white motto-arabic">شعار: العلم وسيلة النجاح</p>
-          <p class="fs-4 mb-4 p-English">
-            Motto: Education is the Lubricant of Success
+    <!-- Homepage navigation ends -->
+
+
+    <!-- Homepage Hero Section -->
+    <section class="homepage-header homepage-hero-modern" id="header-wrapper">
+
+      <div class="hero-modern-inner container">
+
+        <!-- English section -->
+        <div class="hero-modern-copy">
+
+          <p class="hero-welcome">WELCOME TO</p>
+
+          <h1 class="hero-school-name">
+            Riyad Saliheen
+            <span>School of Arabic and Islamic Studies</span>
+          </h1>
+
+          <div class="hero-gold-line"></div>
+
+          <p class="hero-location">
+            Olambe, Ogun State, Nigeria
           </p>
-        </div>
-      </div>
-      <div class="mb-4 vma">
-        <div class="row d-flex vision-misson py-5 px-4">
-          <div class="col-lg-6 px-5 vision">
-            <h5 class="c-title">Our Vision</h5>
-            <p class="c-text mt-3">
-              To build resourceful individuals who attain the highest
-              standards in their Islamic and Arabic education, are morally
-              upright and fulfil their religious obligations without fear of
-              intimidation
+
+          <div class="hero-motto hero-motto-english">
+            <p class="motto-english">
+              Motto: Education is the Lubricant of Success
             </p>
           </div>
-          <div class="col-lg-6 px-5">
-            <h5 class="c-title">Our Mission</h5>
-            <p class="c-text mt-3">
-              We aim to produce morally and religiously sound intellectuals,
-              trained by well-grounded and efficient teachers, within a safe
-              and serene environment conducive to learning
+
+        </div>
+
+        <!-- Arabic section -->
+        <div class="hero-modern-arabic">
+
+          <div class="hero-arabic-frame">
+
+            <p class="hero-arabic-label" lang="ar" dir="rtl">
+              مَدْرَسَتُنَا
             </p>
-          </div>
-        </div>
-      </div>
-      <!-- <div class="d-grid gap-2 d-sm-flex justify-content-sm-center"> -->
-      <div class="justify-content-sm-center">
-        <button type="button" class="btn btn-lg px-4 fw-bold" id="hero-button">
-          View Our Programmes
-        </button>
-      </div>
-    </div>
 
-    <div class="container anthem-btn-container mt-5 mb-3">
-      <div class="row anthem-btn-row">
-        <div class="col"></div>
-        <button class="anthem-btn col-lg-6 px-4" id="anthem-btn-show">
-          Our Anthem
-        </button>
-        <div class="col"></div>
-      </div>
-    </div>
-
-    <div class="container anthem-container" id="anthem-container">
-      <div class="row py-4 px-4 anthem arabic-smallscreen">
-        <h5 class="c-title mt-1">School Anthem</h5>
-        <div class="col-md-6">
-          <p class="c-text">
-            ## إنّــــنــــــــا طــــــــلّاب عــــلــــــم
-          </p>
-          <p class="c-text second">فـــــي ‘ريــاض الصـالـحـيـنــــــــا</p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## دار فــــــهــــــم والــــــعـــلــــــوم</p>
-          <p class="c-text second">
-            نــحــن فــيـهــــا دارسـونـــــــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## مــــنـبــع الــــعرفـــــان عــلمـــــــا</p>
-          <p class="c-text second">
-            يــجــمــع الـــدنـيــــا وديــنـــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## أرســلـــوا الـنــاس إلـــيــهـــــــــــا</p>
-          <p class="c-text second">كـــــي يــكــونــوا مــرشــديـنـــــا</p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## فـــــيـــه رشـــد لـــلأنـــــــــــــــام</p>
-          <p class="c-text second">
-            وبـــنــــــات والــــبـــنينــــــــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">
-            ## نــهــجُــنـــــا ســنّــــةُ خــيـــرِ الـــ
-          </p>
-          <p class="c-text second">
-            أنـبـيـــا والـــمـــرســــلــيــنـــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## لــــيــس بــالــزّيــــــغ وعُـــنـــــف</p>
-          <p class="c-text second">
-            وابــــتــــداعِ الـــمــرجـفـيـنــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">
-            ## نــــحــــمــــد اللـــــــهَ تعــــــالـــى
-          </p>
-          <p class="c-text second">نـــشـــكـــــر إنـــا هـــديــــنـا</p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## إنّ لـــــلعلم حــــــــقـــــوقــــــــــا</p>
-          <p class="c-text second">
-            قــــاربــــــوا كـــي تــفــهـمـونـــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## مـــن حــقــوق الـــعــلــم - فـاسـمع</p>
-          <p class="c-text second">
-            أخـــذه مَــنًّـــــــــا وفـــيـــــنـــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## وكـــذا الــخُــلــقُ الــجـــمـــيــــلُ</p>
-          <p class="c-text second">
-            وجــمــيــعُ مـــا هـــوِيــنـــــــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## فــــــــــــابــتـغـوا الــعـلـم وجـًدّوا</p>
-          <p class="c-text second">
-            تــرتــقـــوا فـــي الــعالمـيــنــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## يـــســمــع الآفــــــــاق عنــــــــــــا</p>
-          <p class="c-text second">
-            دارنــــــا دار الأمـــيـــــنــــــــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## أنــشـــدوا كـــي يــســـمـــعـونــــا</p>
-          <p class="c-text second">عــن ‘ريــــــاض الــصالـحـيـنــــــا</p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">
-            ## كـــلَّـــمــا أنـشـدتــمــوهــــــــــــــا
-          </p>
-          <p class="c-text second">
-            فـــاشـــكـــروا اللـــــه الــمـبـيـنـــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## نـســـــــأل اللـــه الــعـظــيــمـــــــا</p>
-          <p class="c-text second">
-            أن يــــعـيـن الـطــــــالـبــيــنـــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">
-            ## وكــــــــذا كــــــــلَّ الـــــرّعــــــــاة
-          </p>
-          <p class="c-text second">
-            وجـــمــيــعَ الــمُــشرفــيـــــنـــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">
-            ## صــــــلِّ ربِّـــــــــي ثـــــــم ســلِّــم
-          </p>
-          <p class="c-text second">
-            لإمــــــــــام الــمـتّقـيـنــــــــــــــــا
-          </p>
-        </div>
-        <div class="col-md-6">
-          <p class="c-text">## ثـــــــم لـــــلآل وصـــحــــبــــــــهْ</p>
-          <p class="c-text second">
-            وجـــمـــيـــــعِ الــــمـسـلـمـيـنــــــا
-          </p>
-        </div>
-      </div>
-
-      <div class="row py-4 px-4 anthem arabic-bigscreen">
-        <h5 class="c-title mt-1">School Anthem</h5>
-        <div class="col-md-12">
-          <p class="c-text mb-1">
-            إنّــــنــــــــا طــــــــلّاب عــــلــــــم&nbsp;&nbsp; ##
-            &nbsp;&nbsp; فـــــي ‘ريــاض الصـالـحـيـنــــــــا
-          </p>
-          <p class="c-text mb-1">
-            دار فــــــهــــــم والــــــعـــلــــــوم &nbsp;&nbsp; ##
-            &nbsp;&nbsp; نــحــن فــيـهــــا دارسـونـــــــــــــا
-          </p>
-          <p class="c-text mb-1">
-            مــــنـبــع الــــعرفـــــان عــلمـــــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; يــجــمــع الـــدنـيــــا وديــنـــــــــا
-          </p>
-          <p class="c-text mb-1">
-            أرســلـــوا الـنــاس إلـــيــهـــــــــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; كـــــي يــكــونــوا مــرشــديـنـــــا
-          </p>
-          <p class="c-text">
-            فـــــيـــه رشـــد لـــلأنـــــــــــــــام &nbsp;&nbsp; ##
-            &nbsp;&nbsp; وبـــنــــــات والــــبـــنينــــــــــــــا
-          </p>
-          <p class="c-text">
-            نــهــجُــنـــــا ســنّــــةُ خــيـــرِ الـــ &nbsp;&nbsp; ##
-            &nbsp;&nbsp; أنـبـيـــا والـــمـــرســــلــيــنـــــــــا
-          </p>
-          <p class="c-text">
-            لــــيــس بــالــزّيــــــغ وعُـــنـــــف &nbsp;&nbsp; ##
-            &nbsp;&nbsp; وابــــتــــداعِ الـــمــرجـفـيـنــــــــا
-          </p>
-          <p class="c-text">
-            نــــحــــمــــد اللـــــــهَ تعــــــالـــى &nbsp;&nbsp; ##
-            &nbsp;&nbsp; نـــشـــكـــــر إنـــا هـــديــــنـا
-          </p>
-          <p class="c-text">
-            إنّ لـــــلعلم حــــــــقـــــوقــــــــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; قــــاربــــــوا كـــي تــفــهـمـونـــــا
-          </p>
-          <p class="c-text">
-            مـــن حــقــوق الـــعــلــم - فـاسـمع &nbsp;&nbsp; ## &nbsp;&nbsp;
-            أخـــذه مَــنًّـــــــــا وفـــيـــــنـــــــا
-          </p>
-          <p class="c-text">
-            وكـــذا الــخُــلــقُ الــجـــمـــيــــلُ &nbsp;&nbsp; ##
-            &nbsp;&nbsp; وجــمــيــعُ مـــا هـــوِيــنـــــــــــــا
-          </p>
-          <p class="c-text">
-            فــــــــــــابــتـغـوا الــعـلـم وجـًدّوا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; تــرتــقـــوا فـــي الــعالمـيــنــــــــا
-          </p>
-          <p class="c-text">
-            يـــســمــع الآفــــــــاق عنــــــــــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; دارنــــــا دار الأمـــيـــــنــــــــــــــا
-          </p>
-          <p class="c-text">
-            أنــشـــدوا كـــي يــســـمـــعـونــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; عــن ‘ريــــــاض الــصالـحـيـنــــــا
-          </p>
-          <p class="c-text">
-            كـــلَّـــمــا أنـشـدتــمــوهــــــــــــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; فـــاشـــكـــروا اللـــــه الــمـبـيـنـــا
-          </p>
-          <p class="c-text">
-            نـســـــــأل اللـــه الــعـظــيــمـــــــا &nbsp;&nbsp; ##
-            &nbsp;&nbsp; أن يــــعـيـن الـطــــــالـبــيــنـــــــا
-          </p>
-          <p class="c-text">
-            وكــــــــذا كــــــــلَّ الـــــرّعــــــــاة &nbsp;&nbsp; ##
-            &nbsp;&nbsp; وجـــمــيــعَ الــمُــشرفــيـــــنـــــــا
-          </p>
-          <p class="c-text">
-            صــــــلِّ ربِّـــــــــي ثـــــــم ســلِّــم" &nbsp;&nbsp; ##
-            &nbsp;&nbsp; لإمــــــــــام الــمـتّقـيـنــــــــــــــــا
-          </p>
-          <p class="c-text">
-            ثـــــــم لـــــلآل وصـــحــــبــــــــهْ &nbsp;&nbsp; ##
-            &nbsp;&nbsp; وجـــمـــيـــــعِ الــــمـسـلـمـيـنــــــا
-          </p>
-        </div>
-      </div>
-
-      <div class="row px-4 anthem anthem-english">
-        <div class="col-md-12">
-          <p class="c-text">
-            Indeed, we are students of knowledge in Riyaad As-Saaliheen.
-          </p>
-          <p class="c-text mt-1">
-            Source of knowledge and understanding, we are her students.
-          </p>
-          <p class="c-text mt-1">
-            The source of knowledge, which comprises of both knowledge of the
-            world and religion.
-          </p>
-          <p class="c-text mt-1">
-            Direct people to her (Riyaad Saaliheen) for them to become guided.
-          </p>
-          <p class="c-text mt-1">
-            There is integrity in her for people both males and females.
-          </p>
-          <p class="c-text mt-1">
-            Our methodology is the Sunnah of the best of the prophets and
-            messengers.
-          </p>
-          <p class="c-text mt-1">
-            And not by deviation or violence, nor the innovations of the
-            innovators.
-          </p>
-          <p class="c-text mt-1">
-            We praise Almighty Allah - our Lord. We thank Him that we are
-            guided.
-          </p>
-          <p class="c-text mt-1">
-            Verily, knowledge has its rights. Come close to acquire it.
-          </p>
-          <p class="c-text mt-1">
-            From the rights of knowledge - Listen! Is to learn from us and in
-            our (school).
-          </p>
-          <p class="c-text mt-1">
-            Along with beautiful characters and all that is beloved.
-          </p>
-          <p class="c-text mt-1">
-            Strive hard and seek knowledge and you will become uplifted
-            globally.
-          </p>
-          <p class="c-text mt-1">
-            They hear about us from faraway, our school environment is secure.
-          </p>
-          <p class="c-text mt-1">
-            Recite it, so they can hear us, hear about Our 'Riyadus
-            As-Saaliheen'.
-          </p>
-          <p class="c-text mt-1">
-            And anytime you recite it, give thanks to Allah - The Merciful.
-          </p>
-          <p class="c-text mt-1">
-            We ask Allah, The Most Great, to assist the students.
-          </p>
-          <p class="c-text mt-1">
-            And all the guardians, along with the supervisors.
-          </p>
-          <p class="c-text mt-1">
-            May the blessings and peace of my Lord be upon the leader of the
-            pious - Muhammad
-          </p>
-          <p class="c-text mt-1">
-            And upon his family, his companions and all Muslims
-          </p>
-        </div>
-      </div>
-
-      <div class="row mt-4 audio-container" id="audio-container">
-        <div class="col"></div>
-        <audio src="media/Anthem.mp3" class="col-lg-6 anthem-play" type="audio/mp3" controls id="anthem-play"></audio>
-        <div class="col"></div>
-      </div>
-
-      <div class="row anthem-btn-row mt-4">
-        <div class="col"></div>
-        <button class="anthem-btn col-lg-6 px-4" id="anthem-btn-play">
-          Play Audio
-        </button>
-        <div class="col"></div>
-      </div>
-
-      <div class="row anthem-btn-row mt-4">
-        <div class="col"></div>
-        <button class="anthem-btn col-lg-6 px-4" id="anthem-btn-hide">
-          Hide Anthem
-        </button>
-        <div class="col"></div>
-      </div>
-    </div>
-
-    <!-- Programmes -->
-    <section class="bsb-service-6 py-5 py-xl-8" id="programmes">
-      <div class="container">
-        <div class="row justify-content-md-center">
-          <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-            <h2 class="display-5 mb-3 md-5 text-center heading">
-              We provide standards-based, affordable Arabic and Islamic
-              education
+            <h2 class="hero-arabic" lang="ar" dir="rtl">
+              مدرسة رياض الصالحين للدراسات العربية والإسلامية
             </h2>
-            <h3 class="fs-6 mb-2 text-secondary text-center text-uppercase tooltips">
-              See our programmes below
-            </h3>
-            <hr class="w-50 mx-auto mb-5 mb-xl-9 border-dark-subtle" />
+            <div class="hero-gold-line"></div>
+
+            <p class="hero-arabic-location" lang="ar" dir="rtl">
+              أولمبي ولاية أوغن نيجيريا
+            </p>
+
+            <div class="hero-motto hero-motto-arabic">
+              <p class="motto-arabic" lang="ar" dir="rtl">
+                شعار: العلم وسيلة النجاح
+              </p>
+            </div>
+
           </div>
+
+          <div class="hero-decoration" aria-hidden="true">✦</div>
+
         </div>
+
+        <!-- Centred programmes button -->
+        <div class="hero-button-container">
+          <button type="button" class="btn btn-lg px-4 fw-bold" id="hero-button">
+            Explore Our Programmes <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
       </div>
 
-      <div class="container overflow-hidden">
-        <div class="row gy-4 gy-md-0 gx-xxl-5">
-          <div class="col-12 col-md-3">
-            <div class="card bg-transparent rounded-0">
-              <div class="card-body programmes-card">
-                <h3 class="mb-4 mt-5">Children Madrasah</h3>
-                <p class="mb-4 text-secondary">
-                  A weekend madrasah for children and teenagers. Our classes
-                  start from kindergarten to junior secondary.
-                </p>
-                <a href="./frontend/programmes.html" class="fw-bold text-decoration-none">
-                  Learn More
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                      d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
-                  </svg>
-                </a>
-              </div>
+    </section>
+
+
+
+
+    <!-- Vision and Mission Section -->
+    <section class="homepage-vision-mission">
+      <div class="container">
+        <div class="row g-4">
+
+          <div class="col-lg-6">
+            <div class="vision-mission-card">
+              <h3>Our Vision</h3>
+              <p>
+                To develop resourceful individuals who excel in Arabic and Islamic education, uphold sound moral values,
+                and fulfil their religious obligations confidently and without intimidation.
+              </p>
             </div>
           </div>
-          <div class="col-12 col-md-3">
-            <div class="card bg-transparent rounded-0">
-              <div class="card-body">
-                <h3 class="mb-4 mt-5">Adult Madrasah</h3>
-                <p class="mb-4 text-secondary">
-                  A weekend madrash for male adults. Suitable for weekday
-                  workers. Our classes start from primary to junior secondary.
-                </p>
-                <a href="./frontend/programmes.html" class="fw-bold text-decoration-none">
-                  Learn More
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                      d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
-                  </svg>
-                </a>
-              </div>
+
+          <div class="col-lg-6">
+            <div class="vision-mission-card">
+              <h3>Our Mission</h3>
+              <p>
+                To nurture morally upright, religiously grounded and intellectually capable individuals through
+                competent and efficient teachers in a safe, peaceful and supportive learning environment.
+              </p>
             </div>
           </div>
-          <div class="col-12 col-md-3">
-            <div class="card bg-transparent rounded-0">
-              <div class="card-body">
-                <h3 class="mb-4 mt-5">Female Madrasah</h3>
-                <p class="mb-4 text-secondary">
-                  A weekend madrasah for mothers and young women. Designed in
-                  recognition of women's natural duties and obligations.
-                </p>
-                <a href="./frontend/programmes.html" class="fw-bold text-decoration-none">
-                  Learn More
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                      d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-md-3">
-            <div class="card bg-transparent rounded-0">
-              <div class="card-body">
-                <h3 class="mb-4 mt-5">Full-time Program</h3>
-                <p class="mb-4 text-secondary">
-                  A weekday full-time madrasah. Designed for those who wish to
-                  learn from scratch or polish their Arabic education.
-                </p>
-                <a href="./frontend/programmes.html" class="fw-bold text-decoration-none">
-                  Learn More
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                    class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                      d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
+
         </div>
       </div>
     </section>
+
+
+    <!-- School Anthem -->
+    <section class="homepage-anthem py-5" id="school-anthem">
+
+      <div class="container">
+
+        <!-- Anthem toggle -->
+        <div class="anthem-intro text-center">
+          <p class="anthem-eyebrow">SCHOOL IDENTITY</p>
+          <h2>Our School Anthem</h2>
+          <p>Explore our school anthem and the values it represents.</p>
+
+          <button type="button" class="anthem-toggle" id="anthem-btn-show">
+            View Anthem <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <!-- Anthem content: hidden initially -->
+        <div class="anthem-container" id="anthem-container">
+
+          <!-- Arabic lyrics -->
+          <div class="anthem-lyrics">
+            <h3>كلمات النشيد</h3>
+
+            <div class="anthem-arabic" lang="ar" dir="rtl">
+
+              <p>إنّــــنــــــــا طــــــــلّاب عــــلــــــم</p>
+              <p>فـــــي ‘ريــاض الصـالـحـيـنــــــــا</p>
+
+              <p>دار فــــــهــــــم والــــــعـــلــــــوم</p>
+              <p>نــحــن فــيـهــــا دارسـونـــــــــــــا</p>
+
+              <p>مــــنـبــع الــــعرفـــــان عــلمـــــــا</p>
+              <p>يــجــمــع الـــدنـيــــا وديــنـــــــــا</p>
+
+              <p>أرســلـــوا الـنــاس إلـــيــهـــــــــــا</p>
+              <p>كـــــي يــكــونــوا مــرشــديـنـــــا</p>
+
+              <p>فـــــيـــه رشـــد لـــلأنـــــــــــــــام</p>
+              <p>وبـــنــــــات والــــبـــنينــــــــــــا</p>
+
+              <p>نــهــجُــنـــــا ســنّــــةُ خــيـــرِ الـــ</p>
+              <p>أنـبـيـــا والـــمـــرســــلــيــنـــــــــا</p>
+
+              <p>لــــيــس بــالــزّيــــــغ وعُـــنـــــف</p>
+              <p>وابــــتــــداعِ الـــمــرجـفـيـنــــــــا</p>
+
+              <p>نــــحــــمــــد اللـــــــهَ تعــــــالـــى</p>
+              <p>نـــشـــكـــــر إنـــا هـــديــــنـا</p>
+
+              <p>إنّ لـــــلعلم حــــــــقـــــوقــــــــــا</p>
+              <p>قــــاربــــــوا كـــي تــفــهـمـونـــــا</p>
+
+              <p>مـــن حــقــوق الـــعــلــم - فـاسـمع</p>
+              <p>أخـــذه مَــنًّـــــــــا وفـــيـــــنـــــــا</p>
+
+              <p>وكـــذا الــخُــلــقُ الــجـــمـــيــــلُ</p>
+              <p>وجــمــيــعُ مـــا هـــوِيــنـــــــــــــا</p>
+
+              <p>فــــــــــــابــتـغـوا الــعـلـم وجـًدّوا</p>
+              <p>تــرتــقـــوا فـــي الــعالمـيــنــــــــا</p>
+
+              <p>يـــســمــع الآفــــــــاق عنــــــــــــا</p>
+              <p>دارنــــــا دار الأمـــيـــــنــــــــــــــا</p>
+
+              <p>أنــشـــدوا كـــي يــســـمـــعـونــــا</p>
+              <p>عــن ‘ريــــــاض الــصالـحـيـنــــــا</p>
+
+              <p>كـــلَّـــمــا أنـشـدتــمــوهــــــــــــــا</p>
+              <p>فـــاشـــكـــروا اللـــــه الــمـبـيـنـــا</p>
+
+              <p>نـســـــــأل اللـــه الــعـظــيــمـــــــا</p>
+              <p>أن يــــعـيـن الـطــــــالـبــيــنـــــــا</p>
+
+              <p>وكــــــــذا كــــــــلَّ الـــــرّعــــــــاة</p>
+              <p>وجـــمــيــعَ الــمُــشرفــيـــــنـــــــا</p>
+
+              <p>صــــــلِّ ربِّـــــــــي ثـــــــم ســلِّــم</p>
+              <p>لإمــــــــــام الــمـتّقـيـنــــــــــــــــا</p>
+
+              <p>ثـــــــم لـــــلآل وصـــحــــبــــــــهْ</p>
+              <p>وجـــمـــيـــــعِ الــــمـسـلـمـيـنــــــا</p>
+
+            </div>
+          </div>
+
+          <!-- English translation -->
+          <div class="anthem-translation">
+            <h3>English Translation</h3>
+
+            <div class="anthem-english">
+
+              <p>Indeed, we are students of knowledge in Riyaad As-Saaliheen.</p>
+              <p>Source of knowledge and understanding, we are her students.</p>
+              <p>The source of knowledge, which comprises of both knowledge of the world and religion.</p>
+              <p>Direct people to her (Riyaad Saaliheen) for them to become guided.</p>
+              <p>There is integrity in her for people both males and females.</p>
+              <p>Our methodology is the Sunnah of the best of the prophets and messengers.</p>
+              <p>And not by deviation or violence, nor the innovations of the innovators.</p>
+              <p>We praise Almighty Allah - our Lord. We thank Him that we are guided.</p>
+              <p>Verily, knowledge has its rights. Come close to acquire it.</p>
+              <p>From the rights of knowledge - Listen! Is to learn from us and in our (school).</p>
+              <p>Along with beautiful characters and all that is beloved.</p>
+              <p>Strive hard and seek knowledge and you will become uplifted globally.</p>
+              <p>They hear about us from faraway, our school environment is secure.</p>
+              <p>Recite it, so they can hear us, hear about Our 'Riyadus As-Saaliheen'.</p>
+              <p>And anytime you recite it, give thanks to Allah - The Merciful.</p>
+              <p>We ask Allah, The Most Great, to assist the students.</p>
+              <p>And all the guardians, along with the supervisors.</p>
+              <p>May the blessings and peace of my Lord be upon the leader of the pious - Muhammad.</p>
+              <p>And upon his family, his companions and all Muslims.</p>
+
+            </div>
+          </div>
+
+          <!-- Audio player -->
+          <div class="anthem-audio-area">
+
+            <button type="button" class="anthem-play-button" id="anthem-btn-play">
+              <span aria-hidden="true">▶</span> Play Anthem
+            </button>
+
+            <div class="anthem-audio-container" id="audio-container">
+              <audio src="media/Anthem.mp3" class="anthem-play" type="audio/mp3" controls id="anthem-play"></audio>
+            </div>
+
+          </div>
+
+          <!-- Hide anthem -->
+          <div class="anthem-hide-area">
+            <button type="button" class="anthem-hide-button" id="anthem-btn-hide">
+              Hide Anthem
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmes Section -->
+    <section class="homepage-programmes py-5 py-xl-8" id="programmes">
+      <div class="container">
+
+        <div class="programmes-heading text-center">
+          <span class="programmes-eyebrow">LEARNING OPPORTUNITIES</span>
+
+          <h2>
+            Discover Our Programmes
+          </h2>
+
+          <p>
+            Quality, affordable Arabic and Islamic education for every stage of life.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Children Madrasah -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="programme-card">
+              <div class="programme-card-number">01</div>
+              <h3>Children Madrasah</h3>
+              <p>
+                A weekend madrasah providing children and teenagers with quality Arabic and Islamic education,
+                from kindergarten to junior secondary level.
+              </p>
+              <a href="./frontend/programmes.html" class="programme-link">
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Adult Madrasah -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="programme-card">
+              <div class="programme-card-number">02</div>
+              <h3>Adult Madrasah</h3>
+              <p>
+                A weekend programme offering adults the opportunity to acquire sound Arabic and Islamic knowledge,
+                from primary to junior secondary level.
+              </p>
+              <a href="./frontend/programmes.html" class="programme-link">
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Female Madrasah -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="programme-card">
+              <div class="programme-card-number">03</div>
+              <h3>Female Madrasah</h3>
+              <p>
+                A weekend programme helping mothers and young women develop their
+                Arabic language skills and deepen their Islamic knowledge.
+              </p>
+              <a href="./frontend/programmes.html" class="programme-link">
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Full-time Programme -->
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="programme-card">
+              <div class="programme-card-number">04</div>
+              <h3>Weekday Madrasah</h3>
+              <p>
+                An intensive weekday programme designed to develop learners' proficiency
+                in Arabic language and deepen their understanding of Islamic studies.
+              </p>
+              <a href="./frontend/programmes.html" class="programme-link">
+                Learn More <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
 
     <!-- News and Events -->
-    <section class="py-3 py-md-5 py-xl-8" id="news-events">
+    <section class="py-5 py-xl-8" id="news-events">
       <div class="container">
-        <div class="row justify-content-md-center">
-          <div class="col-12 col-md-10 col-lg-8 col-xl-7 col-xxl-6">
-            <h2 class="mb-4 display-5 text-center">Featured Events</h2>
-            <p class="text-secondary mb-2 text-center lead fs-4">
-              Stay tuned and updated with the latest news and events from our
-              madrasah.
-            </p>
-            <hr class="w-50 mx-auto mb-5 mb-xl-9 border-dark-subtle" />
+        <div class="news-events-heading programmes-heading text-center">
+          <span class="programmes-eyebrow">SCHOOL HIGHLIGHTS</span>
+
+          <h2>
+            News &amp; Events
+          </h2>
+
+          <p>
+            Discover the latest happenings, activities and memorable moments from our madrasah.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Event 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/1PelcHX4-Qw?si=pTHeVKcnMtPtkomJ"
+                  title="Ameed's Speech for the 2024 Haflah" loading="lazy" allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="card-body p-4">
+                <p class="text-secondary small fw-semibold text-uppercase mb-2">
+                  Haflah 2024
+                </p>
+                <h3 class="h5 mb-3">
+                  <a class="link-dark text-decoration-none" href="./frontend/newsandevents.html#event-1">
+                    Ameed's Speech for the 2024 Haflah
+                  </a>
+                </h3>
+                <p class="text-secondary small mb-0">
+                  <i class="far fa-calendar-alt me-2"></i>
+                  11 August 2024
+                </p>
+              </div>
+            </article>
           </div>
+
+          <!-- Event 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/CkK7A8xXpKw?si=Q5dt0F-2dF8dqq3i"
+                  title="Arabic Presentation by a Student" loading="lazy" allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="card-body p-4">
+                <p class="text-secondary small fw-semibold text-uppercase mb-2">
+                  Co-curricular Activity
+                </p>
+                <h3 class="h5 mb-3">
+                  <a class="link-dark text-decoration-none" href="./frontend/newsandevents.html#event-2">
+                    Arabic Presentation by One of Our Female Students
+                  </a>
+                </h3>
+                <p class="text-secondary small mb-0">
+                  <i class="far fa-calendar-alt me-2"></i>
+                  1 June 2024
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/oVSYerlI06s?si=WTqu5Iz0uXAKkGNP"
+                  title="Motivational Speech by an Ustadh" loading="lazy" allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="card-body p-4">
+                <p class="text-secondary small fw-semibold text-uppercase mb-2">
+                  Motivational Speech
+                </p>
+                <h3 class="h5 mb-3">
+                  <a class="link-dark text-decoration-none" href="./frontend/newsandevents.html#event-3">
+                    Speech Delivered by One of Our Ustadhs
+                  </a>
+                </h3>
+                <p class="text-secondary small mb-0">
+                  <i class="far fa-calendar-alt me-2"></i>
+                  1 June 2024
+                </p>
+              </div>
+            </article>
+          </div>
+
         </div>
       </div>
-
-      <div class="container overflow-hidden">
-        <div class="row gy-3 gy-lg-0 gx-xxl-5">
-          <div class="col-12 col-lg-4">
-            <article>
-              <!-- <figure class="rounded overflow-hidden mb-3 bsb-overlay-hover">
-            <a href="#!">
-              <img class="img-fluid bsb-scale bsb-hover-scale-up" loading="lazy" src="./images/presentation.jpg" alt="Presentation">
-            </a>
-          <h4 class="h6 bsb-hover-fadeInRight mt-3">Read More<span><a href="">...</a></span></h4>
-            </figcaption>
-          </figure> -->
-              <iframe width="320" height="240" class="video"
-                src="https://www.youtube.com/embed/1PelcHX4-Qw?si=pTHeVKcnMtPtkomJ">
-              </iframe>
-              <div class="entry-header mb-3">
-                <ul class="entry-meta list-unstyled d-flex mb-2">
-                  <li>
-                    <a class="text-decoration-none" href="#!">Haflah 2024</a>
-                  </li>
-                </ul>
-                <h2 class="entry-title h4 mb-0">
-                  <a class="link-dark text-decoration-none" href="./frontend/newsandevents.html#event-1">Ameed's Speech
-                    for the 2024 Haflah</a>
-                </h2>
-              </div>
-              <div class="entry-footer">
-                <ul class="entry-meta list-unstyled d-flex align-items-center mb-0">
-                  <li>
-                    <a class="fs-7 link-secondary text-decoration-none d-flex align-items-center" href="#!">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
-                        class="bi bi-calendar3" viewBox="0 0 16 16">
-                        <path
-                          d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z" />
-                        <path
-                          d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
-                      </svg>
-                      <span class="ms-2 fs-7">11 August 2024</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
-          <div class="col-12 col-lg-4">
-            <article>
-
-              <iframe width="320" height="240" class="video"
-                src="https://www.youtube.com/embed/CkK7A8xXpKw?si=Q5dt0F-2dF8dqq3i">
-              </iframe>
-              <div class="entry-header mb-3">
-                <ul class="entry-meta list-unstyled d-flex mb-2">
-                  <li>
-                    <a class="text-decoration-none" href="#!">Co-curricular Activity</a>
-                  </li>
-                </ul>
-                <h2 class="entry-title h4 mb-0">
-                  <a class="link-dark text-decoration-none" href="./frontend/newsandevents.html#event-2">Arabic
-                    presentation by one of our female students</a>
-                </h2>
-              </div>
-              <div class="entry-footer">
-                <ul class="entry-meta list-unstyled d-flex align-items-center mb-0">
-                  <li>
-                    <a class="fs-7 link-secondary text-decoration-none d-flex align-items-center" href="#!">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
-                        class="bi bi-calendar3" viewBox="0 0 16 16">
-                        <path
-                          d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z" />
-                        <path
-                          d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
-                      </svg>
-                      <span class="ms-2 fs-7">1 June 2024</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
-          <div class="col-12 col-lg-4">
-            <article>
-              <!-- <figure class="rounded overflow-hidden mb-3 bsb-overlay-hover">
-                  <a href="#!">
-                    <img
-                      class="img-fluid bsb-scale bsb-hover-scale-up"
-                      loading="lazy"
-                      src="./images/competition.jpg"
-                      alt="Quiz"
-                    />
-                  </a>
-                  <figcaption>
-                    <h4 class="h6 bsb-hover-fadeInRight mt-3">
-                      Read More<span><a href="">...</a></span>
-                    </h4>
-                  </figcaption>
-                </figure> -->
-              <iframe width="320" height="240" class="video"
-                src="https://www.youtube.com/embed/oVSYerlI06s?si=WTqu5Iz0uXAKkGNP">
-              </iframe>
-              <div class="entry-header mb-3">
-                <ul class="entry-meta list-unstyled d-flex mb-2">
-                  <li>
-                    <a class="text-decoration-none" href="#!">Motivational Speech</a>
-                  </li>
-                </ul>
-                <h2 class="entry-title h4 mb-0">
-                  <a class="link-dark text-decoration-none" href="./frontend/newsandevents.html/#event-3">Speech
-                    delivered by one of our ustadhs</a>
-                </h2>
-              </div>
-              <div class="entry-footer">
-                <ul class="entry-meta list-unstyled d-flex align-items-center mb-0">
-                  <li>
-                    <a class="fs-7 link-secondary text-decoration-none d-flex align-items-center" href="#!">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
-                        class="bi bi-calendar3" viewBox="0 0 16 16">
-                        <path
-                          d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z" />
-                        <path
-                          d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
-                      </svg>
-                      <span class="ms-2 fs-7">1 June 2024</span>
-                    </a>
-                  </li>
-                  <!-- <li>
-                <span class="px-3">&bull;</span>
-              </li>
-              <li>
-                <a class="link-secondary text-decoration-none d-flex align-items-center" href="#!">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-chat-dots" viewBox="0 0 16 16">
-                    <path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
-                    <path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9.06 9.06 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.437 10.437 0 0 1-.524 2.318l-.003.011a10.722 10.722 0 0 1-.244.637c-.079.186.074.394.273.362a21.673 21.673 0 0 0 .693-.125zm.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6c0 3.193-3.004 6-7 6a8.06 8.06 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a10.97 10.97 0 0 0 .398-2z" />
-                  </svg>
-                  <span class="ms-2 fs-7">6</span>
-                </a>
-              </li> -->
-                </ul>
-              </div>
-            </article>
-          </div>
+      <div class="text-secondary text-center px-4 pt-5 pb-4">
+        <div class="morenews-container">
+          <a href="./frontend/newsandevents.html#articles" class="btn btn-lg px-4" id="morenews-btn">
+            More News &amp; Events
+          </a>
         </div>
       </div>
     </section>
 
-    <div class="text-secondary px-4 py-5 mt-0 text-center">
-      <div class="justify-content-sm-center morenews-container">
-        <button type="button" class="btn btn-lg px-4" id="morenews-btn">
-          <a href="./frontend/newsandevents.html#articles">More News and Events</a>
-        </button>
-      </div>
-    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -724,9 +555,9 @@
         <div class="container overflow-hidden">
           <div class="row gy-4 gy-lg-0 justify-content-xl-between">
             <div class="col-12 col-md-4 col-lg-3 col-xl-2">
-              <div class="widget mt-2">
-                <a href="#!">
-                  <img src="images/logowhite.jpg" alt="Logo" width="40" height="40" />
+              <div class="widget mt-2 footer-brand">
+                <a href="index.html">
+                  <img src="images/logowhite.jpg" alt="Riyad Saliheen School Logo" width="55" height="55" />
                 </a>
                 <p class="mb-1 logo-paragh">
                   Riyad Saliheen School of Arabic and Islamic Studies
@@ -734,51 +565,55 @@
               </div>
             </div>
             <div class="col-12 col-md-4 col-lg-3 col-xl-2">
-              <div class="widget">
+              <div class="widget footer-contact">
                 <h4 class="widget-title">Get in Touch</h4>
-                <p class="mb-2">House 9, Road D, Saint Lucy Estate, Olambe</p>
-                <p class="mb-1">
-                  <a class="text-decoration-none" href="tel:+2348163068097">+234 816 306 8097</a>
-                  <a class="text-decoration-none" style="display: block" href="tel:+2348020721422">+234 802 072 1422</a>
-                  <a class="text-decoration-none" style="display: block" href="tel:+2348028924949">+234 802 892 4949</a>
+                <p class="mb-3">
+                  House 9, Road D, Saint Lucy Estate, Olambe
+                </p>
+                <p class="mb-3">
+                  <a href="tel:+2348163068097">+234 816 306 8097</a>
+                  <a href="tel:+2348020721422">+234 802 072 1422</a>
+                  <a href="tel:+2348028924949">+234 802 892 4949</a>
                 </p>
                 <p class="mb-0">
-                  <a class="text-decoration-none"
-                    href="mailto:Madrasaturiyaadisaliheen@gmail.com">Madrasaturiyaadisaliheen@gmail.com</a>
+                  <a href="mailto:Madrasaturiyaadisaliheen@gmail.com">
+                    Madrasaturiyaadisaliheen@gmail.com
+                  </a>
                 </p>
               </div>
             </div>
             <div class="col-12 col-md-4 col-lg-3 col-xl-2">
-              <div class="widget">
+              <div class="widget footer-links">
                 <h4 class="widget-title">Quick Links</h4>
                 <ul class="list-unstyled">
                   <li class="mb-2">
-                    <a href="frontend/calendar.html" class="text-decoration-none">Term Calendar</a>
+                    <a href="frontend/calendar.html">Term Calendar</a>
                   </li>
                   <li class="mb-2">
-                    <a href="frontend/newsandevents.html" class="text-decoration-none">News & Events</a>
+                    <a href="frontend/newsandevents.html">News &amp; Events</a>
                   </li>
                   <li class="mb-2">
-                    <a href="frontend/gallery.html" class="text-decoration-none">Gallery</a>
+                    <a href="frontend/gallery.html">Gallery</a>
                   </li>
                   <li class="mb-2">
-                    <a href="frontend/assessments.html" class="text-decoration-none">Knowledge Test</a>
+                    <a href="frontend/assessments.html">Knowledge Test</a>
                   </li>
                   <li class="mb-2">
-                    <a href="frontend/donate.html" class="text-decoration-none">Support Us</a>
+                    <a href="frontend/donate.html">Support Us</a>
                   </li>
                 </ul>
               </div>
             </div>
             <div class="col-12 col-lg-3 col-xl-4">
-              <div class="widget">
+              <div class="widget footer-newsletter">
                 <h4 class="widget-title">Our Monthly Digest</h4>
                 <p class="mb-4">
-                  Subscribe to our monthly digest to get religious articles
-                  delivered to you.
+                  Receive updates, Islamic articles and useful information
+                  from our madrasah through our monthly digest.
                 </p>
-                <form action="#!">
-                  <div class="row gy-4">
+
+                <form action="#!" method="post">
+                  <div class="row gy-3">
                     <div class="col-12">
                       <div class="input-group">
                         <span class="input-group-text" id="email-newsletter-addon">
@@ -788,11 +623,12 @@
                               d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z" />
                           </svg>
                         </span>
-                        <input type="email" class="form-control" id="email-newsletter" value=""
-                          placeholder="Email Address" aria-label="email-newsletter"
+                        <input type="email" class="form-control" id="email-newsletter"
+                          placeholder="Enter your email address" aria-label="Email address"
                           aria-describedby="email-newsletter-addon" required />
                       </div>
                     </div>
+
                     <div class="col-12">
                       <div class="d-grid">
                         <button class="btn subscribe-btn" type="submit">
@@ -814,7 +650,7 @@
           <div class="row gy-4 gy-md-0">
             <div class="col-xs-12 col-md-7 order-1 order-md-0">
               <div class="copyright text-center text-md-start text-faint">
-                &copy; 2024. All Rights Reserved.
+                &copy; <span id="copyright-year"></span> Riyad Saliheen School of Arabic and Islamic Studies. All Rights Reserved.
               </div>
               <div class="credits text-md-start text-center fs-7 text-faint">
                 Built by
@@ -876,6 +712,10 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="frontend/js/config.js"></script>
   <script src="frontend/js/index.js" type="text/javascript"></script>
+  <script>
+  document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();
+</script>
 </body>
 
 </html>

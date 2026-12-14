@@ -1,0 +1,1119 @@
+
+/* =========================================
+   RIYAD SALIHEEN HOMEPAGE REFRESH
+   Scoped to the homepage only
+========================================= */
+
+body.homepage {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263329;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+body.homepage .homepage-navbar {
+  background-color: #f9fdf9;
+  background-image: none;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+  padding: 8px 0;
+  z-index: 1030;
+}
+
+body.homepage .homepage-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: normal;
+  flex-shrink: 0;
+}
+
+body.homepage .homepage-brand img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+body.homepage .homepage-brand span {
+  display: flex;
+  flex-direction: column;
+  color: #234b2c;
+  line-height: 1.3;
+}
+
+body.homepage .homepage-brand strong {
+  font-size: 1.15rem;
+}
+
+body.homepage .homepage-brand small {
+  font-size: 0.72rem;
+  color: #59665a;
+}
+
+body.homepage .homepage-navbar .nav-link {
+  color: #263b2b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px 8px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+body.homepage .homepage-navbar .nav-link:hover,
+body.homepage .homepage-navbar .nav-link.active {
+  color: #398a12;
+}
+
+body.homepage .homepage-navbar .dropdown-menu {
+  border: 1px solid #e5eadf;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+  padding: 8px;
+}
+
+body.homepage .homepage-navbar .dropdown-item {
+  padding: 9px 12px;
+  border-radius: 5px;
+}
+
+body.homepage .homepage-navbar .dropdown-item:hover {
+  background: #edf5e9;
+  color: #285c20;
+}
+
+/* Existing anthem controls, if used outside the navigation list */
+body.homepage .navbar-anthem-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 15px;
+}
+
+body.homepage .navbar-anthem-controls button {
+  background: transparent;
+  color: #cbaa64;
+  border: 1px solid #cbaa64;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+body.homepage .navbar-anthem-controls button:hover {
+  background: #cbaa64;
+  color: #173524;
+}
+
+/* Desktop navigation alignment */
+@media (min-width: 992px) {
+  body.homepage .homepage-navbar .container {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  body.homepage .homepage-navbar .navbar-collapse {
+    flex: 1;
+    min-width: 0;
+  }
+
+  body.homepage .homepage-navbar .navbar-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  body.homepage .homepage-navbar .navbar-anthem-item {
+    flex-shrink: 0;
+    margin-left: 10px;
+  }
+}
+
+/* Tablet and mobile navigation */
+@media (max-width: 991.98px) {
+  body.homepage .homepage-navbar .navbar-collapse {
+    padding: 12px 0;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  body.homepage .homepage-navbar .nav-link {
+    padding: 10px 4px;
+  }
+
+  body.homepage .navbar-anthem-controls {
+    margin: 12px 0;
+  }
+}
+
+/* =========================================
+   LEGACY HERO STYLES
+   Retained for compatibility with existing
+   homepage markup using homepage-header.
+========================================= */
+
+body.homepage #header-wrapper.homepage-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  padding: 85px 20px 55px;
+  margin-top: 0;
+  overflow: hidden;
+  background: url("../../images/coverimage.jpg") center center / cover no-repeat;
+  text-align: center;
+}
+
+body.homepage .homepage-hero-overlay {
+  display: none;
+}
+
+body.homepage .homepage-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+body.homepage #welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+body.homepage .hero-arabic,
+body.homepage .hero-arabic-location,
+body.homepage .motto-arabic {
+  font-family: "Noto Naskh Arabic", "Amiri", serif !important;
+  font-weight: 500;
+  direction: rtl;
+  text-align: center;
+}
+
+/* Legacy hero text */
+body.homepage .hero-welcome {
+  color: #d7b66e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+body.homepage .hero-arabic {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.5;
+  margin: 0 0 4px;
+  text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+body.homepage .hero-arabic-location {
+  color: #e9d69e;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+body.homepage .hero-school-name {
+  color: #fff;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 5px;
+}
+
+body.homepage .hero-location {
+  color: #d9cba9;
+  font-size: 0.95rem;
+  margin: 0 0 14px;
+}
+
+body.homepage .hero-motto {
+  margin: 0 0 18px;
+}
+
+body.homepage .motto-arabic {
+  color: #e9d69e;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 0 0 3px;
+}
+
+body.homepage .motto-english {
+  color: #e9d69e;
+  font-size: 0.95rem;
+  font-style: italic;
+  margin: 0;
+}
+
+body.homepage .hero-button-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 5px;
+}
+
+body.homepage #hero-button {
+  background: #cbaa4b;
+  border: 2px solid #cbaa4b;
+  color: #203b26;
+  padding: 10px 24px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+body.homepage #hero-button:hover {
+  background: transparent;
+  color: #fff;
+  border-color: #e9d69e;
+}
+
+/* =========================================
+   MODERN HOMEPAGE HERO
+========================================= */
+
+body.homepage .homepage-hero-modern {
+  position: relative;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 45%, rgba(190, 151, 72, 0.13), transparent 38%),
+    linear-gradient(115deg, #102c20 0%, #173c2b 55%, #10291f 100%);
+  color: #fff;
+  padding: 110px 0 95px;
+}
+
+/* Decorative background circles */
+body.homepage .homepage-hero-modern::before,
+body.homepage .homepage-hero-modern::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(214, 181, 112, 0.18);
+  border-radius: 50%;
+  right: -150px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+
+body.homepage .homepage-hero-modern::before {
+  width: 520px;
+  height: 520px;
+}
+
+body.homepage .homepage-hero-modern::after {
+  width: 390px;
+  height: 390px;
+  right: -85px;
+  border-color: rgba(214, 181, 112, 0.12);
+}
+
+/* Main two-column layout */
+body.homepage .hero-modern-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 65px;
+  row-gap: 35px;
+  position: relative;
+  z-index: 1;
+}
+
+body.homepage .hero-modern-copy,
+body.homepage .hero-modern-arabic {
+  align-self: center;
+  color: #fff;
+}
+
+/* English identity */
+body.homepage .hero-modern-copy {
+  text-align: left;
+  max-width: 590px;
+  margin-top: 20px !important;
+}
+
+body.homepage .hero-welcome span {
+  color: #fff;
+}
+
+body.homepage .hero-modern-copy .hero-school-name {
+  color: #fff;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+body.homepage .hero-modern-copy .hero-school-name span {
+  display: block;
+  color: #fff;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+
+body.homepage .hero-gold-line {
+  display: block;
+  width: 75px;
+  height: 4px;
+  background: #cbaa64;
+  margin-bottom: 22px;
+}
+
+body.homepage .hero-modern-copy .hero-gold-line {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+body.homepage .hero-modern-copy .hero-location {
+  color: #d9cba9;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+}
+
+/* English motto */
+body.homepage .hero-motto-english {
+  max-width: 440px;
+  border-top: 1px solid rgba(215, 182, 110, 0.3);
+  padding-top: 20px;
+  margin-top: 70px !important;
+}
+
+body.homepage .hero-motto-english .motto-english {
+  color: #dabe69;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Arabic identity panel */
+body.homepage .hero-modern-arabic {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 390px;
+}
+
+body.homepage .hero-arabic-frame {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  padding: 55px 38px;
+  text-align: center;
+  border: 1px solid rgba(215, 182, 110, 0.45);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(5px);
+}
+
+body.homepage .hero-arabic-label {
+  color: #d7b66e;
+  font-size: 1.2rem !important;
+  font-weight: 500;
+  letter-spacing: 5px;
+  margin-bottom: 30px;
+}
+
+body.homepage .hero-modern-arabic .hero-arabic {
+  color: #fff;
+  font-family: "Traditional Arabic", "Amiri", serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+body.homepage .hero-modern-arabic .hero-arabic-location {
+  color: #d9cba9;
+  font-family: "Traditional Arabic", "Amiri", serif;
+  font-size: 1.25rem;
+  margin-bottom: 35px;
+}
+
+/* Arabic motto and divider */
+body.homepage .hero-motto {
+  border-top: 1px solid rgba(215, 182, 110, 0.3);
+  padding-top: 22px;
+}
+
+body.homepage .hero-motto-arabic {
+  border-top: 1px solid rgba(215, 182, 110, 0.3);
+  padding-top: 20px;
+}
+
+body.homepage .hero-motto .motto-arabic {
+  color: #d7b66e;
+  font-family: "Traditional Arabic", "Amiri", serif;
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+body.homepage .hero-motto .motto-english {
+  color: #d9cba9;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  margin-bottom: 0;
+}
+
+/* Arabic divider stays centred */
+body.homepage .hero-modern-arabic .hero-gold-line {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Decorative detail */
+body.homepage .hero-decoration {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  color: #d7b66e;
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+/* Shared button beneath both columns */
+body.homepage .hero-modern-inner > .hero-button-container {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 0;
+}
+
+body.homepage .hero-modern-inner > .hero-button-container #hero-button {
+  background: #cbaa64;
+  color: #173524;
+  border: 1px solid #cbaa64;
+  border-radius: 4px;
+  padding: 14px 28px;
+  font-size: 0.92rem;
+  transition: all 0.25s ease;
+}
+
+body.homepage .hero-modern-inner > .hero-button-container #hero-button:hover {
+  background: transparent;
+  color: #e4c77f;
+  transform: translateY(-3px);
+}
+
+body.homepage .hero-modern-inner > .hero-button-container #hero-button span {
+  margin-left: 12px;
+  font-size: 1.2rem;
+}
+
+/* Bottom identity strip */
+body.homepage .hero-bottom-note {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+body.homepage .hero-note-dot {
+  color: #cbaa64;
+  padding: 0 12px;
+}
+
+/* =========================================
+   VISION AND MISSION
+========================================= */
+
+body.homepage .homepage-vision-mission {
+  background: #f7f8f1;
+  padding: 65px 0 30px;
+}
+
+body.homepage .vision-mission-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid #e5eadf;
+  border-top: 4px solid #398a12;
+  border-radius: 8px;
+  padding: 35px;
+  box-shadow: 0 5px 20px rgba(30, 60, 30, 0.06);
+}
+
+body.homepage .vision-mission-label {
+  display: inline-block;
+  color: #398a12;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+body.homepage .vision-mission-card h2 {
+  color: #24472c;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+body.homepage .vision-mission-card p {
+  color: #59635a;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* =========================================
+   HOMEPAGE PROGRAMMES
+========================================= */
+
+body.homepage .homepage-programmes {
+  background: #f7f8f2;
+  padding: 80px 0;
+}
+
+body.homepage .programmes-heading {
+  max-width: 760px;
+  margin: 0 auto 45px;
+}
+
+body.homepage .programmes-eyebrow {
+  display: inline-block;
+  color: #98752d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+body.homepage .programmes-heading h2 {
+  color: #234b32;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+body.homepage .programmes-heading p {
+  color: #68736b;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+body.homepage .programme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+  padding: 30px 25px;
+  background: #fff;
+  border: 1px solid #e8ece5;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(29, 58, 37, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.homepage .programme-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(29, 58, 37, 0.12);
+}
+
+body.homepage .programme-card-number {
+  color: #b18b3c;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+body.homepage .programme-card h3 {
+  color: #234b32;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+body.homepage .programme-card p {
+  color: #68736b;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+body.homepage .programme-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  color: #28613b;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.homepage .programme-link:hover {
+  color: #98752d;
+}
+
+body.homepage .programme-link span {
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+body.homepage .programme-link:hover span {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   HOMEPAGE SCHOOL ANTHEM
+========================================= */
+
+body.homepage .homepage-anthem {
+  background: #f8f8ef;
+  color: #263329;
+  padding: 30px 0 70px;
+}
+
+body.homepage .anthem-intro {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+body.homepage .anthem-eyebrow {
+  color: #b18a3b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+body.homepage .anthem-intro h2 {
+  color: #244b35;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+body.homepage .anthem-intro > p:not(.anthem-eyebrow) {
+  color: #667168;
+  margin-bottom: 24px;
+}
+
+body.homepage .anthem-toggle,
+body.homepage .anthem-play-button {
+  background: #244b35;
+  color: #fff;
+  border: 1px solid #244b35;
+  border-radius: 6px;
+  padding: 12px 28px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+body.homepage .anthem-toggle:hover,
+body.homepage .anthem-play-button:hover {
+  background: #b18a3b;
+  border-color: #b18a3b;
+  transform: translateY(-2px);
+}
+
+body.homepage .anthem-container {
+  display: none;
+  max-width: 1000px;
+  margin: 35px auto 0;
+}
+
+body.homepage .anthem-container.displayed {
+  display: block;
+}
+
+body.homepage .anthem-lyrics,
+body.homepage .anthem-translation {
+  background: #fff;
+  border: 1px solid #e7e8dc;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px rgba(25, 50, 35, 0.05);
+}
+
+body.homepage .anthem-lyrics h3,
+body.homepage .anthem-translation h3 {
+  color: #244b35;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+body.homepage .anthem-arabic {
+  text-align: center;
+  color: #263329;
+  font-family: "Traditional Arabic", "Amiri", serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  line-height: 1.9;
+}
+
+body.homepage .anthem-arabic p {
+  margin: 0;
+}
+
+body.homepage .anthem-arabic p:nth-child(2n) {
+  color: #607265;
+  margin-bottom: 18px;
+}
+
+body.homepage .anthem-english {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+body.homepage .anthem-english p {
+  color: #505b52;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #edf0e9;
+}
+
+body.homepage .anthem-english p:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+body.homepage .anthem-audio-area {
+  text-align: center;
+  margin: 30px auto;
+}
+
+body.homepage .anthem-audio-container {
+  display: none;
+  max-width: 600px;
+  margin: 20px auto 0;
+}
+
+body.homepage .anthem-audio-container.displayed {
+  display: block;
+}
+
+body.homepage .anthem-audio-container audio {
+  width: 100%;
+}
+
+body.homepage .anthem-hide-area {
+  text-align: center;
+  margin-top: 25px;
+}
+
+body.homepage .anthem-hide-button {
+  background: transparent;
+  color: #244b35;
+  border: 1px solid #244b35;
+  border-radius: 6px;
+  padding: 10px 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.homepage .anthem-hide-button:hover {
+  background: #244b35;
+  color: #fff;
+}
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 767px) {
+
+  /* Modern hero */
+  body.homepage .homepage-hero-modern {
+    min-height: auto;
+    padding: 115px 0 85px;
+  }
+
+  body.homepage .hero-modern-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  body.homepage .hero-modern-arabic {
+    order: 1;
+    width: 100%;
+    min-height: auto;
+  }
+
+  body.homepage .hero-modern-copy {
+    order: 2;
+    width: 100%;
+    text-align: center;
+    margin-top: 0 !important;
+  }
+
+  body.homepage .hero-modern-copy .hero-school-name {
+    font-size: clamp(2.4rem, 10vw, 3.5rem);
+  }
+
+  body.homepage .hero-modern-copy .hero-gold-line,
+  body.homepage .hero-modern-arabic .hero-gold-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.homepage .hero-arabic-frame {
+    padding: 38px 20px;
+  }
+
+  body.homepage .hero-motto-english {
+    margin: 35px auto 0 !important;
+    text-align: center;
+  }
+
+  body.homepage .hero-modern-inner > .hero-button-container {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+
+  body.homepage .hero-decoration {
+    right: 5px;
+    top: 5px;
+  }
+
+  body.homepage .hero-bottom-note {
+    bottom: 20px;
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+  }
+
+  body.homepage .hero-note-dot {
+    padding: 0 6px;
+  }
+
+  /* Vision and mission */
+  body.homepage .homepage-vision-mission {
+    padding: 50px 0;
+  }
+
+  body.homepage .vision-mission-card {
+    padding: 26px 22px;
+  }
+
+  /* Programmes */
+  body.homepage .homepage-programmes {
+    padding: 55px 0;
+  }
+
+  body.homepage .programmes-heading {
+    margin-bottom: 30px;
+  }
+
+  body.homepage .programme-card {
+    min-height: 260px;
+    padding: 25px 22px;
+  }
+
+  /* Anthem */
+  body.homepage .homepage-anthem {
+    padding: 50px 0;
+  }
+
+  body.homepage .anthem-lyrics,
+  body.homepage .anthem-translation {
+    padding: 20px 15px;
+  }
+
+  body.homepage .anthem-arabic {
+    font-size: 1.25rem;
+  }
+
+  body.homepage .anthem-english p {
+    font-size: 0.92rem;
+  }
+}
+
+/* Small mobile brand adjustments */
+@media (max-width: 575.98px) {
+  body.homepage .homepage-brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  body.homepage .homepage-brand strong {
+    font-size: 1rem;
+  }
+
+  body.homepage .homepage-brand small {
+    font-size: 0.62rem;
+  }
+
+  body.homepage #header-wrapper.homepage-header {
+    min-height: 420px;
+    padding: 85px 15px 40px;
+  }
+}
+
+/* =========================================
+   SCHOOL ANTHEM NAVIGATION DROPDOWN
+========================================= */
+
+body.homepage .navbar-anthem-item {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+body.homepage .navbar-anthem-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  background: transparent;
+  color: #244b35;
+  border: 1px solid #cbaa64;
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+body.homepage .navbar-anthem-trigger:hover,
+body.homepage .navbar-anthem-item:focus-within .navbar-anthem-trigger {
+  background: #244b35;
+  color: #fff;
+  border-color: #244b35;
+}
+
+/* Dropdown panel */
+body.homepage .navbar-anthem-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1050;
+  gap: 6px;
+  padding: 8px;
+  margin-top: 5px;
+  background: #fff;
+  border: 1px solid #e5eadf;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+}
+
+/* Show panel on hover or keyboard focus */
+body.homepage .navbar-anthem-item:hover .navbar-anthem-panel,
+body.homepage .navbar-anthem-item:focus-within .navbar-anthem-panel {
+  display: flex;
+}
+
+/* Play and Pause buttons */
+body.homepage .navbar-anthem-panel button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f9fdf9;
+  color: #244b35;
+  border: 1px solid #cbaa64;
+  border-radius: 4px;
+  padding: 8px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+body.homepage .navbar-anthem-panel button:hover {
+  background: #cbaa64;
+  color: #173524;
+}
+
+/* Mobile navigation */
+@media (max-width: 991.98px) {
+  body.homepage .navbar-anthem-item {
+    margin: 10px 0;
+  }
+
+  body.homepage .navbar-anthem-panel {
+    display: flex;
+    position: static;
+    margin-top: 8px;
+    box-shadow: none;
+    width: fit-content;
+  }
+}
+
+/* =========================================
+   NEWS & EVENTS
+========================================= */
+
+body.homepage #news-events article {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.homepage #news-events article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10) !important;
+}
+
+body.homepage #news-events .card-body {
+  border-top: 3px solid #cbaa64;
+}
+
+body.homepage #news-events .card-body > p:first-child {
+  color: #244b35 !important;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+
+body.homepage #news-events .entry-title a,
+body.homepage #news-events h3 a {
+  transition: color 0.2s ease;
+}
+
+body.homepage #news-events h3 a:hover {
+  color: #244b35 !important;
+}
+
+body.homepage #news-events .card-body > p:last-child {
+  color: #777 !important;
+}
+
+body.homepage #news-events .card-body > p:last-child i {
+  color: #cbaa64;
+}
+
+body.homepage #morenews-btn {
+  background: #244b35;
+  color: #fff;
+  border: 1px solid #244b35;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+body.homepage #morenews-btn:hover {
+  background: #cbaa64;
+  color: #173524;
+  border-color: #cbaa64;
+}
+body.homepage #morenews-btn {
+  border-radius: 6px;
+}

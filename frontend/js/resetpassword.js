@@ -9,16 +9,21 @@ const togglePassword = document.getElementById("p-icon");
 const toggleRepeatPassword = document.getElementById("pr-icon");
 
 document.addEventListener("DOMContentLoaded", () => {
-    let queryDict = {};
-    location.search
-      .substring(1)
-      .split("&")
-      .forEach(function (item) {
-        queryDict[item.split("=")[0]] = item.split("=")[1];
-      });
-    const userId = queryDict.userId;
-const token = queryDict.token;
-getUserEmail(userId, token);
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get("userId");
+    const token = params.get("token");
+
+    if (!userId || !token) {
+        Swal.fire({
+            icon: "warning",
+            title: "Password Reset Link Required",
+            html: 'Please return to the login page and click <b>Forgot Password</b> to request a new link.'
+        });
+
+        resetPasswordButton.disabled = true;
+        return;
+    }
+    getUserEmail(userId, token);
 });
 
 const getUserEmail = (userId, token) => {

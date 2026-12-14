@@ -1,7 +1,6 @@
 body {
 	margin: 0;
 	padding: 0;
-	/* background: rgb(35, 88, 11) ; */
 	background-attachment: fixed ;
 	font-family: Arial, Helvetica, sans-serif;
 	font-size: 14px;
@@ -11,7 +10,6 @@ body {
 h1, h2, h3 {
 	margin: 0px;
 	padding: 0px;
-	/* text-transform: ; */
 	font-family: 'Abel', sans-serif;
 	font-weight: 400;
 }
@@ -32,9 +30,6 @@ p, ul, ol {
 	margin-top: 0;
 	line-height: 180%;
 }
-
-/* ul, ol {
-} */
 
 a {
 	text-decoration: none;
@@ -97,14 +92,9 @@ a {
 .dropdown-item.current{
     background-color: #ebfaea;
 }
-/* .dropdown-item.active{
-    color: #297423;
-    background-color: none;
-} */
 
 #header-wrapper {
 	background-color: rgb(44, 77, 44);
-	/* background-image: url("images/imgsch.jpg"); */
 	 background-repeat: no-repeat ;
 	 background-attachment: local ;
 	background-position: left bottom;	
@@ -122,12 +112,18 @@ a {
 	text-shadow: 1px 1px 1px rgb(21, 24, 21);
 }
 
-#hero-button, .subscribe-btn, #morenews-btn, .visit-button, .donate-button{
+#hero-button, #morenews-btn, .visit-button, .donate-button {
     border-color: #5ec52e;
-    color:white;
+    color: white;
 }
-#hero-button:hover, .subscribe-btn:hover, .about-btn:hover{
+
+#hero-button:hover {
     background-color: #5ec52e;
+}
+
+.about-btn:hover {
+    background-color: #5ec52e;
+    color: white;
 }
 .motto-arabic{
 margin-top: 30px;
@@ -163,9 +159,6 @@ margin-bottom: 0px;
    width: fit-content;
    border: 2px solid #317a10;
 }
-/* #morenews-btn{
-    border: 2px solid #5ec52e;
-} */
 .anthem-btn:hover, #morenews-btn:hover{
     background-color: #5ec52e;
     color:white;
@@ -232,33 +225,60 @@ margin-bottom: 0px;
 .morenews-container{
     margin-top: -20px;
 }
-.footer{
-    background-color: rgb(44, 77, 44);
+/* Shared website footer */
+.footer {
+    background-color: #173524;
+    color: #ffffff;
 }
-.footer a{
-    color:#c8f1b5;
+
+.footer a {
+    color: #e0e7e2;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
-.widget-title{
-    color: white;
+
+.footer a:hover {
+    color: #e5c66b;
+}
+
+.widget-title {
+    color: #e5c66b;
     margin-bottom: 1.5rem;
 }
-.widget p{
-    color:#71d443
+
+.widget p {
+    color: #e0e7e2;
+    line-height: 1.7;
 }
-.logo-paragh{
-    line-height: 20px;
+
+.logo-paragh {
+    line-height: 1.6;
     margin-top: 10px;
+    color: #ffffff !important;
 }
-.subscribe-btn{
-    background-color: #5ec52e;
-    color:white;
+
+.subscribe-btn {
+    background-color: #e5c66b;
+    color: #173524;
+    border: 1px solid #e5c66b;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
 }
-.text-faint, .text-faint a{
-    color: #4f7260;
+
+.subscribe-btn:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #173524;
 }
-.text-faint a:hover{
-    color: #b1e698;
-    opacity: 0.5;
+
+.text-faint,
+.text-faint a {
+    color: #cbd5ce;
+}
+
+.text-faint a:hover {
+    color: #e5c66b;
+    opacity: 1;
 }
 
 .page-header{
@@ -280,9 +300,6 @@ margin-bottom: 0px;
     font-size: 32px;
     padding: 2px 2rem;
     border-radius: 12px;
-}
-.about-btn:hover{
-    color: white;
 }
 .about-us .card{
     border-color: #5ec52e;
@@ -370,9 +387,6 @@ height: fit-content;
    background-color: #317a10;
    color: white;
 }
-/* img {
-    height:100%;
-} */
 
 /* ==================================================
                     DONATE PAGE 
@@ -407,13 +421,10 @@ height: fit-content;
 .term-name{
     padding-bottom: 0.2rem;
 }
-.ver-line{
-    border-right: 1px solid green;
-}
 .term-name-arabic{
     padding-bottom: 1rem;
 }
-.ver-line{
+.ver-line {
     border-right: 1px solid green;
     margin-bottom: 0;
 }
@@ -425,7 +436,6 @@ height: fit-content;
 }
 .sp-heading{
     margin-top: -1rem;
-    /* color: #317a10; */
 }
 
 
@@ -453,13 +463,11 @@ text-decoration: underline;
 .login-bkgd{
 margin-top: 10rem;
 }
-/* ****************** */
 .btn-green{
     background-color: #71d443;
     color: white;
 }
 .btn-green:hover{
-    background-color: #71d443;
     color: black;
 }
 
@@ -554,7 +562,6 @@ input[type=radio]:checked {
 }
 #student-reportcard{
     outline: 4px solid #317a10; 
-    /* border: 2px dashed #378015; */
     padding: 16px;
     max-width: 800px;
 }
@@ -640,7 +647,6 @@ text-decoration: underline;
         max-height: 20rem;
     }
     .pr-0{
-        /* margin-left: 1.5em; */
         padding-right: 0;
     }
   }
@@ -712,6 +718,126 @@ text-decoration: underline;
     display: flex;
     gap: 15px;
    }
+}
+
+/* =================================
+   SHARED WEBSITE FOOTER
+================================= */
+
+.footer {
+  background-color: #173524;
+  color: #ffffff;
+}
+
+/* Footer headings */
+.footer .widget-title {
+  color: #cbaa4b;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+/* School identity */
+.footer .footer-brand img {
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.footer .logo-paragh {
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Contact details and links */
+.footer p {
+  color: #e0e7e2;
+  line-height: 1.7;
+}
+
+.footer a {
+  color: #e0e7e2;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: #cbaa4b;
+}
+
+/* Quick links */
+.footer .footer-links ul {
+  padding-left: 0;
+}
+
+.footer .footer-links li {
+  margin-bottom: 10px;
+}
+
+/* Newsletter */
+.footer .footer-newsletter .input-group-text {
+  background-color: #ffffff;
+  color: #244b35;
+  border: none;
+}
+
+.footer .footer-newsletter .form-control {
+  border: none;
+  min-height: 46px;
+}
+
+.footer .subscribe-btn {
+  background-color: #cbaa4b;
+  color: #173524;
+  border: 1px solid #cbaa4b;
+  min-height: 46px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.footer .subscribe-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #173524;
+}
+
+/* Footer bottom */
+.footer .border-top {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.footer .copyright,
+.footer .credits {
+  color: #cbd5ce;
+  line-height: 1.8;
+}
+
+.footer .credits a {
+  color: #cbaa4b;
+}
+
+/* Social media icons */
+.footer .nav-link {
+  color: #ffffff !important;
+  padding: 8px 10px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer .nav-link:hover {
+  color: #cbaa4b !important;
+  transform: translateY(-3px);
+}
+
+/* Mobile spacing */
+@media (max-width: 767.98px) {
+  .footer .widget {
+    margin-bottom: 12px;
+  }
+
+  .footer .copyright,
+  .footer .credits {
+    text-align: center;
+  }
 }
 
 
