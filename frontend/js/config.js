@@ -7,7 +7,7 @@ window.APP_CONFIG = {
     get apiBaseUrl() {
         return this.isLocalhost
             ? "http://localhost:5000/api/v1"
-            : "https://riyad-school-mgt-system.onrender.com/api/v1";
+            : "https://riyad-madrasah-redesign-api.onrender.com/api/v1";
     },
 
     get siteUrl() {
