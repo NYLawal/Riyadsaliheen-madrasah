@@ -239,6 +239,8 @@ body.homepage .hero-location {
 
 body.homepage .hero-motto {
   margin: 0 0 18px;
+  border-top: 1px solid rgba(215, 182, 110, 0.3);
+  padding-top: 22px;
 }
 
 body.homepage .motto-arabic {
@@ -447,10 +449,6 @@ body.homepage .hero-modern-arabic .hero-arabic-location {
 }
 
 /* Arabic motto and divider */
-body.homepage .hero-motto {
-  border-top: 1px solid rgba(215, 182, 110, 0.3);
-  padding-top: 22px;
-}
 
 body.homepage .hero-motto-arabic {
   border-top: 1px solid rgba(215, 182, 110, 0.3);
@@ -561,7 +559,7 @@ body.homepage .vision-mission-label {
   margin-bottom: 12px;
 }
 
-body.homepage .vision-mission-card h2 {
+body.homepage .vision-mission-card h3 {
   color: #24472c;
   font-size: 1.45rem;
   font-weight: 700;
@@ -1107,6 +1105,7 @@ body.homepage #morenews-btn {
   color: #fff;
   border: 1px solid #244b35;
   transition: background 0.2s ease, color 0.2s ease;
+  border-radius: 6px;
 }
 
 body.homepage #morenews-btn:hover {
@@ -1114,6 +1113,10 @@ body.homepage #morenews-btn:hover {
   color: #173524;
   border-color: #cbaa64;
 }
-body.homepage #morenews-btn {
-  border-radius: 6px;
+
+body.homepage .social-unavailable {
+  opacity: 0.3;
+  filter: grayscale(1);
+  pointer-events: none;
+  cursor: default;
 }

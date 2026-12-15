@@ -225,61 +225,6 @@ margin-bottom: 0px;
 .morenews-container{
     margin-top: -20px;
 }
-/* Shared website footer */
-.footer {
-    background-color: #173524;
-    color: #ffffff;
-}
-
-.footer a {
-    color: #e0e7e2;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.footer a:hover {
-    color: #e5c66b;
-}
-
-.widget-title {
-    color: #e5c66b;
-    margin-bottom: 1.5rem;
-}
-
-.widget p {
-    color: #e0e7e2;
-    line-height: 1.7;
-}
-
-.logo-paragh {
-    line-height: 1.6;
-    margin-top: 10px;
-    color: #ffffff !important;
-}
-
-.subscribe-btn {
-    background-color: #e5c66b;
-    color: #173524;
-    border: 1px solid #e5c66b;
-    font-weight: 600;
-    transition: background-color 0.2s ease;
-}
-
-.subscribe-btn:hover {
-    background-color: #ffffff;
-    border-color: #ffffff;
-    color: #173524;
-}
-
-.text-faint,
-.text-faint a {
-    color: #cbd5ce;
-}
-
-.text-faint a:hover {
-    color: #e5c66b;
-    opacity: 1;
-}
 
 .page-header{
     height: 15rem;
@@ -347,8 +292,8 @@ svg.svg-top{
     fill: #5ec52e;
     margin-bottom: 2rem;
 }
-svg.bi{
-    fill: #5ec52e;
+svg.bi {
+    fill: currentColor;
 }
 .programmes-container.prg-con-1{
     margin-bottom: 2rem;
@@ -484,8 +429,8 @@ overflow: hidden;
     transform: scale(2.5);
     transition: all 0.3s;
 }
-section iframe:hover {
-    transform: scale(1.2);
+body.homepage iframe[src*="youtube.com/embed"]:hover { {
+    transform: scale(1.1);
     transition: all 0.3s;
   }
 
