@@ -85,11 +85,6 @@ navbarReplay?.addEventListener("click", () => {
   });
 });
 
-// Automatically restart when the anthem ends
-// anthemAudio.addEventListener("ended", () => {
-//   startAnthem(anthemReplayTime);
-// });
-
 // Initial page-load playback: start at 1:05
 window.addEventListener("load", () => {
   startAnthem(anthemPageStartTime);
