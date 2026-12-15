@@ -394,7 +394,7 @@ body.homepage .hero-motto-english {
   max-width: 440px;
   border-top: 1px solid rgba(215, 182, 110, 0.3);
   padding-top: 20px;
-  margin-top: 70px !important;
+  margin-top: 30px !important;
 }
 
 body.homepage .hero-motto-english .motto-english {
@@ -467,6 +467,7 @@ body.homepage .hero-motto .motto-english {
   font-size: 0.85rem;
   letter-spacing: 0.3px;
   margin-bottom: 0;
+  font-style: normal;
 }
 
 /* Arabic divider stays centred */
@@ -487,9 +488,9 @@ body.homepage .hero-decoration {
 
 /* Shared button beneath both columns */
 body.homepage .hero-modern-inner > .hero-button-container {
-  grid-column: 1 / -1;
-  justify-self: center;
-  margin-top: 0;
+  grid-column: 1;
+  justify-self: start;
+  margin-top: -10px;
 }
 
 body.homepage .hero-modern-inner > .hero-button-container #hero-button {
@@ -531,46 +532,179 @@ body.homepage .hero-note-dot {
   padding: 0 12px;
 }
 
+/* Admissions slide heading */
+body.homepage .hero-modern-copy .carousel-item:nth-child(2) .hero-school-name {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Allow the admissions description to wrap naturally */
+body.homepage .hero-modern-copy .carousel-item:nth-child(2) .hero-school-name span {
+  display: block;
+  white-space: normal;
+  max-width: 100%;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+}
+
+/* Subtle transition between English carousel slides */
+body.homepage #heroEnglishCarousel {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out;
+}
+
+body.homepage #heroEnglishCarousel.hero-fading-out {
+  opacity: 0.65;
+}
+
 /* =========================================
    VISION AND MISSION
 ========================================= */
 
 body.homepage .homepage-vision-mission {
   background: #f7f8f1;
-  padding: 65px 0 30px;
+  padding: 55px 0 35px;
 }
 
 body.homepage .vision-mission-card {
   height: 100%;
-  background: #fff;
-  border: 1px solid #e5eadf;
-  border-top: 4px solid #398a12;
-  border-radius: 8px;
-  padding: 35px;
-  box-shadow: 0 5px 20px rgba(30, 60, 30, 0.06);
-}
-
-body.homepage .vision-mission-label {
-  display: inline-block;
-  color: #398a12;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+  padding: 20px 35px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 body.homepage .vision-mission-card h3 {
-  color: #24472c;
-  font-size: 1.45rem;
+  display: inline-block;
+  position: relative;
+  color: #234b32;
+  font-size: 1.55rem;
   font-weight: 700;
-  margin-bottom: 18px;
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+}
+
+body.homepage .vision-mission-card h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  background: #cbaa4b;
+  border-radius: 3px;
 }
 
 body.homepage .vision-mission-card p {
   color: #59635a;
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.9;
   margin-bottom: 0;
+}
+
+/* Subtle separation between the two columns */
+@media (min-width: 992px) {
+  body.homepage .homepage-vision-mission .row > div + div {
+    border-left: 1px solid rgba(203, 170, 75, 0.35);
+  }
+}
+
+/* Mobile spacing */
+@media (max-width: 991.98px) {
+  body.homepage .vision-mission-card {
+    padding: 20px 15px;
+  }
+}
+
+/* =========================================
+   KNOWLEDGE QUOTES – CONTINUOUS BAND
+========================================= */
+
+body.homepage .knowledge-quotes {
+  background:
+  radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 255, 255, 0.13) 0%,
+    transparent 60%
+  ),
+  linear-gradient(
+    115deg,
+    #10291d 0%,
+    #1d4931 35%,
+    #24583a 55%,
+    #173524 100%
+  );
+}
+
+body.homepage .knowledge-quote-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 12%;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  border-radius: 0;
+}
+
+body.homepage .knowledge-quote-arabic {
+  color: #e5c778;
+  font-size: clamp(24px, 3.5vw, 34px);
+  line-height: 2;
+  margin-bottom: 16px;
+}
+
+body.homepage .knowledge-quote-card blockquote {
+  max-width: 850px;
+  color: #ffffff;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+body.homepage .knowledge-quote-source {
+  color: #e5c778;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+body.homepage .knowledge-quotes .carousel-indicators {
+  margin-bottom: 0;
+}
+
+body.homepage .knowledge-quotes .carousel-indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+body.homepage .knowledge-quotes .carousel-control-prev,
+body.homepage .knowledge-quotes .carousel-control-next {
+  width: 7%;
+}
+
+/* Subtle transition before programmes */
+body.homepage .homepage-programmes {
+  position: relative;
+}
+
+body.homepage .homepage-programmes::before {
+  content: "";
+  display: block;
+  width: min(180px, 35%);
+  height: 2px;
+  margin: -35px auto 45px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #cbaa4b,
+    transparent
+  );
 }
 
 /* =========================================
@@ -884,10 +1018,11 @@ body.homepage .anthem-hide-button:hover {
   }
 
   body.homepage .hero-modern-inner > .hero-button-container {
-    order: 3;
-    width: 100%;
-    text-align: center;
-  }
+  order: 3;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
 
   body.homepage .hero-decoration {
     right: 5px;
@@ -1119,4 +1254,116 @@ body.homepage .social-unavailable {
   filter: grayscale(1);
   pointer-events: none;
   cursor: default;
+}
+
+
+/* =================================
+   HOMEPAGE TESTIMONIALS
+================================= */
+
+body.homepage .homepage-testimonials {
+  background: #f7f8f1;
+  padding: 85px 0;
+}
+
+body.homepage .testimonials-eyebrow {
+  color: #b3934e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+body.homepage .testimonials-heading {
+  color: #173524;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+body.homepage .testimonials-intro {
+  color: #68736b;
+  font-size: 1rem;
+}
+
+body.homepage .testimonial-card {
+  background: #ffffff;
+  border: 1px solid rgba(23, 53, 36, 0.08);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(23, 53, 36, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+body.homepage .testimonial-quote {
+  color: #cbaa64;
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  margin-bottom: 18px;
+}
+
+body.homepage .testimonial-card > p {
+  color: #59645c;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  flex-grow: 1;
+}
+
+body.homepage .testimonial-author {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #edf0e9;
+  padding-top: 16px;
+  margin-top: 12px;
+}
+
+body.homepage .testimonial-author strong {
+  color: #173524;
+  font-size: 0.95rem;
+}
+
+body.homepage .testimonial-author span {
+  color: #89918a;
+  font-size: 0.8rem;
+  margin-top: 3px;
+}
+
+/* =================================
+   HOMEPAGE CARD ANIMATIONS
+================================= */
+
+/* Initial state and transitions */
+body.homepage .testimonial-card,
+body.homepage .programme-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.4s ease,
+    background 0.5s ease;
+}
+
+/* Cards become visible on scroll */
+body.homepage .testimonial-card.is-visible,
+body.homepage .programme-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover effect */
+body.homepage .testimonial-card:hover,
+body.homepage .programme-card:hover {
+  transform: translateY(-12px);
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f4f8f2 60%,
+    #eaf2e8 100%
+  );
+  box-shadow:
+    0 16px 30px rgba(23, 53, 36, 0.16),
+    0 0 18px rgba(203, 170, 100, 0.22);
 }

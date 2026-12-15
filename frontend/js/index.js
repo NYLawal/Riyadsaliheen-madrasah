@@ -11,7 +11,7 @@ const navbarPause = document.getElementById("navbar-anthem-pause");
 const navbarReplay = document.getElementById("navbar-anthem-replay");
 
 // Playback starting points
-const anthemPageStartTime = 65;
+const anthemPageStartTime = 199;
 const anthemReplayTime = 14;
 
 anthemAudio.loop = false;
@@ -23,10 +23,16 @@ anthemButton.addEventListener("click", (e) => {
   anthem.classList.toggle("displayed");
 });
 
-// Hide lyrics without stopping the audio
+
+// Hide lyrics and return to the School Anthem section
 hideAnthem.addEventListener("click", (e) => {
   e.preventDefault();
   anthem.classList.remove("displayed");
+
+  document.getElementById("school-anthem").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 });
 
 // Update audio display
@@ -80,9 +86,9 @@ navbarReplay?.addEventListener("click", () => {
 });
 
 // Automatically restart when the anthem ends
-anthemAudio.addEventListener("ended", () => {
-  startAnthem(anthemReplayTime);
-});
+// anthemAudio.addEventListener("ended", () => {
+//   startAnthem(anthemReplayTime);
+// });
 
 // Initial page-load playback: start at 1:05
 window.addEventListener("load", () => {
@@ -90,9 +96,54 @@ window.addEventListener("load", () => {
 });
 
 // Programme button
-const programmeButton = document.getElementById("hero-button");
+// Homepage hero button follows the English carousel
+const heroCarousel = document.getElementById("heroEnglishCarousel");
+const heroButton = document.getElementById("hero-button");
 
-programmeButton.addEventListener("click", (e) => {
-  e.preventDefault();
-  window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/programmes.html`;
+if (heroCarousel && heroButton) {
+  const updateHeroButton = () => {
+    const slides = heroCarousel.querySelectorAll(".carousel-item");
+    const isAdmissions = slides[1]?.classList.contains("active");
+
+    heroButton.innerHTML = isAdmissions
+      ? 'Apply Now <span aria-hidden="true">→</span>'
+      : 'Explore Our Programmes <span aria-hidden="true">→</span>';
+
+    heroButton.href = isAdmissions
+      ? "frontend/admissions.html"
+      : "frontend/programmes.html";
+  };
+
+  updateHeroButton();
+  heroCarousel.addEventListener("slid.bs.carousel", updateHeroButton);
+
+    heroCarousel.addEventListener("slide.bs.carousel", () => {
+    heroCarousel.classList.add("hero-fading-out");
+  });
+
+  heroCarousel.addEventListener("slid.bs.carousel", () => {
+    heroCarousel.classList.remove("hero-fading-out");
+  });
+}
+
+// Animate homepage cards whenever they enter the screen
+const animatedCards = document.querySelectorAll(
+  ".homepage .programme-card, .homepage .testimonial-card"
+);
+
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+    } else {
+      entry.target.classList.remove("is-visible");
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+animatedCards.forEach((card, index) => {
+  card.style.transitionDelay = `${(index % 4) * 0.12}s`;
+  cardObserver.observe(card);
 });
