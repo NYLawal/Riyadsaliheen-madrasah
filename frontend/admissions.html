@@ -85,9 +85,6 @@
                 </ul>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="careers.html">Careers</a>
-              </li>
-              <li class="nav-item">
                 <a class="nav-link" href="contact.html">Contact Us</a>
               </li>
               <li class="nav-item dropdown">
@@ -101,11 +98,6 @@
                   Quick Links
                 </a>
                 <ul class="dropdown-menu">
-                  <li>
-                    <a class="dropdown-item" href="calendar.html"
-                      >Term Calendar</a
-                    >
-                  </li>
                   <li>
                     <a class="dropdown-item" href="newsandevents.html"
                       >News and Events</a
@@ -147,14 +139,12 @@
         </div>
       </nav>
       <!-- navigation bar ends-->
-
       <div
         class="text-secondary px-4 py-5 mt-4 text-center page-header"
         id="header-wrapper"
       >
         <h1 class="display-5 fw-bold text-white">Study With Us</h1>
       </div>
-
       <!-- Admissions-->
       <section class="pt-3 px-2">
         <div class="container">
@@ -281,7 +271,6 @@
           </div>
         </div>
       </section>
-
       <!-- Madrasah Policy gy-5 gy-lg-0-->
       <section class="mb-2 pb-3 px-2" id="madrasahpolicy-doc">
         <div class="container">
@@ -335,7 +324,6 @@
                         Notify the administration in advance for any absences.
                       </li>
                     </ul>
-
                     <h6 class="green-text fw-bold">Academic Conduct</h6>
                     <ul>
                       <li>
@@ -346,7 +334,6 @@
                         plagiarism.
                       </li>
                     </ul>
-
                     <h6 class="green-text fw-bold">Behavioral Expectations</h6>
                     <ul>
                       <li>
@@ -361,14 +348,12 @@
                         events.
                       </li>
                     </ul>
-
                     <h6 class="green-text fw-bold">Personal Responsibility</h6>
                     <ul>
                       <li>
                         Take care of personal belongings and madrasah property.
                       </li>
                     </ul>
-
                     <h6 class="green-text fw-bold">Safety and Well-being</h6>
                     <ul>
                       <li>Report any incidents or concerns to authorities.</li>
@@ -444,7 +429,6 @@
           </div>
         </div>
       </section>
-
       <section class="mb-5">
         <div class="container">
           <div class="row align-items-lg-center justify-content-xl-end px-xl-5">
@@ -459,7 +443,6 @@
           </div>
         </div>
       </section>
-
       <!-- Footer  -->
       <footer class="footer">
         <!-- Widgets - Bootstrap Brain Component -->
@@ -515,11 +498,6 @@
                 <div class="widget">
                   <h4 class="widget-title">Quick Links</h4>
                   <ul class="list-unstyled">
-                    <li class="mb-2">
-                      <a href="calendar.html" class="text-decoration-none"
-                        >Term Calendar</a
-                      >
-                    </li>
                     <li class="mb-2">
                       <a href="newsandevents.html" class="text-decoration-none"
                         >News & Events</a
@@ -597,7 +575,6 @@
             </div>
           </div>
         </section>
-
         <!-- footer bottom -->
         <div class="py-4 py-md-5 py-xl-2 border-top border-light-subtle">
           <div class="container overflow-hidden">
@@ -613,7 +590,6 @@
                   >
                 </div>
               </div>
-
               <div class="col-xs-12 col-md-5 order-0 order-md-1">
                 <ul class="nav justify-content-center justify-content-md-end">
                   <li class="nav-item">
@@ -692,14 +668,12 @@
       integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
       crossorigin="anonymous"
     ></script>
-
     <script>
       const downloadPolicy = document.getElementById("download-madrasahpolicy");
       downloadPolicy.addEventListener("click", (e) => {
         e.preventDefault();
         window.jsPDF = window.jspdf.jsPDF;
         var docPDF = new jsPDF();
-
         function downloadPDF() {
           let pdfform = document.querySelector("#madrasahpolicy-doc");
           docPDF.html(pdfform, {
@@ -714,14 +688,12 @@
         }
         downloadPDF();
       });
-
       // download form pdf
       // PDFdownloadbtn.addEventListener("click", (e) => {
       //     e.preventDefault();
       //
       //     window.jsPDF = window.jspdf.jsPDF;
       //     var docPDF = new jsPDF();
-
       //     function downloadPDF() {
       //         let pdfform = document.querySelector("#student-reportcard");
       //         docPDF.html(pdfform, {
@@ -735,8 +707,8 @@
       //         });
       //     }
       //     downloadPDF()
-
       // });
     </script>
+      <script src="./js/back-to-top.js"></script>
   </body>
 </html>

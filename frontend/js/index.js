@@ -104,13 +104,22 @@ if (heroCarousel && heroButton && heroButtonContainer) {
     heroButton.innerHTML = isAdmissions
       ? 'Explore Our Programmes <span aria-hidden="true">→</span>'
       : 'Learn More About Us <span aria-hidden="true">→</span>';
-
-    heroButton.href = isAdmissions
-      ? "frontend/admissions.html"
-      : "frontend/programmes.html";
   };
 
   updateHeroButton();
+
+  heroButton.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const slides = heroCarousel.querySelectorAll(".carousel-item");
+    const isAdmissions = slides[1]?.classList.contains("active");
+
+    const destination = isAdmissions
+      ? "/frontend/programmes.html"
+      : "/frontend/about.html";
+
+    window.location.href = `${window.APP_CONFIG.siteUrl}${destination}`;
+  });
 
   heroCarousel.addEventListener("slid.bs.carousel", updateHeroButton);
 
@@ -122,7 +131,6 @@ if (heroCarousel && heroButton && heroButtonContainer) {
     heroCarousel.classList.remove("hero-fading-out");
   });
 }
-
 
 // Animate homepage cards whenever they enter the screen
 const animatedCards = document.querySelectorAll(
