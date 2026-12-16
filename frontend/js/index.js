@@ -90,19 +90,20 @@ window.addEventListener("load", () => {
   startAnthem(anthemPageStartTime);
 });
 
-// Programme button
+
 // Homepage hero button follows the English carousel
 const heroCarousel = document.getElementById("heroEnglishCarousel");
 const heroButton = document.getElementById("hero-button");
+const heroButtonContainer = heroButton?.closest(".hero-button-container");
 
-if (heroCarousel && heroButton) {
+if (heroCarousel && heroButton && heroButtonContainer) {
   const updateHeroButton = () => {
     const slides = heroCarousel.querySelectorAll(".carousel-item");
     const isAdmissions = slides[1]?.classList.contains("active");
 
     heroButton.innerHTML = isAdmissions
-      ? 'Apply Now <span aria-hidden="true">→</span>'
-      : 'Explore Our Programmes <span aria-hidden="true">→</span>';
+      ? 'Explore Our Programmes <span aria-hidden="true">→</span>'
+      : 'Learn More About Us <span aria-hidden="true">→</span>';
 
     heroButton.href = isAdmissions
       ? "frontend/admissions.html"
@@ -110,9 +111,10 @@ if (heroCarousel && heroButton) {
   };
 
   updateHeroButton();
+
   heroCarousel.addEventListener("slid.bs.carousel", updateHeroButton);
 
-    heroCarousel.addEventListener("slide.bs.carousel", () => {
+  heroCarousel.addEventListener("slide.bs.carousel", () => {
     heroCarousel.classList.add("hero-fading-out");
   });
 
@@ -120,6 +122,7 @@ if (heroCarousel && heroButton) {
     heroCarousel.classList.remove("hero-fading-out");
   });
 }
+
 
 // Animate homepage cards whenever they enter the screen
 const animatedCards = document.querySelectorAll(

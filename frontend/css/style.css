@@ -773,6 +773,13 @@ text-decoration: underline;
   transform: translateY(-3px);
 }
 
+.footer .nav-link.social-unavailable {
+  opacity: 0.3;
+  filter: grayscale(1);
+  pointer-events: none;
+  cursor: default;
+}
+
 /* Mobile spacing */
 @media (max-width: 767.98px) {
   .footer .widget {
