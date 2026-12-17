@@ -1237,3 +1237,16 @@ body.homepage .programme-card:hover {
     0 16px 30px rgba(23, 53, 36, 0.16),
     0 0 18px rgba(203, 170, 100, 0.22);
 }
+
+/* Current section in the shared public navigation */
+.site-navbar .nav-link.section-active {
+  color: #398a12;
+  font-weight: 700;
+}
+
+/* Current page inside a navigation dropdown */
+.site-navbar .dropdown-item.current {
+  background-color: #edf5e9;
+  color: #285c20;
+  font-weight: 600;
+}

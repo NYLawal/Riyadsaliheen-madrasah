@@ -1,163 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Madrasatu RiyaadiSaliheen</title>
-    <link
-      rel="shortcut icon"
-      type="image/x-icon"
-      href="../images/logowhite.jpg"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
-      crossorigin="anonymous"
-    />
-    <link href="./css/style.css" rel="stylesheet" type="text/css" media="screen"/>
-  </head>
-  <body>
-    <main>
-       <!-- navigation bar begins-->
-     <nav
-     class="navbar navbar-expand-lg fixed-top"
-     style="background-color: #d0f1c1"
-   >
-     <div class="container-fluid">
-       <a class="navbar-brand" href="#"
-         ><img src="../images/logo2.png" alt="logo" width="90" height="90"
-       /></a>
-       <button
-         class="navbar-toggler"
-         type="button"
-         data-bs-toggle="collapse"
-         data-bs-target="#navbarNavDropdown"
-         aria-controls="navbarNavDropdown"
-         aria-expanded="false"
-         aria-label="Toggle navigation"
-       >
-         <span class="navbar-toggler-icon"></span>
-       </button>
-       <div class="collapse navbar-collapse" id="navbarNavDropdown">
-         <ul class="navbar-nav">
-           <li class="nav-item">
-             <a class="nav-link" aria-current="page" href="../index.html"
-               >Home</a
-             >
-           </li>
-           <li class="nav-item">
-             <a class="nav-link" href="about.html">About Us</a>
-           </li>
-           <li class="nav-item dropdown active">
-             <a
-               class="nav-link dropdown-toggle"
-               href="#"
-               role="button"
-               data-bs-toggle="dropdown"
-               aria-expanded="false"
-             >
-               Academics
-             </a>
-             <ul class="dropdown-menu">
-               <li><a class="dropdown-item" href="admissions.html">Admissions</a></li>
-               <li><a class="dropdown-item current" href="programmes.html">Programmes</a></li>
-               <li><a class="dropdown-item" href="login.html">Online Studies</a></li>
-             </ul>
-           </li>
-           <li class="nav-item">
-             <a class="nav-link" href="contact.html">Contact Us</a>
-           </li>
-           <li class="nav-item dropdown">
-             <a
-               class="nav-link dropdown-toggle"
-               href="#"
-               role="button"
-               data-bs-toggle="dropdown"
-               aria-expanded="false"
-             >
-               Quick Links
-             </a>
-             <ul class="dropdown-menu">
-               <li><a class="dropdown-item" href="newsandevents.html">News and Events</a></li>
-               <li><a class="dropdown-item" href="assessments.html">Take a Quiz</a></li>
-               <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
-               <li><a class="dropdown-item" href="donate.html">Donate</a></li>
-             </ul>
-           </li>
-           <li class="nav-item dropdown">
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              Portal
-            </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="login.html">Staff</a></li>
-              <li><a class="dropdown-item" href="login.html">Parent</a></li>
-              <li><a class="dropdown-item" href="login.html">Student</a></li>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madrasatu RiyaadiSaliheen</title>
+  <link rel="shortcut icon" type="image/x-icon" href="../images/logowhite.jpg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" />
+  <link href="./css/style.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="./css/homepage-refresh.css" rel="stylesheet" type="text/css" media="screen"/>
+</head>
+
+<body>
+  <main>
+    <!-- navigation bar begins-->
+    <nav
+        class="navbar navbar-expand-lg fixed-top homepage-navbar site-navbar"
+      >
+        <div class="container">
+          <a
+            class="navbar-brand homepage-brand site-brand"
+            href="../index.html"
+            aria-label="Riyad Saliheen Home"
+          >
+            <img
+              src="../images/logo2.png"
+              alt="Riyad Saliheen School logo"
+              width="68"
+              height="68"
+            />
+            <span>
+              <strong>Riyad Saliheen</strong>
+              <small>School of Arabic and Islamic Studies</small>
+            </span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="../index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html"
+                >
+                  About Us
+                </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle section-active"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Academics</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="admissions.html"
+                      >Admissions</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item current" aria-current="page" href="programmes.html"
+                      >Programmes</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="login.html"
+                      >Online Studies</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact Us</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Quick Links</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="newsandevents.html"
+                      >News and Events</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="assessments.html"
+                      >Take a Quiz</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="gallery.html">Gallery</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="donate.html">Donate</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Portal</a
+                >
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="login.html">Staff</a></li>
+                  <li><a class="dropdown-item" href="login.html">Parent</a></li>
+                  <li>
+                    <a class="dropdown-item" href="login.html">Student</a>
+                  </li>
+                </ul>
+              </li>
             </ul>
-          </li>
-         </ul>
-       </div>
-     </div>
-   </nav>
-   <!-- navigation bar ends-->
-      <div class="text-secondary px-4 py-5 mt-4 mb-3 text-center page-header" id="header-wrapper">
-        <h1 class="display-5 fw-bold text-white">Our Programmes</h1>
-      </div>
-<!-- Programme -->
-<section class="bsb-service-7 py-5 py-xl-8" id="programmes-descr">
-    <div class="container">
-      <div class="row justify-content-md-center">
-        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-          <h3 class="fs-5 mb-2 text-secondary text-center text-uppercase">What We Offer</h3>
-          <h2 class="display-5 mb-5 mb-xl-9 text-center">Standards-based Arabic and Islamic education where excellence meets affordability</h2>
+          </div>
+        </div>
+      </nav>
+    <!-- navigation bar ends-->
+    <div class="text-secondary px-4 py-5 mt-4 mb-3 text-center page-header" id="header-wrapper">
+      <h1 class="display-5 fw-bold text-white">Our Programmes</h1>
+    </div>
+    <!-- Programme -->
+    <section class="bsb-service-7 py-5 py-xl-8" id="programmes-descr">
+      <div class="container">
+        <div class="row justify-content-md-center">
+          <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <h3 class="fs-5 mb-2 text-secondary text-center text-uppercase">What We Offer</h3>
+            <h2 class="display-5 mb-5 mb-xl-9 text-center">Standards-based Arabic and Islamic education where excellence
+              meets affordability</h2>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="container programmes-container prg-con-1">
-      <div class="row">
-        <div class="col-12">
-          <div class="container-fluid bg-light border shadow">
-            <div class="row">
-              <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
-                <div class="card border-0 bg-transparent">
-                  <div class="card-body text-center p-5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor" class="bi bi-pencil-square  svg-top" viewBox="0 0 16 16">
-                      <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                      <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                    </svg>
-                    <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Children Madrasah</h4>
-                    <div class="p-div">
-                      <p class="mb-3">A weekend madrasah for children and teenagers. Classes range from kindergarten to nursery, primary and junior secondary.</p>
-                      <p class="mb-3">From a very young age, pupils are taught how to read, write and understand the Arabic language, read and memorise the Qur’aan, and learn about other aspects of the deen.</p>
+      <div class="container programmes-container prg-con-1">
+        <div class="row">
+          <div class="col-12">
+            <div class="container-fluid bg-light border shadow">
+              <div class="row">
+                <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
+                  <div class="card border-0 bg-transparent">
+                    <div class="card-body text-center p-5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor"
+                        class="bi bi-pencil-square  svg-top" viewBox="0 0 16 16">
+                        <path
+                          d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z" />
+                        <path fill-rule="evenodd"
+                          d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
+                      </svg>
+                      <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Children Madrasah</h4>
+                      <div class="p-div">
+                        <p class="mb-3">A weekend madrasah for children and teenagers. Classes range from kindergarten
+                          to nursery, primary and junior secondary.</p>
+                        <p class="mb-3">From a very young age, pupils are taught how to read, write and understand the
+                          Arabic language, read and memorise the Qur’aan, and learn about other aspects of the deen.</p>
+                      </div>
+                      <ul class="programme-dates">
+                        <li>Class Days: Saturdays and Sundays</li>
+                        <li>Time: 9:00am - 2:00pm</li>
+                      </ul>
                     </div>
-                    <ul class="programme-dates">
-                      <li>Class Days: Saturdays and Sundays</li>
-                      <li>Time: 9:00am - 2:00pm</li>
-                    </ul>
                   </div>
                 </div>
-              </div>
-              <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
-                <div class="card border-0 bg-transparent">
-                  <div class="card-body text-center p-5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor" class="bi bi-book  svg-top" viewBox="0 0 16 16">
-                      <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
-                    </svg>
-                    <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Adult Madrasah</h4>
-                    <div class="p-div">
-                      <p class="mb-3">A weekend madrash for male adults. We have classes for primary (ibtidahi) and idaadi (junior secondary) learners.</p>
-                      <p class="mb-3">Our weekend classes are suitable for both working-class adults and business owners. We believe that Islamic education has several benefits. Age should never be a barrier.</p>
+                <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
+                  <div class="card border-0 bg-transparent">
+                    <div class="card-body text-center p-5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor"
+                        class="bi bi-book  svg-top" viewBox="0 0 16 16">
+                        <path
+                          d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783" />
+                      </svg>
+                      <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Adult Madrasah</h4>
+                      <div class="p-div">
+                        <p class="mb-3">A weekend madrash for male adults. We have classes for primary (ibtidahi) and
+                          idaadi (junior secondary) learners.</p>
+                        <p class="mb-3">Our weekend classes are suitable for both working-class adults and business
+                          owners. We believe that Islamic education has several benefits. Age should never be a barrier.
+                        </p>
+                      </div>
+                      <ul class="programme-dates">
+                        <li>Class Days: Saturdays and Sundays</li>
+                        <li>Time: 4:30pm - 6:45pm</li>
+                      </ul>
                     </div>
-                    <ul class="programme-dates">
-                      <li>Class Days: Saturdays and Sundays</li>
-                      <li>Time: 4:30pm - 6:45pm</li>
-                    </ul>
                   </div>
                 </div>
               </div>
@@ -165,452 +208,488 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="container programmes-container prg-con-2">
-      <div class="row">
-        <div class="col-12">
-          <div class="container-fluid bg-light border shadow">
-            <div class="row">
-              <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
-                <div class="card border-0 bg-transparent">
-                  <div class="card-body text-center p-5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor" class="bi bi-journals svg-top" viewBox="0 0 16 16">
-                      <path d="M5 0h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2 2 2 0 0 1-2 2H3a2 2 0 0 1-2-2h1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1H1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1H3a2 2 0 0 1 2-2"/>
-                      <path d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0"/>
-                    </svg>
-                    <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Female Madarasah</h4>
-                    <div class="p-div">
-                      <p class="mb-3">A weekend madrasah for mothers and young women. Designed to suit women's divine duties and obligations. </p>
-                      <p class="mb-3">We recognise women as home and nation builders who play a very important role in forming a healthy society. Women need to acquire Islamic education in order to build such society. </p>
+      <div class="container programmes-container prg-con-2">
+        <div class="row">
+          <div class="col-12">
+            <div class="container-fluid bg-light border shadow">
+              <div class="row">
+                <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
+                  <div class="card border-0 bg-transparent">
+                    <div class="card-body text-center p-5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor"
+                        class="bi bi-journals svg-top" viewBox="0 0 16 16">
+                        <path
+                          d="M5 0h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2 2 2 0 0 1-2 2H3a2 2 0 0 1-2-2h1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1H1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1H3a2 2 0 0 1 2-2" />
+                        <path
+                          d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0" />
+                      </svg>
+                      <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Female Madarasah</h4>
+                      <div class="p-div">
+                        <p class="mb-3">A weekend madrasah for mothers and young women. Designed to suit women's divine
+                          duties and obligations. </p>
+                        <p class="mb-3">We recognise women as home and nation builders who play a very important role in
+                          forming a healthy society. Women need to acquire Islamic education in order to build such
+                          society. </p>
+                      </div>
+                      <ul class="programme-dates">
+                        <li>Class Days: Fridays and Sundays</li>
+                        <li>Time: 2:40pm - 4:00pm (Fridays)</li>
+                        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2:00pm - 4:00pm (Sundays)
+                        </li>
+                      </ul>
                     </div>
-                    <ul class="programme-dates">
-                      <li>Class Days: Fridays and Sundays</li>
-                      <li>Time:  2:40pm - 4:00pm (Fridays)</li>
-                      <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2:00pm - 4:00pm (Sundays)</li>
-                    </ul>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
+                  <div class="card border-0 bg-transparent">
+                    <div class="card-body text-center p-5">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor"
+                        class="bi bi-book-half  svg-top" viewBox="0 0 16 16">
+                        <path
+                          d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783" />
+                      </svg>
+                      <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Full-time Program</h4>
+                      <div class="p-div">
+                        <p class="mb-3">A weekday full-time madrasah for teenagers and young adults. Classes are
+                          available for both primary and secondary levels.</p>
+                        <p class="mb-3">Also suitable for school leavers and potential undergraduates who are preparing
+                          to face the challenges of the outside world.
+                        <ul class="programme-dates">
+                          <li>Class Days: Mondays - Fridays</li>
+                          <li>Time: 9:00am - 1:30pm </li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="col-12 col-md-6 p-0 border-top border-bottom border-start border-end">
-                <div class="card border-0 bg-transparent">
-                  <div class="card-body text-center p-5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor" class="bi bi-book-half  svg-top" viewBox="0 0 16 16">
-                      <path d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
-                    </svg>
-                    <h4 class="fw-bold text-uppercase mb-4 text-nowrap">Full-time Program</h4>
-                    <div class="p-div">
-                      <p class="mb-3">A weekday full-time madrasah for teenagers and young adults. Classes are available for both primary and secondary levels.</p>
-                      <p class="mb-3">Also suitable for school leavers and potential undergraduates who are preparing to face the challenges of the outside world.
-                    <ul class="programme-dates">
-                      <li>Class Days: Mondays - Fridays</li>
-                      <li>Time: 9:00am - 1:30pm </li>
-                    </ul>
-                  </div>
-                </div>
+            </div>
+          </div>
+        </div>
+    </section>
+    <!-- Courses -->
+    <section class="py-5 py-xl-8 courses">
+      <div class="container">
+        <div class="row justify-content-md-center">
+          <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <h3 class="fs-6 mb-2 text-secondary text-center text-uppercase">Our Courses</h3>
+            <h2 class="display-5 mb-5 text-center">We teach subjects that cut across aspects of religious upliftment,
+              moral upbringing and Arabic language comprehension</h2>
+            <hr class="w-50 mx-auto mb-5 mb-xl-9 border-dark-subtle">
+          </div>
+        </div>
+      </div>
+      <div class="container overflow-hidden mb-4">
+        <div class="row gy-4 gy-xl-0">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Hifzul Qur'an</h4>
+                <p class="mb-4 text-secondary">Students learn to engage deeply with the verses of the Qur'an through
+                  memorisation. It sharpens the brain with the skills necessary for learning and memory-based tasks.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Tawheed</h4>
+                <p class="mb-4 text-secondary">Students acquire the knowledge of Allah in terms of His Lordship,
+                  worshipping Him, and His names and attributes. Tawheed is the foundation upon which Islam has been
+                  built.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Fiqh</h4>
+                <p class="mb-4 text-secondary">Students acquire knowledge about Islamic legal rulings from their
+                  sources, and clear guidance on how to lead a good and meaningful life in accordance with Islamic
+                  teachings.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Hadith</h4>
+                <p class="mb-4 text-secondary">Students develop a deeper understanding of the Prophet's character and
+                  his teachings, which in turn helps them develop their own character and become better Muslims.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- Courses -->
-<section class="py-5 py-xl-8 courses">
-    <div class="container">
-      <div class="row justify-content-md-center">
-        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-          <h3 class="fs-6 mb-2 text-secondary text-center text-uppercase">Our Courses</h3>
-          <h2 class="display-5 mb-5 text-center">We teach subjects that cut across aspects of religious upliftment, moral upbringing and Arabic language comprehension</h2>
-          <hr class="w-50 mx-auto mb-5 mb-xl-9 border-dark-subtle">
-        </div>
-      </div>
-    </div>
-    <div class="container overflow-hidden mb-4">
-      <div class="row gy-4 gy-xl-0">
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Hifzul Qur'an</h4>
-              <p class="mb-4 text-secondary">Students learn to engage deeply with the verses of the Qur'an through memorisation. It sharpens the brain with the skills necessary for learning and memory-based tasks.</p>
+      <div class="container overflow-hidden mb-4">
+        <div class="row gy-4 gy-xl-0">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Lugha</h4>
+                <p class="mb-4 text-secondary">It provides students with a strong, firm foundation in the understanding
+                  and usage of the Arabic language, with proper Arabic conversations.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Tawheed</h4>
-              <p class="mb-4 text-secondary">Students acquire the knowledge of Allah in terms of His Lordship, worshipping Him, and His names and attributes. Tawheed is the foundation upon which Islam has been built.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Tajweed</h4>
+                <p class="mb-4 text-secondary">Students learn the proper pronunciation and recitation of the Quran,
+                  enhancing recitation clarity and beauty, and deepening spiritual connection with the Quran.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Fiqh</h4>
-              <p class="mb-4 text-secondary">Students acquire knowledge about Islamic legal rulings from their sources, and clear guidance on how to lead a good and meaningful life in accordance with Islamic teachings.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Nahw</h4>
+                <p class="mb-4 text-secondary">Students learn the relationship between words in a sentence and the rules
+                  that govern such arrangement to convey meaning. They learn the structure of Arabic sentences and how
+                  they're formed.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Hadith</h4>
-              <p class="mb-4 text-secondary">Students develop a deeper understanding of the Prophet's character and his teachings, which in turn helps them develop their own character and become better Muslims.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Sarf</h4>
+                <p class="mb-4 text-secondary">Students learn the formation and transformation of words, creating
+                  familiarity with Arabic verbs, an awareness of their conjugation, and the ability to recognise their
+                  patterns.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="container overflow-hidden mb-4">
-      <div class="row gy-4 gy-xl-0">
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Lugha</h4>
-              <p class="mb-4 text-secondary">It provides students with a strong, firm foundation in the understanding and usage of the Arabic language, with proper Arabic conversations.</p>
+      <div class="container overflow-hidden mb-4">
+        <div class="row gy-4 gy-xl-0">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Tadribaatu Lugha</h4>
+                <p class="mb-4 text-secondary">Students learn another approach to combining the building blocks of the
+                  Arabic language, through a practical-oriented format and real-life demonstration of established
+                  conversations.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Tajweed</h4>
-              <p class="mb-4 text-secondary">Students learn the proper pronunciation and recitation of the Quran, enhancing recitation clarity and beauty, and deepening spiritual connection with the Quran.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Ta'abeer</h4>
+                <p class="mb-4 text-secondary">Students learn about Arabic conversations, how to construct expressions
+                  in Arabic and speak it fluently; as well as grasping the understanding of conversational texts.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Nahw</h4>
-              <p class="mb-4 text-secondary">Students learn the relationship between words in a sentence and the rules that govern such arrangement to convey meaning. They learn the structure of Arabic sentences and how they're formed.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Tafseer</h4>
+                <p class="mb-4 text-secondary">Students learn the proper understanding of the verses of the Qur'an
+                  through their meaning and explanation. It helps them reflect on the wisdom, ethics, and morals
+                  conveyed in the text.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Sarf</h4>
-              <p class="mb-4 text-secondary">Students learn the formation and transformation of words, creating familiarity with Arabic verbs, an awareness of their conjugation, and the ability to recognise their patterns.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="container overflow-hidden mb-4">
-      <div class="row gy-4 gy-xl-0">
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Tadribaatu Lugha</h4>
-              <p class="mb-4 text-secondary">Students learn another approach to combining the building blocks of the Arabic language, through a practical-oriented format and real-life demonstration of established conversations.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Ta'abeer</h4>
-              <p class="mb-4 text-secondary">Students learn about Arabic conversations, how to construct expressions in Arabic and speak it fluently; as well as grasping the understanding of conversational texts.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Tafseer</h4>
-              <p class="mb-4 text-secondary">Students learn the proper understanding of the verses of the Qur'an through their meaning and explanation. It helps them reflect on the wisdom, ethics, and morals conveyed in the text.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Imlah</h4>
-              <p class="mb-4 text-secondary">Students rehearse their spelling, writing and sentence formation skills by learning to recognise, spell and write Arabic letters in the different ways and instances in which they can appear.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Imlah</h4>
+                <p class="mb-4 text-secondary">Students rehearse their spelling, writing and sentence formation skills
+                  by learning to recognise, spell and write Arabic letters in the different ways and instances in which
+                  they can appear.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="container overflow-hidden">
-      <div class="row gy-4 gy-xl-0">
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Qiraaha</h4>
-              <p class="mb-4 text-secondary">Students learn and practice Arabic language reading. Reading helps to develop proficiency in Arabic, and strengthens all the other skills (listening, speaking, and writing)</p>
+      <div class="container overflow-hidden">
+        <div class="row gy-4 gy-xl-0">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Qiraaha</h4>
+                <p class="mb-4 text-secondary">Students learn and practice Arabic language reading. Reading helps to
+                  develop proficiency in Arabic, and strengthens all the other skills (listening, speaking, and writing)
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Taajiyah</h4>
-              <p class="mb-4 text-secondary">It helps students just learning Arabiyyah to develop multiple linguistic skills at once; including handwriting and the ability to match sounds-to-letters to spell words.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Taajiyah</h4>
+                <p class="mb-4 text-secondary">It helps students just learning Arabiyyah to develop multiple linguistic
+                  skills at once; including handwriting and the ability to match sounds-to-letters to spell words.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Khatu</h4>
-              <p class="mb-4 text-secondary">Students learn the writing of the single, initial, median and end part of Arabic letters. They also articulate the sound the letter(s) make, to ease pronunciation.</p>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Khatu</h4>
+                <p class="mb-4 text-secondary">Students learn the writing of the single, initial, median and end part of
+                  Arabic letters. They also articulate the sound the letter(s) make, to ease pronunciation.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="card border-green shadow-sm">
-            <div class="card-body text-center p-4 p-xxl-5 mt-2">
-              <h4 class="mb-4">Adhkaar</h4>
-              <p class="mb-4 text-secondary">Students learn a series of invocations uttered for the remembrance of Allah, as prescribed by our beloved Prophet Muhammad.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-<!--  subjects offered -->
-  <section class="bsb-service-7 py-5 py-xl-8" id="subjects-list">
-    <div class="container">
-      <div class="row justify-content-md-center">
-        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-          <h3 class="fs-5 mb-2 text-secondary text-center text-uppercase">Curriculum</h3>
-          <h2 class="display-5 mb-1 mb-xl-9 text-center">Subjects Per Class</h2>
-          <h6 class="text-secondary mb-5 mb-xl-9 text-center">Subjects may vary slightly according to the programme</h6>
-        </div>
-      </div>
-    </div>
-    <div class="container" id="subjects-card-container">
-      <div class="row gy-5 gy-lg-0 gx-xl-5 mb-3">
-        <div class="col-12 col-lg-4">
-          <div class="card border-0 border-green shadow-sm">
-            <div class="card-body p-4 p-xxl-5">
-              <h2 class="h4 mb-4">Tamhidi (Kindergarten)</h2>
-              <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                  Hifzul Qur'an
-                </li>
-                <li class="list-group-item">
-                  Hadith
-                </li>
-                <li class="list-group-item">
-                  Huruf
-                </li>
-                <li class="list-group-item">
-                  Adhkaar
-                </li>
-                <li class="list-group-item text-white">
-                  Imlah
-                </li>
-                <li class="list-group-item text-white">
-                  Lugha
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-lg-4">
-          <div class="card border-0 border-green shadow-sm">
-            <div class="card-body p-4 p-xxl-5">
-              <h2 class="h4 mb-4">Hadoonah (Nursery 1)</h2>
-              <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                  Hifzul Qur'an
-                </li>
-                <li class="list-group-item">
-                  Hadith
-                </li>
-                <li class="list-group-item">
-                  Khatu
-                </li>
-                <li class="list-group-item">
-                  Lugha
-                </li>
-                <li class="list-group-item">
-                  Adhkaar
-                </li>
-                <li class="list-group-item">
-                  Taajiyah
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-lg-4">
-          <div class="card border-0 border-green shadow-sm">
-            <div class="card-body p-4 p-xxl-5">
-              <h2 class="h4 mb-4">Rawdoh (Nursery 2)</h2>
-              <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                  Hifzul Qur'an
-                </li>
-                <li class="list-group-item">
-                  Hadith
-                </li>
-                <li class="list-group-item">
-                  Khatu
-                </li>
-                <li class="list-group-item">
-                  Lugha
-                </li>
-                <li class="list-group-item">
-                  Adhkaar
-                </li>
-                <li class="list-group-item">
-                  Taajiyah
-                </li>
-              </ul>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-green shadow-sm">
+              <div class="card-body text-center p-4 p-xxl-5 mt-2">
+                <h4 class="mb-4">Adhkaar</h4>
+                <p class="mb-4 text-secondary">Students learn a series of invocations uttered for the remembrance of
+                  Allah, as prescribed by our beloved Prophet Muhammad.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="row gy-5 gy-lg-0 gx-xl-5">
-        <div class="col-12 col-lg-4">
-          <div class="card border-0 border-green shadow-sm">
-            <div class="card-body p-4 p-xxl-5">
-              <h2 class="h4 mb-4">Ibtidaahiy (Primary 1-2)</h2>
-              <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                  Hifzul Qur'an
-                </li>
-                <li class="list-group-item">
-                  Hadith
-                </li>
-                <li class="list-group-item">
-                  Fiqh
-                </li>
-                <li class="list-group-item">
-                  Tawheed
-                </li>
-                <li class="list-group-item">
-                  Lugha
-                </li>
-                <li class="list-group-item">
-                  Tadribaatu Lughawiyyah
-                </li>
-                <li class="list-group-item">
-                  Adhkaar
-                </li>
-                <li class="list-group-item">
-                  AlQur'an AlMujawad
-                </li>
-                <li class="list-group-item">
-                  Khatu
-                </li>
-                <li class="list-group-item text-white subject-collapse">
-                  Tajweed
-                </li>
-                <li class="list-group-item text-white subject-collapse">
-                  Tajweed
-                </li>
-                <li class="list-group-item text-white subject-collapse">
-                  Tajweed
-                </li>
-                <li class="list-group-item text-white">
-                  Tajweed
-                </li>
-              </ul>
+    </section>
+    <!--  subjects offered -->
+    <section class="bsb-service-7 py-5 py-xl-8" id="subjects-list">
+      <div class="container">
+        <div class="row justify-content-md-center">
+          <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <h3 class="fs-5 mb-2 text-secondary text-center text-uppercase">Curriculum</h3>
+            <h2 class="display-5 mb-1 mb-xl-9 text-center">Subjects Per Class</h2>
+            <h6 class="text-secondary mb-5 mb-xl-9 text-center">Subjects may vary slightly according to the programme
+            </h6>
+          </div>
+        </div>
+      </div>
+      <div class="container" id="subjects-card-container">
+        <div class="row gy-5 gy-lg-0 gx-xl-5 mb-3">
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 border-green shadow-sm">
+              <div class="card-body p-4 p-xxl-5">
+                <h2 class="h4 mb-4">Tamhidi (Kindergarten)</h2>
+                <ul class="list-group list-group-flush mb-4">
+                  <li class="list-group-item">
+                    Hifzul Qur'an
+                  </li>
+                  <li class="list-group-item">
+                    Hadith
+                  </li>
+                  <li class="list-group-item">
+                    Huruf
+                  </li>
+                  <li class="list-group-item">
+                    Adhkaar
+                  </li>
+                  <li class="list-group-item text-white">
+                    Imlah
+                  </li>
+                  <li class="list-group-item text-white">
+                    Lugha
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 border-green shadow-sm">
+              <div class="card-body p-4 p-xxl-5">
+                <h2 class="h4 mb-4">Hadoonah (Nursery 1)</h2>
+                <ul class="list-group list-group-flush mb-4">
+                  <li class="list-group-item">
+                    Hifzul Qur'an
+                  </li>
+                  <li class="list-group-item">
+                    Hadith
+                  </li>
+                  <li class="list-group-item">
+                    Khatu
+                  </li>
+                  <li class="list-group-item">
+                    Lugha
+                  </li>
+                  <li class="list-group-item">
+                    Adhkaar
+                  </li>
+                  <li class="list-group-item">
+                    Taajiyah
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 border-green shadow-sm">
+              <div class="card-body p-4 p-xxl-5">
+                <h2 class="h4 mb-4">Rawdoh (Nursery 2)</h2>
+                <ul class="list-group list-group-flush mb-4">
+                  <li class="list-group-item">
+                    Hifzul Qur'an
+                  </li>
+                  <li class="list-group-item">
+                    Hadith
+                  </li>
+                  <li class="list-group-item">
+                    Khatu
+                  </li>
+                  <li class="list-group-item">
+                    Lugha
+                  </li>
+                  <li class="list-group-item">
+                    Adhkaar
+                  </li>
+                  <li class="list-group-item">
+                    Taajiyah
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-        <div class="col-12 col-lg-4">
-          <div class="card border-0 border-green shadow-sm">
-            <div class="card-body p-4 p-xxl-5">
-              <h2 class="h4 mb-4">Ibtidaahiy (Primary 3-5)</h2>
-              <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                  Hifzul Qur'an
-                </li>
-                <li class="list-group-item">
-                  Hadith
-                </li>
-                <li class="list-group-item">
-                  Fiqh
-                </li>
-                <li class="list-group-item">
-                  Tawheed
-                </li>
-                <li class="list-group-item">
-                  Lugha
-                </li>
-                <li class="list-group-item">
-                  Tadribaatu Lughawiyyah
-                </li>
-                <li class="list-group-item">
-                  Tajweed
-                </li>
-                <li class="list-group-item">
-                  Qiraaha
-                </li>
-                <li class="list-group-item text-white">
-                  Qiraaha
-                </li>
-                <li class="list-group-item text-white subject-collapse">
-                  Qiraaha
-                </li>
-                <li class="list-group-item text-white subject-collapse">
-                  Qiraaha
-                </li>
-                <li class="list-group-item text-white subject-collapse">
-                  Qiraaha
-                </li>
-                <li class="list-group-item text-white">
-                  Qiraaha
-                </li>
-              </ul>
+        <div class="row gy-5 gy-lg-0 gx-xl-5">
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 border-green shadow-sm">
+              <div class="card-body p-4 p-xxl-5">
+                <h2 class="h4 mb-4">Ibtidaahiy (Primary 1-2)</h2>
+                <ul class="list-group list-group-flush mb-4">
+                  <li class="list-group-item">
+                    Hifzul Qur'an
+                  </li>
+                  <li class="list-group-item">
+                    Hadith
+                  </li>
+                  <li class="list-group-item">
+                    Fiqh
+                  </li>
+                  <li class="list-group-item">
+                    Tawheed
+                  </li>
+                  <li class="list-group-item">
+                    Lugha
+                  </li>
+                  <li class="list-group-item">
+                    Tadribaatu Lughawiyyah
+                  </li>
+                  <li class="list-group-item">
+                    Adhkaar
+                  </li>
+                  <li class="list-group-item">
+                    AlQur'an AlMujawad
+                  </li>
+                  <li class="list-group-item">
+                    Khatu
+                  </li>
+                  <li class="list-group-item text-white subject-collapse">
+                    Tajweed
+                  </li>
+                  <li class="list-group-item text-white subject-collapse">
+                    Tajweed
+                  </li>
+                  <li class="list-group-item text-white subject-collapse">
+                    Tajweed
+                  </li>
+                  <li class="list-group-item text-white">
+                    Tajweed
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-12 col-lg-4">
-          <div class="card border-0 border-green shadow-sm">
-            <div class="card-body p-4 p-xxl-5">
-              <h2 class="h4 mb-4">Idaadiy (Secondary)</h2>
-              <ul class="list-group list-group-flush mb-4">
-                <li class="list-group-item">
-                  Hifzul Qur'an
-                </li>
-                <li class="list-group-item">
-                  Hadith
-                </li>
-                <li class="list-group-item">
-                  Fiqh
-                </li>
-                <li class="list-group-item">
-                  Tawheed
-                </li>
-                <li class="list-group-item">
-                  Tajweed
-                </li>
-                <li class="list-group-item">
-                  Lugha
-                </li>
-                <li class="list-group-item">
-                  Nahw
-                </li>
-                <li class="list-group-item">
-                  Sarf
-                </li>
-                <li class="list-group-item">
-                  Imlah
-                </li>
-                <li class="list-group-item">
-                  Ta'abeer
-                </li>
-                <li class="list-group-item">
-                  Tafseer
-                </li>
-                <li class="list-group-item">
-                  Qiraaha
-                </li>
-                <li class="list-group-item text-white">
-                  Qiraaha
-                </li>
-              </ul>
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 border-green shadow-sm">
+              <div class="card-body p-4 p-xxl-5">
+                <h2 class="h4 mb-4">Ibtidaahiy (Primary 3-5)</h2>
+                <ul class="list-group list-group-flush mb-4">
+                  <li class="list-group-item">
+                    Hifzul Qur'an
+                  </li>
+                  <li class="list-group-item">
+                    Hadith
+                  </li>
+                  <li class="list-group-item">
+                    Fiqh
+                  </li>
+                  <li class="list-group-item">
+                    Tawheed
+                  </li>
+                  <li class="list-group-item">
+                    Lugha
+                  </li>
+                  <li class="list-group-item">
+                    Tadribaatu Lughawiyyah
+                  </li>
+                  <li class="list-group-item">
+                    Tajweed
+                  </li>
+                  <li class="list-group-item">
+                    Qiraaha
+                  </li>
+                  <li class="list-group-item text-white">
+                    Qiraaha
+                  </li>
+                  <li class="list-group-item text-white subject-collapse">
+                    Qiraaha
+                  </li>
+                  <li class="list-group-item text-white subject-collapse">
+                    Qiraaha
+                  </li>
+                  <li class="list-group-item text-white subject-collapse">
+                    Qiraaha
+                  </li>
+                  <li class="list-group-item text-white">
+                    Qiraaha
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-        <!-- <div class="col-12 col-lg-4">
+          <div class="col-12 col-lg-4">
+            <div class="card border-0 border-green shadow-sm">
+              <div class="card-body p-4 p-xxl-5">
+                <h2 class="h4 mb-4">Idaadiy (Secondary)</h2>
+                <ul class="list-group list-group-flush mb-4">
+                  <li class="list-group-item">
+                    Hifzul Qur'an
+                  </li>
+                  <li class="list-group-item">
+                    Hadith
+                  </li>
+                  <li class="list-group-item">
+                    Fiqh
+                  </li>
+                  <li class="list-group-item">
+                    Tawheed
+                  </li>
+                  <li class="list-group-item">
+                    Tajweed
+                  </li>
+                  <li class="list-group-item">
+                    Lugha
+                  </li>
+                  <li class="list-group-item">
+                    Nahw
+                  </li>
+                  <li class="list-group-item">
+                    Sarf
+                  </li>
+                  <li class="list-group-item">
+                    Imlah
+                  </li>
+                  <li class="list-group-item">
+                    Ta'abeer
+                  </li>
+                  <li class="list-group-item">
+                    Tafseer
+                  </li>
+                  <li class="list-group-item">
+                    Qiraaha
+                  </li>
+                  <li class="list-group-item text-white">
+                    Qiraaha
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-12 col-lg-4">
           <div class="card border-0 border-green shadow-sm">
             <div class="card-body p-4 p-xxl-5">
               <h2 class="h4 mb-4">Rawdoh (Nursery 2)</h2>
@@ -640,262 +719,202 @@
             </div>
           </div>
         </div> -->
+        </div>
+      </div>
+    </section>
+    <!-- Modal Trigger -->
+    <div class="text-secondary px-4 py-5 mt-0 text-center">
+      <div class="justify-content-sm-center morenews-container">
+        <button type="button" class="btn btn-lg px-4" id="morenews-btn" data-bs-toggle="modal"
+          data-bs-target="#staticBackdrop">
+          Register Now
+        </button>
       </div>
     </div>
-  </section>
-  <!-- Modal Trigger -->
-  <div class="text-secondary px-4 py-5 mt-0 text-center">
-    <div class="justify-content-sm-center morenews-container">
-      <button
-        type="button"
-        class="btn btn-lg px-4"
-        id="morenews-btn"
-        data-bs-toggle="modal"
-        data-bs-target="#staticBackdrop"
-      >
-       Register Now
-      </button>
-    </div>
-  </div>
-<!-- Modal -->
-<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="staticBackdropLabel">Register for Our Programmes</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <p>
-          Thank you for your interest in being a part of the Madrasatu Riyaadisaliheen family. Please note that we do not have provisions for online registration presently.
-          Kindly visit our school at <span>House 9, Road D, Saint Lucy Estate, Olambe, Ogun State</span> to register for your programme of choice.
-        </p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn" data-bs-dismiss="modal">OK</button>
-        <!-- <button type="button" class="btn btn-primary">Understood</button> -->
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+      aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="staticBackdropLabel">Register for Our Programmes</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Thank you for your interest in being a part of the Madrasatu Riyaadisaliheen family. Please note that we
+              do not have provisions for online registration presently.
+              Kindly visit our school at <span>House 9, Road D, Saint Lucy Estate, Olambe, Ogun State</span> to register
+              for your programme of choice.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn" data-bs-dismiss="modal">OK</button>
+            <!-- <button type="button" class="btn btn-primary">Understood</button> -->
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
-      <!-- Footer  -->
-      <footer class="footer">
-        <!-- Widgets  -->
-        <section class="py-4 py-md-5 py-xl-8 border-top border-light">
-          <div class="container overflow-hidden">
-            <div class="row gy-4 gy-lg-0 justify-content-xl-between">
-              <div class="col-12 col-md-4 col-lg-3 col-xl-2">
-                <div class="widget mt-2">
-                  <a href="../index.html">
-                    <img
-                      src="../images/logowhite.jpg"
-                      alt="Logo"
-                      width="40"
-                      height="40"
-                    />
-                  </a>
-                  <p class="mb-1 logo-paragh">
-                    Riyad Saliheen School of Arabic and Islamic Studies
-                  </p>
-                </div>
-              </div>
-              <div class="col-12 col-md-4 col-lg-3 col-xl-2">
-                <div class="widget">
-                  <h4 class="widget-title">Get in Touch</h4>
-                  <p class="mb-4">House 9, Road D, Saint Lucy Estate, Olambe</p>
-                  <p class="mb-1">
-                    <a class="text-decoration-none" href="tel:+2348163068097"
-                      >+234 816 306 8097</a
-                    >
-                    <a class="text-decoration-none"  style="display: block" href="tel:+2348020721422"
-                      >+234 802 072 1422</a
-                    >
-                    <a
-                      class="text-decoration-none"
-                      style="display: block"
-                      href="tel:+2348028924949"
-                      >+234 802 892 4949</a
-                    >
-                  </p>
-                  <p class="mb-0">
-                    <a
-                      class="text-decoration-none"
-                      href="mailto:Madrasaturiyaadisaliheen@gmail.com"
-                      >Madrasaturiyaadisaliheen@gmail.com</a
-                    >
-                  </p>
-                </div>
-              </div>
-              <div class="col-12 col-md-4 col-lg-3 col-xl-2">
-                <div class="widget">
-                  <h4 class="widget-title">Quick Links</h4>
-                  <ul class="list-unstyled">
-                    <li class="mb-2">
-                      <a href="newsandevents.html" class="text-decoration-none"
-                        >News & Events</a
-                      >
-                    </li>
-                    <li class="mb-2">
-                      <a href="gallery.html" class="text-decoration-none">Gallery</a>
-                    </li>
-                    <li class="mb-2">
-                      <a href="assessments.html" class="text-decoration-none"
-                        >Knowledge Test</a
-                      >
-                    </li>
-                    <li class="mb-2">
-                      <a href="donate.html" class="text-decoration-none">Support Us</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div class="col-12 col-lg-3 col-xl-4">
-                <div class="widget">
-                  <h4 class="widget-title">Our Monthly Digest</h4>
-                  <p class="mb-4">
-                    Subscribe to our monthly digest to get religious articles
-                    delivered to you.
-                  </p>
-                  <form action="#!">
-                    <div class="row gy-4">
-                      <div class="col-12">
-                        <div class="input-group">
-                          <span
-                            class="input-group-text"
-                            id="email-newsletter-addon"
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="16"
-                              height="16"
-                              fill="currentColor"
-                              class="bi bi-envelope"
-                              viewBox="0 0 16 16"
-                            >
-                              <path
-                                d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"
-                              />
-                            </svg>
-                          </span>
-                          <input
-                            type="email"
-                            class="form-control"
-                            id="email-newsletter"
-                            value=""
-                            placeholder="Email Address"
-                            aria-label="email-newsletter"
-                            aria-describedby="email-newsletter-addon"
-                            required
-                          />
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="d-grid">
-                          <button class="btn subscribe-btn" type="submit">
-                            Subscribe
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </form>
-                </div>
+    <!-- Footer  -->
+    <footer class="footer">
+      <!-- Widgets  -->
+      <section class="py-4 py-md-5 py-xl-8 border-top border-light">
+        <div class="container overflow-hidden">
+          <div class="row gy-4 gy-lg-0 justify-content-xl-between">
+            <div class="col-12 col-md-4 col-lg-3 col-xl-2">
+              <div class="widget mt-2">
+                <a href="../index.html">
+                  <img src="../images/logowhite.jpg" alt="Logo" width="40" height="40" />
+                </a>
+                <p class="mb-1 logo-paragh">
+                  Riyad Saliheen School of Arabic and Islamic Studies
+                </p>
               </div>
             </div>
-          </div>
-        </section>
-        <!-- footer bottom -->
-        <div class="py-4 py-md-5 py-xl-2 border-top border-light-subtle">
-          <div class="container overflow-hidden">
-            <div class="row gy-4 gy-md-0">
-              <div class="col-xs-12 col-md-7 order-1 order-md-0">
-                <div class="copyright text-center text-md-start text-faint">
-                  &copy; 2024. All Rights Reserved.
-                </div>
-                <div class="credits text-md-start text-center fs-7 text-faint">
-                  Built by
-                  <a href="" class="text-decoration-none"
-                    >Heizanden Solutions</a
-                  >
-                </div>
+            <div class="col-12 col-md-4 col-lg-3 col-xl-2">
+              <div class="widget">
+                <h4 class="widget-title">Get in Touch</h4>
+                <p class="mb-4">House 9, Road D, Saint Lucy Estate, Olambe</p>
+                <p class="mb-1">
+                  <a class="text-decoration-none" href="tel:+2348163068097">+234 816 306 8097</a>
+                  <a class="text-decoration-none" style="display: block" href="tel:+2348020721422">+234 802 072 1422</a>
+                  <a class="text-decoration-none" style="display: block" href="tel:+2348028924949">+234 802 892 4949</a>
+                </p>
+                <p class="mb-0">
+                  <a class="text-decoration-none"
+                    href="mailto:Madrasaturiyaadisaliheen@gmail.com">Madrasaturiyaadisaliheen@gmail.com</a>
+                </p>
               </div>
-              <div class="col-xs-12 col-md-5 order-0 order-md-1">
-                <ul class="nav justify-content-center justify-content-md-end">
-                  <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        fill="currentColor"
-                        class="bi bi-facebook"
-                        viewBox="0 0 16 16"
-                      >
-                        <path
-                          d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"
-                        />
-                      </svg>
-                    </a>
+            </div>
+            <div class="col-12 col-md-4 col-lg-3 col-xl-2">
+              <div class="widget">
+                <h4 class="widget-title">Quick Links</h4>
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <a href="newsandevents.html" class="text-decoration-none">News & Events</a>
                   </li>
-                  <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        fill="currentColor"
-                        class="bi bi-youtube"
-                        viewBox="0 0 16 16"
-                      >
-                        <path
-                          d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"
-                        />
-                      </svg>
-                    </a>
+                  <li class="mb-2">
+                    <a href="gallery.html" class="text-decoration-none">Gallery</a>
                   </li>
-                  <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        fill="currentColor"
-                        class="bi bi-twitter"
-                        viewBox="0 0 16 16"
-                      >
-                        <path
-                          d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
-                        />
-                      </svg>
-                    </a>
+                  <li class="mb-2">
+                    <a href="assessments.html" class="text-decoration-none">Knowledge Test</a>
                   </li>
-                  <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        fill="currentColor"
-                        class="bi bi-instagram"
-                        viewBox="0 0 16 16"
-                      >
-                        <path
-                          d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"
-                        />
-                      </svg>
-                    </a>
+                  <li class="mb-2">
+                    <a href="donate.html" class="text-decoration-none">Support Us</a>
                   </li>
                 </ul>
               </div>
             </div>
+            <div class="col-12 col-lg-3 col-xl-4">
+              <div class="widget">
+                <h4 class="widget-title">Our Monthly Digest</h4>
+                <p class="mb-4">
+                  Subscribe to our monthly digest to get religious articles
+                  delivered to you.
+                </p>
+                <form action="#!">
+                  <div class="row gy-4">
+                    <div class="col-12">
+                      <div class="input-group">
+                        <span class="input-group-text" id="email-newsletter-addon">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-envelope" viewBox="0 0 16 16">
+                            <path
+                              d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z" />
+                          </svg>
+                        </span>
+                        <input type="email" class="form-control" id="email-newsletter" value=""
+                          placeholder="Email Address" aria-label="email-newsletter"
+                          aria-describedby="email-newsletter-addon" required />
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="d-grid">
+                        <button class="btn subscribe-btn" type="submit">
+                          Subscribe
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
-      </footer>
-    </main>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-      crossorigin="anonymous"
-    ></script>
-      <script src="./js/back-to-top.js"></script>
-  </body>
+      </section>
+      <!-- footer bottom -->
+      <div class="py-4 py-md-5 py-xl-2 border-top border-light-subtle">
+        <div class="container overflow-hidden">
+          <div class="row gy-4 gy-md-0">
+            <div class="col-xs-12 col-md-7 order-1 order-md-0">
+              <div class="copyright text-center text-md-start text-faint">
+                &copy; <span id="copyright-year"></span> Riyad Saliheen School
+                of Arabic and Islamic Studies. All Rights Reserved.
+              </div>
+              <div class="credits text-md-start text-center fs-7 text-faint">
+                Built by
+                <a href="" class="text-decoration-none">Heizanden Solutions</a>
+              </div>
+            </div>
+            <div class="col-xs-12 col-md-5 order-0 order-md-1">
+              <ul class="nav justify-content-center justify-content-md-end">
+                <li class="nav-item">
+                  <a class="nav-link link-dark" href="#!">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                      class="bi bi-facebook" viewBox="0 0 16 16">
+                      <path
+                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z" />
+                    </svg>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link link-dark" href="#!">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                      class="bi bi-youtube" viewBox="0 0 16 16">
+                      <path
+                        d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z" />
+                    </svg>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link link-dark" href="#!">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                      class="bi bi-twitter" viewBox="0 0 16 16">
+                      <path
+                        d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" />
+                    </svg>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link link-dark" href="#!">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                      class="bi bi-instagram" viewBox="0 0 16 16">
+                      <path
+                        d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+    crossorigin="anonymous"></script>
+  <script src="./js/back-to-top.js"></script>
+
+  <script>
+    (() => {
+      const yearElement = document.getElementById("copyright-year");
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+
+</body>
+
 </html>
