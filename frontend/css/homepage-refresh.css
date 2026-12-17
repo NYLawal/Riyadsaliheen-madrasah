@@ -1250,3 +1250,698 @@ body.homepage .programme-card:hover {
   color: #285c20;
   font-weight: 600;
 }
+
+
+/* =========================================
+   PROGRAMMES PAGE - COMPLETE VISUAL REFRESH
+   Scoped to body.programmes-page
+========================================= */
+
+body.programmes-page {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263329;
+  background: #fff;
+}
+
+body.programmes-page .programmes-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 390px;
+  padding: 125px 0 75px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 82% 45%, rgba(203, 170, 75, .18), transparent 38%),
+    linear-gradient(115deg, #102c20 0%, #173c2b 58%, #10291f 100%);
+}
+
+body.programmes-page .programmes-hero::after {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: -130px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(203, 170, 75, .22);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+body.programmes-page .programmes-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  text-align: center;
+}
+
+body.programmes-page .programmes-eyebrow {
+  color: #e5cb83;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+body.programmes-page .programmes-hero h1 {
+  color: #fff;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+body.programmes-page .programmes-hero-content>p:not(.programmes-eyebrow) {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  color: #e4e9e4;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+body.programmes-page .programmes-gold-line {
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 0 auto 22px;
+  background: #cbaa64;
+}
+
+body.programmes-page .programmes-hero-btn {
+  padding: 11px 25px;
+  border: 1px solid #cbaa64;
+  border-radius: 5px;
+  background: #cbaa64;
+  color: #203b26;
+  font-weight: 700;
+}
+
+body.programmes-page .programmes-hero-btn:hover {
+  background: transparent;
+  color: #fff;
+  border-color: #e9d69e;
+}
+
+body.programmes-page .programmes-section {
+  padding: 75px 0;
+}
+
+body.programmes-page .programmes-section:nth-of-type(even) {
+  background: #f7f8f5;
+}
+
+body.programmes-page .programmes-section-heading {
+  max-width: 820px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+body.programmes-page .programmes-eyebrow-dark {
+  color: #568044;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+body.programmes-page .programmes-section-heading h2 {
+  color: #173c2b;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+body.programmes-page .programmes-section-heading>p:last-child {
+  color: #68736b;
+  line-height: 1.8;
+}
+
+body.programmes-page .programme-card {
+  height: 100%;
+  padding: 34px;
+  border: 1px solid #e6eae4;
+  border-top: 4px solid #cbaa64;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(25, 52, 34, .07);
+}
+
+body.programmes-page .programme-card h3 {
+  color: #173c2b;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 12px 0 18px;
+}
+
+body.programmes-page .programme-card>p,
+body.programmes-page .programme-subsection p {
+  color: #68736b;
+  line-height: 1.8;
+}
+
+body.programmes-page .programme-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: #edf4e9;
+  color: #315d2a;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+body.programmes-page .programme-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 22px;
+  padding: 17px 19px;
+  border-radius: 8px;
+  background: #f5f7f2;
+  color: #344638;
+  line-height: 1.6;
+}
+
+body.programmes-page .programme-schedule strong {
+  color: #173c2b;
+}
+
+body.programmes-page .programme-subsection {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #e8ece5;
+  border-radius: 8px;
+  background: #fbfcfa;
+}
+
+body.programmes-page .programme-subsection h4 {
+  color: #285c35;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+body.programmes-page .programme-subsection span {
+  display: block;
+  color: #46564a;
+  font-size: .92rem;
+  line-height: 1.7;
+}
+
+body.programmes-page .programme-card-wide {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+body.programmes-page .programmes-courses .card,
+body.programmes-page .programmes-subjects .card {
+  height: 100%;
+  border: 1px solid #e5eae2 !important;
+  border-top: 3px solid #cbaa64 !important;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(25, 52, 34, .06) !important;
+}
+
+body.programmes-page .programmes-courses .card h4,
+body.programmes-page .programmes-subjects .card h2 {
+  color: #173c2b;
+  font-weight: 700;
+}
+
+body.programmes-page .programmes-courses .card p {
+  line-height: 1.75;
+}
+
+body.programmes-page .programmes-subjects .list-group-item {
+  padding: 11px 4px;
+  color: #46564a;
+  border-color: #edf0eb;
+}
+
+/* Keep any legacy hidden placeholders hidden, rather than showing white text. */
+body.programmes-page .programmes-subjects .list-group-item.text-white {
+  display: none;
+}
+
+body.programmes-page .programmes-curriculum-note {
+  max-width: 850px;
+  margin: -24px auto 38px;
+  padding: 17px 20px;
+  border-left: 4px solid #cbaa64;
+  border-radius: 5px;
+  background: #f3f6f0;
+  color: #46564a;
+  line-height: 1.75;
+  text-align: center;
+}
+
+body.programmes-page .programmes-register-section {
+  padding: 55px 0;
+  background: #173c2b;
+}
+
+body.programmes-page .programmes-register-inner {
+  max-width: 900px;
+}
+
+body.programmes-page #morenews-btn {
+  padding: 12px 30px;
+  border: 1px solid #cbaa64;
+  border-radius: 5px;
+  background: #cbaa64;
+  color: #203b26;
+  font-weight: 700;
+}
+
+body.programmes-page #morenews-btn:hover {
+  background: transparent;
+  color: #fff;
+}
+
+body.programmes-page .modal-content {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.programmes-page .modal-header {
+  background: #173c2b;
+  color: #fff;
+}
+
+body.programmes-page .modal-header .btn-close {
+  filter: invert(1);
+}
+
+body.programmes-page .modal-footer .btn {
+  background: #cbaa64;
+  color: #203b26;
+  font-weight: 700;
+}
+
+body.programmes-page .footer {
+  background: #10291f;
+}
+
+@media (max-width: 767.98px) {
+  body.programmes-page .programmes-hero {
+    min-height: 340px;
+    padding: 110px 0 60px;
+  }
+
+  body.programmes-page .programmes-section {
+    padding: 52px 0;
+  }
+
+  body.programmes-page .programme-card {
+    padding: 25px 21px;
+  }
+
+  body.programmes-page .programme-card-wide {
+    grid-template-columns: 1fr;
+  }
+
+  body.programmes-page .programmes-curriculum-note {
+    margin: -15px auto 30px;
+    text-align: left;
+  }
+}
+
+
+/* PROGRAMME PATHWAYS: BALANCED DESKTOP CARD LAYOUT */
+body.programmes-page .programmes-pathways {
+  background: #f7f8f5;
+}
+
+body.programmes-page .programme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+body.programmes-page .programme-pathway-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 30px 25px;
+  border: 1px solid #e3e9e1;
+  border-top: 4px solid #cbaa64;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(25, 52, 34, .07);
+}
+
+body.programmes-page .programme-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+body.programmes-page .programme-card-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #b08b3c;
+  opacity: 1;
+}
+
+body.programmes-page .programme-pathway-card h3 {
+  margin: 0 0 16px;
+  color: #173c2b;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+body.programmes-page .programme-pathway-card>p {
+  color: #68736b;
+  font-size: .94rem;
+  line-height: 1.75;
+}
+
+body.programmes-page .programme-pathway-card .programme-card-intro {
+  color: #b08b3c;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+body.programmes-page .programme-detail-block,
+body.programmes-page .programme-focus {
+  margin-top: 14px;
+}
+
+body.programmes-page .programme-detail-block h4,
+body.programmes-page .programme-focus h4,
+body.programmes-page .programme-adult-sections h4:first-child {
+  margin-bottom: 13px;
+  color: #285c35;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+body.programmes-page .programme-stage-list {
+  display: grid;
+  gap: 10px;
+}
+
+body.programmes-page .programme-stage {
+  padding: 12px 13px;
+  border-left: 3px solid #cbaa64;
+  border-radius: 0 7px 7px 0;
+  background: #f6f8f4;
+}
+
+body.programmes-page .programme-stage strong,
+body.programmes-page .programme-stage span {
+  display: block;
+}
+
+body.programmes-page .programme-stage strong {
+  margin-bottom: 4px;
+  color: #294c32;
+  font-size: .9rem;
+}
+
+body.programmes-page .programme-stage span {
+  color: #68736b;
+  font-size: .84rem;
+  line-height: 1.6;
+}
+
+/* Learning stage class lists */
+body.programmes-page .programme-focus-list {
+  display: grid;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.programmes-page .programme-focus-list li {
+  position: relative;
+  padding-left: 19px;
+  color: #526056;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+body.programmes-page .programme-focus-list li::before {
+  content: "";
+  position: absolute;
+  top: .55em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cbaa64;
+}
+
+body.programmes-page .programme-schedule-unified {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid #e7ecdf;
+  border-radius: 9px;
+  background: #f4f7f1;
+}
+
+body.programmes-page .programme-schedule-row,
+body.programmes-page .programme-mini-schedule>div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0;
+}
+
+body.programmes-page .programme-schedule-row span,
+body.programmes-page .programme-mini-schedule span {
+  flex: 0 0 auto;
+  color: #788278;
+  font-size: .82rem;
+}
+
+body.programmes-page .programme-schedule-row strong,
+body.programmes-page .programme-mini-schedule strong {
+  color: #294c32;
+  font-size: .85rem;
+  text-align: left;
+}
+
+body.programmes-page .programme-adult-sections {
+  display: grid;
+  gap: 13px;
+  margin: 5px 0 20px;
+}
+
+body.programmes-page .programme-subsection {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #e7ece4;
+  border-radius: 9px;
+  background: #fbfcfa;
+}
+
+body.programmes-page .programme-subsection-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+body.programmes-page .programme-subsection-index {
+  display: grid;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7dea9;
+  color: #315d35;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+body.programmes-page .programme-subsection h4 {
+  margin: 0;
+  color: #285c35;
+  font-size: 1rem;
+}
+
+body.programmes-page .programme-subsection p {
+  margin-bottom: 10px;
+  color: #68736b;
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+body.programmes-page .programme-mini-schedule {
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: #f1f5ee;
+}
+
+body.programmes-page .programme-mini-schedule>div {
+  padding: 2px 0;
+}
+
+body.programmes-page .programme-mini-schedule span,
+body.programmes-page .programme-mini-schedule strong {
+  font-size: .8rem;
+}
+
+body.programmes-page .programmes-pathway-note {
+  max-width: 900px;
+  margin: 32px auto 0;
+  padding: 17px 22px;
+  border-left: 4px solid #cbaa64;
+  border-radius: 5px;
+  background: #fff;
+  color: #59675c;
+  font-size: .92rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (min-width: 1200px) {
+  body.programmes-page .programme-adult-sections h4:first-child {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  body.programmes-page .programme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.programmes-page .programme-adult-card {
+    grid-column: 1 / -1;
+  }
+
+  body.programmes-page .programme-adult-sections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.programmes-page .programme-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  body.programmes-page .programme-adult-card {
+    grid-column: auto;
+  }
+
+  body.programmes-page .programme-adult-sections {
+    grid-template-columns: 1fr;
+  }
+
+  body.programmes-page .programme-pathway-card {
+    padding: 25px 21px;
+  }
+
+  body.programmes-page .programmes-pathway-note {
+    text-align: left;
+  }
+}
+
+
+/* Muted gold for the small section heading */
+body.programmes-page .programmes-pathways .programmes-eyebrow-dark {
+  color: #a7863d;
+}
+
+/* Use gold selectively to reduce the heavy green appearance */
+body.programmes-page .programme-pathway-card {
+  border-top-color: #cbaa64;
+  animation: programme-card-enter .7s ease both;
+}
+
+body.programmes-page .programme-pathway-card:nth-child(1) {
+  animation-delay: .08s;
+}
+
+body.programmes-page .programme-pathway-card:nth-child(2) {
+  animation-delay: .18s;
+}
+
+body.programmes-page .programme-pathway-card:nth-child(3) {
+  animation-delay: .28s;
+}
+
+body.programmes-page .programme-pathway-card .programme-tag {
+  background: #f7f1e3;
+  color: #80652b;
+  border: 1px solid #eee2c3;
+}
+
+
+body.programmes-page .programme-schedule-icon {
+  color: #b08b3c;
+}
+
+body.programmes-page .programme-stage {
+  border-left-color: #cbaa64;
+}
+
+body.programmes-page .programme-focus-list span::before {
+  background: #cbaa64;
+}
+
+body.programmes-page .programme-pathway-card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+body.programmes-page .programme-stage > span,
+body.programmes-page .programme-pathway-card > p {
+    text-align: justify;
+text-align-last: left;
+hyphens: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.programmes-page .programme-pathway-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(25, 52, 34, .12);
+  }
+}
+
+@keyframes programme-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.programmes-page .programme-pathway-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Keep the learning areas compact and readable */
+body.programmes-page .programme-focus-list span {
+  line-height: 1.5;
+  margin-bottom: .45rem;
+}
+
+body.programmes-page .programme-focus-list span strong {
+  color: #315b36;
+}
+
+body.programmes-page .programme-schedule-heading span {
+  color: #b08b3c;
+  font-weight: bold;
+}
