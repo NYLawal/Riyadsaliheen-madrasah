@@ -1226,8 +1226,8 @@ body.homepage .programme-card.is-visible {
 }
 
 /* Hover effect */
-body.homepage .testimonial-card:hover,
-body.homepage .programme-card:hover {
+/* Hover effect */
+body.homepage .testimonial-card:hover {
   transform: translateY(-12px);
   background: linear-gradient(135deg,
       #ffffff 0%,
@@ -1236,6 +1236,12 @@ body.homepage .programme-card:hover {
   box-shadow:
     0 16px 30px rgba(23, 53, 36, 0.16),
     0 0 18px rgba(203, 170, 100, 0.22);
+}
+
+body.homepage .programme-card:hover {
+  transform: translateY(-8px);
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(29, 58, 37, 0.12);
 }
 
 /* Current section in the shared public navigation */
@@ -1307,8 +1313,8 @@ body.programmes-page .programmes-eyebrow {
 
 body.programmes-page .programmes-hero h1 {
   color: #fff;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 600;
   line-height: 1.1;
   margin-bottom: 18px;
 }
@@ -1344,9 +1350,220 @@ body.programmes-page .programmes-hero-btn:hover {
   border-color: #e9d69e;
 }
 
-body.programmes-page .programmes-section {
-  padding: 75px 0;
+
+body.programmes-page .programmes-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 510px;
+  padding: 125px 0 75px;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 82% 45%,
+      rgba(203, 170, 75, .12),
+      transparent 32%
+    ),
+    linear-gradient(115deg, #102c20 0%, #173c2b 58%, #10291f 100%);
 }
+
+body.programmes-page .programmes-hero-layout {
+  min-height: 340px;
+}
+
+body.programmes-page .programmes-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  text-align: left;
+}
+
+body.programmes-page .programmes-eyebrow {
+  color: #dfc17a;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+body.programmes-page .programmes-hero h1 {
+  max-width: 700px;
+  color: #fff;
+  font-size: clamp(2.7rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin-bottom: 22px;
+}
+
+body.programmes-page .programmes-gold-line {
+  display: block;
+  width: 68px;
+  height: 4px;
+  margin: 0 0 22px;
+  background: #cbaa64;
+}
+
+body.programmes-page .programmes-hero-description {
+  max-width: 560px;
+  margin: 0 0 30px;
+  color: #e0e8e1;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+body.programmes-page .programmes-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 23px;
+  border: 1px solid #cbaa64;
+  border-radius: 4px;
+  background: #cbaa64;
+  color: #203b26;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: background .25s ease, color .25s ease;
+}
+
+body.programmes-page .programmes-hero-btn:hover {
+  background: transparent;
+  color: #fff;
+  border-color: #e9d69e;
+}
+
+body.programmes-page .programmes-hero-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+}
+
+body.programmes-page .programmes-arch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(330px, 100%);
+  height: 330px;
+  padding: 13px;
+  border: 1px solid rgba(203, 170, 100, .65);
+  border-radius: 170px 170px 12px 12px;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .16);
+}
+
+body.programmes-page .programmes-arch-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(203, 170, 100, .3);
+  border-radius: 160px 160px 7px 7px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 19px,
+      rgba(203, 170, 100, .045) 20px,
+      transparent 21px
+    );
+}
+
+body.programmes-page .programmes-arch-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+body.programmes-page .programmes-arch-star {
+  color: #d6b76d;
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+
+body.programmes-page .programmes-arch-word {
+  color: #f1dfb3;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+body.programmes-page .programmes-arch-caption {
+  margin-top: 18px;
+  color: #d2bd88;
+  font-size: .57rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+body.programmes-page .programmes-art-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #d5b66c;
+  border-radius: 50%;
+}
+
+body.programmes-page .programmes-art-dot-one {
+  top: 12%;
+  right: 7%;
+}
+
+body.programmes-page .programmes-art-dot-two {
+  bottom: 12%;
+  left: 7%;
+}
+
+@media (max-width: 991.98px) {
+  body.programmes-page .programmes-hero {
+    padding: 115px 0 55px;
+  }
+
+  body.programmes-page .programmes-hero-content {
+    max-width: 680px;
+  }
+
+  body.programmes-page .programmes-hero-art {
+    min-height: 300px;
+    margin-top: 25px;
+  }
+
+  body.programmes-page .programmes-arch {
+    width: 270px;
+    height: 270px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.programmes-page .programmes-hero h1 {
+    font-size: clamp(2.35rem, 10vw, 3.2rem);
+    letter-spacing: -.8px;
+  }
+
+  body.programmes-page .programmes-hero-description {
+    font-size: .98rem;
+  }
+
+  body.programmes-page .programmes-hero-art {
+    min-height: 260px;
+  }
+
+  body.programmes-page .programmes-arch {
+    width: 235px;
+    height: 235px;
+  }
+
+  body.programmes-page .programmes-arch-word {
+    font-size: 2.8rem;
+  }
+}
+
 
 body.programmes-page .programmes-section:nth-of-type(even) {
   background: #f7f8f5;
@@ -1511,16 +1728,19 @@ body.programmes-page .programmes-register-inner {
 
 body.programmes-page #morenews-btn {
   padding: 12px 30px;
-  border: 1px solid #cbaa64;
+  border: 1px solid #cbaa4b;
   border-radius: 5px;
-  background: #cbaa64;
-  color: #203b26;
-  font-weight: 700;
+  background-color: #cbaa4b;
+  color: #173524;
+  min-height: 46px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
 body.programmes-page #morenews-btn:hover {
-  background: transparent;
-  color: #fff;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #173524;
 }
 
 body.programmes-page .modal-content {
@@ -1550,12 +1770,20 @@ body.programmes-page .footer {
 
 @media (max-width: 767.98px) {
   body.programmes-page .programmes-hero {
-    min-height: 340px;
-    padding: 110px 0 60px;
+    min-height: auto;
+    padding: 110px 0 65px;
+  }
+
+  body.programmes-page .programmes-hero-art {
+    display: none;
   }
 
   body.programmes-page .programmes-section {
     padding: 52px 0;
+  }
+
+  body.programmes-page .programmes-pathways {
+    padding-top: 85px;
   }
 
   body.programmes-page .programme-card {
@@ -1572,10 +1800,10 @@ body.programmes-page .footer {
   }
 }
 
-
 /* PROGRAMME PATHWAYS: BALANCED DESKTOP CARD LAYOUT */
 body.programmes-page .programmes-pathways {
   background: #f7f8f5;
+   padding-top: 60px;
 }
 
 body.programmes-page .programme-grid {
@@ -1595,6 +1823,10 @@ body.programmes-page .programme-pathway-card {
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 10px 30px rgba(25, 52, 34, .07);
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .7s ease, transform .7s ease,
+              box-shadow .25s ease;
 }
 
 body.programmes-page .programme-card-top {
@@ -1629,7 +1861,7 @@ body.programmes-page .programme-pathway-card>p {
 body.programmes-page .programme-pathway-card .programme-card-intro {
   color: #b08b3c;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 body.programmes-page .programme-detail-block,
@@ -1800,7 +2032,8 @@ body.programmes-page .programmes-pathway-note {
   max-width: 900px;
   margin: 32px auto 0;
   padding: 17px 22px;
-  border-left: 4px solid #cbaa64;
+  border-left: 4px solid #cbaa4b;
+  border-right: 4px solid #cbaa4b;
   border-radius: 5px;
   background: #fff;
   color: #59675c;
@@ -1859,11 +2092,6 @@ body.programmes-page .programmes-pathways .programmes-eyebrow-dark {
 }
 
 /* Use gold selectively to reduce the heavy green appearance */
-body.programmes-page .programme-pathway-card {
-  border-top-color: #cbaa64;
-  animation: programme-card-enter .7s ease both;
-}
-
 body.programmes-page .programme-pathway-card:nth-child(1) {
   animation-delay: .08s;
 }
@@ -1895,9 +2123,6 @@ body.programmes-page .programme-focus-list span::before {
   background: #cbaa64;
 }
 
-body.programmes-page .programme-pathway-card {
-  transition: transform .25s ease, box-shadow .25s ease;
-}
 body.programmes-page .programme-stage > span,
 body.programmes-page .programme-pathway-card > p {
     text-align: justify;
@@ -1944,4 +2169,180 @@ body.programmes-page .programme-focus-list span strong {
 body.programmes-page .programme-schedule-heading span {
   color: #b08b3c;
   font-weight: bold;
+}
+/* Subjects section background override */
+body.programmes-page section#courses.programmes-courses {
+  background: #edf3e9 !important;
+}
+/* Programmes: Subjects We Offer */
+
+
+body.programmes-page .programmes-subjects-heading {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+body.programmes-page .programmes-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #a98743;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+body.programmes-page .programmes-subjects-heading h2 {
+  margin-bottom: 16px;
+  color: #173c2b;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 750;
+}
+
+body.programmes-page .programmes-subjects-heading p {
+  margin: 0;
+  color: #657168;
+  line-height: 1.8;
+  text-align: center;
+}
+
+body.programmes-page .programme-subject-card {
+  height: 100%;
+  border: 1px solid #e5e7dc;
+  border-top: 3px solid #cbaa64;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(25, 52, 34, .045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body.programmes-page .programme-subject-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(25, 52, 34, .09);
+}
+
+body.programmes-page .programme-subject-card .card-body {
+  padding: 25px 23px;
+}
+
+body.programmes-page .programme-subject-card h3 {
+  margin-bottom: 12px;
+  color: #173c2b;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+body.programmes-page .programme-subject-card h4 {
+  margin-bottom: 14px;
+  color: #a98743;
+  font-family: "Amiri", "Traditional Arabic", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+body.programmes-page .programme-subject-card p {
+  margin: 0;
+  color: #68736b;
+  font-size: .94rem;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+@media (max-width: 767.98px) {
+  body.programmes-page .programmes-courses {
+    padding: 65px 0;
+  }
+
+  body.programmes-page .programmes-subjects-heading {
+    margin-bottom: 32px;
+    margin-top: -30px;
+  }
+
+  body.programmes-page .programme-subject-card .card-body {
+    padding: 22px 20px;
+  }
+}
+
+/* Subtle entrance animation for subject cards */
+body.programmes-page .programme-subject-card {
+  animation: subjectCardReveal 0.6s ease both;
+}
+
+body.programmes-page .programmes-subjects-grid > div:nth-child(3n + 1)
+.programme-subject-card {
+  animation-delay: 0.05s;
+}
+
+body.programmes-page .programmes-subjects-grid > div:nth-child(3n + 2)
+.programme-subject-card {
+  animation-delay: 0.12s;
+}
+
+body.programmes-page .programmes-subjects-grid > div:nth-child(3n)
+.programme-subject-card {
+  animation-delay: 0.19s;
+}
+
+
+body.programmes-page .programmes-courses {
+  padding: 60px 0;
+  background: linear-gradient(180deg, #f0f4ed 0%, #fdfdfc 100%);
+}
+
+/* Scroll reveal for programme and subject cards */
+body.programmes-page .programme-pathway-card,
+body.programmes-page .programme-subject-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+body.programmes-page .programme-pathway-card.is-visible,
+body.programmes-page .programme-subject-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.programmes-page .programme-pathway-card.is-visible:hover,
+body.programmes-page .programme-subject-card.is-visible:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 34px rgba(25, 52, 34, .12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.programmes-page .programme-pathway-card,
+  body.programmes-page .programme-subject-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+body.programmes-page .subjects-note {
+  max-width: 850px;
+  margin: 38px auto 0;
+  color: #657168;
+  font-size: .95rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Highlight the selected programme after navigation */
+body.programmes-page .programme-pathway-card,
+body.programmes-page .programme-subsection {
+  scroll-margin-top: 115px;
+}
+
+body.programmes-page .programme-pathway-card:target,
+body.programmes-page .programme-subsection:target {
+  border-color: #b4912e;
+  box-shadow: 0 0 0 4px rgba(203, 170, 100, .2),
+              0 15px 35px rgba(25, 52, 34, .12);
+  animation: programme-focus 1s ease;
+}
+
+@keyframes programme-focus {
+  0% { transform: translateY(12px); }
+  100% { transform: translateY(0); }
 }
