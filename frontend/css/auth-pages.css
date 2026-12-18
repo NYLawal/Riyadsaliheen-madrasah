@@ -1,0 +1,358 @@
+
+/* ==========================================
+   RIYAD SALIHEEN
+   AUTHENTICATION PAGES
+   Green and Gold Design
+========================================== */
+
+body.auth-page {
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7f3;
+  color: #263c2e;
+}
+
+/* Main authentication area */
+
+body.auth-page .login-bkgd {
+  width: 100%;
+  padding: 125px 20px 65px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(197, 160, 74, 0.09), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgba(37, 91, 61, 0.07), transparent 30%),
+    #f5f7f3;
+}
+
+body.auth-page .login-bkgd > .row {
+  width: 100%;
+  margin: 0;
+}
+
+body.auth-page .login-bkgd > .row > .col-md-6 {
+  padding: 0;
+}
+
+/* Main card */
+
+body.auth-page .login-box {
+  position: relative;
+  width: 100%;
+  max-width: 510px;
+  min-height: 570px;
+  margin: 0 auto 25px;
+  overflow: hidden;
+  border: 1px solid #e4e9e1;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(31, 67, 44, 0.11);
+}
+
+body.auth-page .login-snip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 570px;
+  padding: 45px 48px 35px;
+  background: #ffffff;
+  color: #263c2e;
+}
+
+/* Login and Sign Up tabs */
+
+body.auth-page .login-snip .tab {
+  display: inline-block;
+  margin: 0 25px 10px 0;
+  padding: 0 0 11px;
+  border-bottom: 3px solid transparent;
+  color: #89938b;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+body.auth-page .login-snip .sign-in:checked + .tab,
+body.auth-page .login-snip .sign-up:checked + .tab {
+  border-color: #c5a04a;
+  color: #255b3d;
+}
+
+body.auth-page .login-snip .tab:hover {
+  color: #255b3d;
+}
+
+/* Form switching animation */
+
+body.auth-page .login-snip .login,
+body.auth-page .login-snip .sign-up-form {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  transition: all 0.4s linear;
+}
+
+body.auth-page .login-snip .sign-in:checked + .tab
++ .sign-up + .tab + .login-space .login {
+  transform: rotateY(0);
+}
+
+body.auth-page .login-snip .sign-up:checked + .tab
++ .login-space .sign-up-form {
+  transform: rotateY(0);
+}
+
+body.auth-page .login-snip .sign-in,
+body.auth-page .login-snip .sign-up,
+body.auth-page .login-space .group .check {
+  display: none;
+}
+
+body.auth-page .login-space {
+  position: relative;
+  min-height: 445px;
+  margin-top: 22px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Form groups */
+
+body.auth-page .login-space .group {
+  position: relative;
+  margin-top: 19px;
+  margin-bottom: 17px;
+}
+
+body.auth-page .login-space .group .label {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  color: #344b3b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+body.auth-page .login-space .group .input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding: 12px 15px;
+  border: 1px solid #dce5dc;
+  border-radius: 8px;
+  outline: none;
+  background: #f9fbf8;
+  color: #263c2e;
+  font-size: 14px;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.auth-page .login-space .group .input:focus {
+  border-color: #477b58;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(71, 123, 88, 0.12);
+}
+
+body.auth-page .login-space .group .input::placeholder {
+  color: #a0aaa2;
+  opacity: 1;
+}
+
+/* Password fields and visibility icons */
+
+body.auth-page .login-space .group .d-flex {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+body.auth-page .login-space .group .d-flex .input {
+  padding-right: 46px;
+}
+
+body.auth-page .password-toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  z-index: 2;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+body.auth-page .password-toggle-icon i {
+  margin: 0;
+  color: #75877a;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+body.auth-page .password-toggle-icon:hover i {
+  color: #c5a04a;
+}
+
+/* Primary buttons */
+
+body.auth-page .login-space .group .button {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 27px;
+  padding: 12px 20px;
+  border: 1px solid #255b3d;
+  border-radius: 8px;
+  background: #255b3d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+body.auth-page .login-space .group .button:hover {
+  border-color: #c5a04a;
+  background: #1d4930;
+  box-shadow: 0 4px 12px rgba(37, 91, 61, 0.15);
+}
+
+body.auth-page .login-space .group .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Links and supporting text */
+
+body.auth-page a {
+  color: #326b48;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+body.auth-page a:hover {
+  color: #a17b35;
+  text-decoration: underline;
+}
+
+body.auth-page .password-change {
+  color: #78847b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+body.auth-page .password-change a {
+  color: #326b48;
+  font-weight: 600;
+}
+
+body.auth-page .hr {
+  height: 1px;
+  margin: 22px 0;
+  background: #e7ece6;
+  opacity: 1;
+}
+
+body.auth-page .foot {
+  color: #68776d;
+  font-size: 13px;
+  text-align: center;
+}
+
+body.auth-page .foot label {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+body.auth-page .foot label:hover {
+  color: #a17b35;
+}
+
+/* Forgot and Reset Password cards */
+
+body.forgot-password-page .login-box,
+body.reset-password-page .login-box {
+  max-width: 470px;
+  min-height: 0;
+}
+
+body.forgot-password-page .login-snip,
+body.reset-password-page .login-snip {
+  min-height: 0;
+  padding: 45px 45px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+  body.auth-page .login-bkgd {
+    padding: 110px 15px 40px;
+  }
+
+  body.auth-page .login-bkgd > .row > .col-md-6 {
+    width: 100%;
+    max-width: 510px;
+    margin: 0 auto;
+  }
+
+  body.auth-page .login-box {
+    min-height: 570px;
+  }
+
+  body.auth-page .login-snip {
+    padding: 35px 28px;
+  }
+
+  body.auth-page .login-space {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  body.auth-page .login-snip {
+    padding: 30px 21px;
+  }
+
+  body.auth-page .login-snip .tab {
+    margin-right: 17px;
+    font-size: 16px;
+  }
+}
+
+/* Welcome introduction */
+
+body.login-page .auth-intro {
+  margin-bottom: 32px;
+}
+
+body.login-page .auth-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #a17b35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+body.login-page .auth-intro h1 {
+  margin: 0 0 10px;
+  color: #255b3d;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+body.login-page .auth-intro p {
+  max-width: 360px;
+  margin: 0;
+  color: #78847b;
+  font-size: 13px;
+  line-height: 1.7;
+}
