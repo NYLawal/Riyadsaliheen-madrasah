@@ -44,13 +44,17 @@ const forgotPassword = (userData) => {
 };
 
 forgotPasswordSubmitBtn.addEventListener("click", (e) => {
-    e.preventDefault()
-    const email = forgotPasswordEmail.value;
-
-        const formData = {
-            email
-        }
-        forgotPassword(formData);
- 
+    e.preventDefault();
+    const email = forgotPasswordEmail.value.trim();
+    if (!email) {
+        Swal.fire({
+            icon: "warning",
+            title: "Email Required",
+            text: "Please enter your email address."
+        });
+        return;
+    }
+    const formData = { email };
+    forgotPassword(formData);
 });
 

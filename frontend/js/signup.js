@@ -68,12 +68,20 @@ const signUp = (userData) => {
 
 const signup = document.getElementById("signup-btn");
 signup.addEventListener("click", (e) => {
-    e.preventDefault()
-    signup.disabled = true;
-    signup.textContent = "Please wait...";
-    const email = emailInput.value;
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
     const password = passwordInput.value;
     const passwordRepeat = passwordRepeatInput.value;
+
+    if (!email || !password || !passwordRepeat) {
+        Swal.fire({
+            icon: "warning",
+            title: "Incomplete Details",
+            text: "Please fill in all the fields."
+        });
+        return;
+    }
 
     if (password !== passwordRepeat) {
         Swal.fire({
@@ -81,14 +89,13 @@ signup.addEventListener("click", (e) => {
             text: "Passwords do not match!",
             icon: "error",
         });
-    } else {
-        const formData = {
-            email,
-            password,
-            passwordRepeat
-        }
-        signUp(formData);
+        return;
     }
+
+    signup.disabled = true;
+    signup.textContent = "Please wait...";
+
+    signUp({ email, password, passwordRepeat });
 });
 
 function Redirect() {
@@ -119,7 +126,7 @@ function Redirect() {
                             window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/adminPortal.html`
                         }
                         if (otherRole == 'parent') {
-                            
+
                             window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/parentPortal.html`
                         }
                         else if (otherRole == 'bursar') {
@@ -137,7 +144,7 @@ function Redirect() {
                             window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/adminPortal.html`
                         }
                         if (userRole == 'parent') {
-                            
+
                             window.location.href = `${window.APP_CONFIG.siteUrl}/frontend/parentPortal.html`
                         }
                         else if (userRole == 'bursar') {
@@ -235,17 +242,24 @@ const logIn = (userData) => {
 
 const login = document.getElementById("login-btn");
 login.addEventListener("click", (e) => {
-    e.preventDefault()
+    e.preventDefault();
+
+    const email = emailLogin.value.trim();
+    const password = passwdLogin.value;
+
+    if (!email || !password) {
+        Swal.fire({
+            icon: "warning",
+            title: "Incomplete Details",
+            text: "Please enter your email and password."
+        });
+        return;
+    }
+
     login.disabled = true;
     login.value = "Please wait...";
 
-    const email = emailLogin.value;
-    const password = passwdLogin.value;
-    const formData = {
-        email,
-        password,
-    }
-    logIn(formData);
+    logIn({ email, password });
 });
 
 
