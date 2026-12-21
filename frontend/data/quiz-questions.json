@@ -1,0 +1,1522 @@
+{
+  "version": 1,
+  "settings": {
+    "questionsPerAttempt": 10,
+    "allowAnswerChanges": true,
+    "showFeedbackDuringQuiz": false
+  },
+  "questions": [
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "How many Surahs are in the Qur'an?",
+      "ar": "كم عدد سور القرآن الكريم؟",
+      "options": [
+        "110",
+        "112",
+        "114",
+        "116"
+      ],
+      "optionsAr": [
+        "١١٠",
+        "١١٢",
+        "١١٤",
+        "١١٦"
+      ],
+      "answer": 2,
+      "explanation": "The Qur'an contains 114 Surahs.",
+      "explanationAr": "يتكون القرآن الكريم من ١١٤ سورة."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah is known as Umm al-Kitab?",
+      "ar": "ما السورة التي تُعرف بأمِّ الكتاب؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-Fatihah",
+        "Al-Ikhlas",
+        "An-Nas"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "الفاتحة",
+        "الإخلاص",
+        "الناس"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-Fatihah is known as Umm al-Kitab.",
+      "explanationAr": "سورة الفاتحة تُعرف بأم الكتاب."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains two recognised places of prostration (sujud al-tilawah)?",
+      "ar": "في أي سورة موضعان معروفان لسجود التلاوة؟",
+      "options": [
+        "Al-Hajj",
+        "Maryam",
+        "Al-Isra",
+        "As-Sajdah"
+      ],
+      "optionsAr": [
+        "الحج",
+        "مريم",
+        "الإسراء",
+        "السجدة"
+      ],
+      "answer": 0,
+      "explanation": "Surah Al-Hajj contains two recognised places of prostration in the commonly taught lists of sajdah verses.",
+      "explanationAr": "تشتمل سورة الحج على موضعين معروفين لسجود التلاوة."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What is a Hadith?",
+      "ar": "ما المقصود بالحديث النبوي؟",
+      "options": [
+        "A report about the Prophet Muhammad ﷺ",
+        "A chapter of the Qur'an",
+        "A book of history only",
+        "A type of prayer"
+      ],
+      "optionsAr": [
+        "ما نُقل عن النبي محمد ﷺ",
+        "سورة من القرآن",
+        "كتاب تاريخ فقط",
+        "نوع من الصلاة"
+      ],
+      "answer": 0,
+      "explanation": "Hadith reports describe the Prophet's sayings, actions and approvals.",
+      "explanationAr": "الحديث النبوي ما أُضيف إلى النبي ﷺ من قول أو فعل أو تقرير أو صفة."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "Which collection is commonly known as Sahih al-Bukhari?",
+      "ar": "مَن صنَّف كتاب صحيح البخاري؟",
+      "options": [
+        "A collection compiled by Imam Malik",
+        "A collection compiled by Imam al-Bukhari",
+        "A collection compiled by Imam Abu Dawud",
+        "A collection compiled by Imam al-Tirmidhi"
+      ],
+      "optionsAr": [
+        "كتاب جمعه الإمام مالك",
+        "كتاب جمعه الإمام البخاري",
+        "كتاب جمعه الإمام أبو داود",
+        "كتاب جمعه الإمام الترمذي"
+      ],
+      "answer": 1,
+      "explanation": "Sahih al-Bukhari was compiled by Imam Muhammad ibn Isma'il al-Bukhari.",
+      "explanationAr": "جمع صحيح البخاري الإمام محمد بن إسماعيل البخاري."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What does the term Isnad refer to in Hadith studies?",
+      "ar": "إلى ماذا يشير مصطلح الإسناد في علم الحديث؟",
+      "options": [
+        "The chain of narrators",
+        "The explanation of a Hadith",
+        "The chapter heading",
+        "The wording of a legal ruling"
+      ],
+      "optionsAr": [
+        "سلسلة الرواة",
+        "شرح الحديث",
+        "عنوان الباب",
+        "صيغة الحكم الفقهي"
+      ],
+      "answer": 0,
+      "explanation": "Isnad is the chain of narrators who transmitted a Hadith.",
+      "explanationAr": "الإسناد هو سلسلة الرواة الذين نقلوا الحديث."
+    },
+    {
+      "subject": "fiqh",
+      "level": "beginner",
+      "en": "How many obligatory daily prayers are there?",
+      "ar": "كم عدد الصلوات المفروضة في اليوم والليلة؟",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "optionsAr": [
+        "ثلاث",
+        "أربع",
+        "خمس",
+        "ست"
+      ],
+      "answer": 2,
+      "explanation": "Muslims are required to perform five obligatory daily prayers.",
+      "explanationAr": "يجب على المسلم أداء خمس صلوات مفروضة كل يوم وليلة."
+    },
+    {
+      "subject": "fiqh",
+      "level": "intermediate",
+      "en": "What is the obligatory charity due on qualifying wealth called?",
+      "ar": "ما اسم الحقِّ الواجب في المال إذا بلغ النصاب وتحققت شروطه؟",
+      "options": [
+        "Sadaqah",
+        "Zakah",
+        "Fidyah",
+        "Kaffarah"
+      ],
+      "optionsAr": [
+        "الصدقة",
+        "الزكاة",
+        "الفدية",
+        "الكفارة"
+      ],
+      "answer": 1,
+      "explanation": "Zakah is the obligatory charity due on qualifying wealth under its conditions.",
+      "explanationAr": "الزكاة حق واجب في المال المستوفي لشروطها."
+    },
+    {
+      "subject": "fiqh",
+      "level": "advanced",
+      "en": "What does the term Nisab mean in the context of Zakah?",
+      "ar": "ما المقصود بالنصاب في الزكاة؟",
+      "options": [
+        "The minimum threshold of qualifying wealth",
+        "The date Zakah must be paid",
+        "The person collecting Zakah",
+        "The amount given to every recipient"
+      ],
+      "optionsAr": [
+        "الحد الأدنى من المال الذي تجب فيه الزكاة",
+        "موعد إخراج الزكاة",
+        "الشخص الذي يجمع الزكاة",
+        "المبلغ الذي يُعطى لكل مستحق"
+      ],
+      "answer": 0,
+      "explanation": "Nisab is the minimum wealth threshold that must be reached for Zakah to become due, subject to its conditions.",
+      "explanationAr": "النصاب هو القدر الأدنى من المال الذي إذا بلغه المال وجبت الزكاة مع تحقق شروطها."
+    },
+    {
+      "subject": "seerah",
+      "level": "beginner",
+      "en": "In which city was Prophet Muhammad ﷺ born?",
+      "ar": "في أي مدينة وُلد النبي محمد ﷺ؟",
+      "options": [
+        "Madinah",
+        "Makkah",
+        "Ta'if",
+        "Jerusalem"
+      ],
+      "optionsAr": [
+        "المدينة",
+        "مكة",
+        "الطائف",
+        "القدس"
+      ],
+      "answer": 1,
+      "explanation": "Prophet Muhammad ﷺ was born in Makkah.",
+      "explanationAr": "وُلد النبي محمد ﷺ في مكة المكرمة."
+    },
+    {
+      "subject": "seerah",
+      "level": "intermediate",
+      "en": "What was the name of the cave where the first revelation came to the Prophet ﷺ?",
+      "ar": "ما اسم الغار الذي نزل فيه الوحي أول مرة على النبي ﷺ؟",
+      "options": [
+        "Cave Thawr",
+        "Cave Hira",
+        "Cave Uhud",
+        "Cave Safa"
+      ],
+      "optionsAr": [
+        "غار ثور",
+        "غار حراء",
+        "غار أحد",
+        "غار الصفا"
+      ],
+      "answer": 1,
+      "explanation": "The first revelation came to the Prophet ﷺ in the Cave of Hira.",
+      "explanationAr": "نزل أول الوحي على النبي ﷺ في غار حراء."
+    },
+    {
+      "subject": "seerah",
+      "level": "advanced",
+      "en": "Which companion accompanied the Prophet ﷺ during the Hijrah journey to Madinah?",
+      "ar": "مَن الصحابي الذي رافق النبي ﷺ في الهجرة من مكة إلى المدينة؟",
+      "options": [
+        "Umar ibn al-Khattab",
+        "Ali ibn Abi Talib",
+        "Abu Bakr as-Siddiq",
+        "Uthman ibn Affan"
+      ],
+      "optionsAr": [
+        "عمر بن الخطاب",
+        "علي بن أبي طالب",
+        "أبو بكر الصديق",
+        "عثمان بن عفان"
+      ],
+      "answer": 2,
+      "explanation": "Abu Bakr as-Siddiq accompanied the Prophet ﷺ during the Hijrah.",
+      "explanationAr": "صاحب أبو بكر الصديق رضي الله عنه النبي ﷺ في الهجرة."
+    },
+    {
+      "subject": "aqeedah",
+      "level": "beginner",
+      "en": "What is the Islamic belief in the oneness of Allah called?",
+      "ar": "ما اسم الاعتقاد بوحدانية الله تعالى؟",
+      "options": [
+        "Tawheed",
+        "Tajweed",
+        "Tafsir",
+        "Taharah"
+      ],
+      "optionsAr": [
+        "التوحيد",
+        "التجويد",
+        "التفسير",
+        "الطهارة"
+      ],
+      "answer": 0,
+      "explanation": "Tawheed means affirming the oneness of Allah.",
+      "explanationAr": "التوحيد هو إفراد الله تعالى بالعبادة والإقرار بوحدانيته."
+    },
+    {
+      "subject": "aqeedah",
+      "level": "intermediate",
+      "en": "How many articles of faith are commonly taught in the Hadith of Jibril?",
+      "ar": "كم عدد أركان الإيمان المذكورة في حديث جبريل؟",
+      "options": [
+        "Four",
+        "Five",
+        "Six",
+        "Seven"
+      ],
+      "optionsAr": [
+        "أربعة",
+        "خمسة",
+        "ستة",
+        "سبعة"
+      ],
+      "answer": 2,
+      "explanation": "The six articles include belief in Allah, His angels, books, messengers, the Last Day and divine decree.",
+      "explanationAr": "أركان الإيمان الستة هي الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر."
+    },
+    {
+      "subject": "aqeedah",
+      "level": "advanced",
+      "en": "Which term refers to belief in Allah's divine decree?",
+      "ar": "ما المصطلح الذي يدل على الإيمان بقضاء الله وقدره؟",
+      "options": [
+        "Qadar",
+        "Shukr",
+        "Ikhlas",
+        "Sabr"
+      ],
+      "optionsAr": [
+        "القدر",
+        "الشكر",
+        "الإخلاص",
+        "الصبر"
+      ],
+      "answer": 0,
+      "explanation": "Qadar refers to belief in Allah's decree and knowledge.",
+      "explanationAr": "القدر هو الإيمان بقضاء الله تعالى وعلمه وتقديره."
+    },
+    {
+      "subject": "history",
+      "level": "beginner",
+      "en": "Which city became the centre of the first Muslim community after the Hijrah?",
+      "ar": "أي مدينة أصبحت مقرًّا للمجتمع الإسلامي بعد الهجرة النبوية؟",
+      "options": [
+        "Makkah",
+        "Madinah",
+        "Damascus",
+        "Baghdad"
+      ],
+      "optionsAr": [
+        "مكة",
+        "المدينة",
+        "دمشق",
+        "بغداد"
+      ],
+      "answer": 1,
+      "explanation": "Madinah became the centre of the early Muslim community.",
+      "explanationAr": "أصبحت المدينة المنورة مركزاً للمجتمع الإسلامي الأول."
+    },
+    {
+      "subject": "history",
+      "level": "intermediate",
+      "en": "Who was the first rightly guided Caliph?",
+      "ar": "من أول الخلفاء الراشدين؟",
+      "options": [
+        "Umar ibn al-Khattab",
+        "Abu Bakr as-Siddiq",
+        "Uthman ibn Affan",
+        "Ali ibn Abi Talib"
+      ],
+      "optionsAr": [
+        "عمر بن الخطاب",
+        "أبو بكر الصديق",
+        "عثمان بن عفان",
+        "علي بن أبي طالب"
+      ],
+      "answer": 1,
+      "explanation": "Abu Bakr as-Siddiq was the first of the four rightly guided Caliphs.",
+      "explanationAr": "أبو بكر الصديق رضي الله عنه هو أول الخلفاء الراشدين."
+    },
+    {
+      "subject": "history",
+      "level": "advanced",
+      "en": "Which Abbasid-era city became a major centre of scholarship and translation?",
+      "ar": "أي مدينة في العصر العباسي أصبحت مركزاً مهماً للعلم والترجمة؟",
+      "options": [
+        "Baghdad",
+        "Cairo",
+        "Cordoba",
+        "Kairouan"
+      ],
+      "optionsAr": [
+        "بغداد",
+        "القاهرة",
+        "قرطبة",
+        "القيروان"
+      ],
+      "answer": 0,
+      "explanation": "Baghdad became a major centre of scholarship, including the work associated with the House of Wisdom.",
+      "explanationAr": "أصبحت بغداد مركزاً مهماً للعلم، ومن ذلك النشاط العلمي المرتبط ببيت الحكمة."
+    },
+    {
+      "subject": "manners",
+      "level": "beginner",
+      "en": "What should a Muslim say when greeting another Muslim?",
+      "ar": "ما التحية التي يحيّي بها المسلم أخاه؟",
+      "options": [
+        "Assalamu alaykum",
+        "Alhamdulillah",
+        "Astaghfirullah",
+        "Subhanallah"
+      ],
+      "optionsAr": [
+        "السلام عليكم",
+        "الحمد لله",
+        "أستغفر الله",
+        "سبحان الله"
+      ],
+      "answer": 0,
+      "explanation": "Assalamu alaykum is the Islamic greeting, meaning peace be upon you.",
+      "explanationAr": "السلام عليكم هي تحية الإسلام، ومعناها طلب السلام."
+    },
+    {
+      "subject": "manners",
+      "level": "intermediate",
+      "en": "Which quality means telling the truth and being trustworthy?",
+      "ar": "ما الخُلُق الذي يدل على قول الحق وموافقة الكلام للواقع؟",
+      "options": [
+        "Hasad",
+        "Sidq",
+        "Kibr",
+        "Ghibah"
+      ],
+      "optionsAr": [
+        "الحسد",
+        "الصدق",
+        "الكبر",
+        "الغيبة"
+      ],
+      "answer": 1,
+      "explanation": "Sidq means truthfulness; trustworthiness is also an important Islamic character trait.",
+      "explanationAr": "الصدق هو قول الحق وموافقة الخبر للواقع، والأمانة خُلُق آخر يدل على حفظ الحقوق وأداء الواجبات."
+    },
+    {
+      "subject": "manners",
+      "level": "advanced",
+      "en": "What is the term for speaking about another person in a way they would dislike, even if it is true?",
+      "ar": "ما المصطلح الذي يدل على ذِكر المسلم أخاه بما يكره في غيبته، ولو كان ما يقوله صحيحًا؟",
+      "options": [
+        "Namimah",
+        "Ghibah",
+        "Buhtan",
+        "Nasiha"
+      ],
+      "optionsAr": [
+        "النميمة",
+        "الغيبة",
+        "البهتان",
+        "النصيحة"
+      ],
+      "answer": 1,
+      "explanation": "Ghibah is backbiting: mentioning someone in their absence in a way they would dislike, even when it is true.",
+      "explanationAr": "الغيبة هي ذكرك أخاك بما يكره في غيبته، وإن كان فيه ما تقول."
+    },
+    {
+      "subject": "arabic",
+      "level": "beginner",
+      "en": "What is the Arabic word for 'book'?",
+      "ar": "أيُّ الكلمات الآتية تعني كلمة «كتاب»؟",
+      "options": [
+        "قلم",
+        "كتاب",
+        "باب",
+        "بيت"
+      ],
+      "optionsAr": [
+        "قلم",
+        "كتاب",
+        "باب",
+        "بيت"
+      ],
+      "answer": 1,
+      "explanation": "كتاب means book.",
+      "explanationAr": "كلمة كتاب تعني book."
+    },
+    {
+      "subject": "arabic",
+      "level": "intermediate",
+      "en": "Which of these is a verb in the past tense (فعل ماضٍ)?",
+      "ar": "أي كلمة من الكلمات الآتية فعل ماضٍ؟",
+      "options": [
+        "يكتب",
+        "اكتب",
+        "كتب",
+        "كاتب"
+      ],
+      "optionsAr": [
+        "يكتب",
+        "اكتب",
+        "كتب",
+        "كاتب"
+      ],
+      "answer": 2,
+      "explanation": "كتب is a past-tense verb meaning 'he wrote'.",
+      "explanationAr": "كتب فعل ماضٍ بمعنى أنهى الكتابة في الزمن الماضي."
+    },
+    {
+      "subject": "arabic",
+      "level": "advanced",
+      "en": "In the sentence إنَّ الطالبَ مجتهدٌ, what is the grammatical case of الطالبَ?",
+      "ar": "في جملة «إنَّ الطالبَ مجتهدٌ»، ما إعراب كلمة «الطالبَ»؟",
+      "options": [
+        "اسم إن منصوب",
+        "خبر إن مرفوع",
+        "فاعل مرفوع",
+        "مبتدأ مرفوع"
+      ],
+      "optionsAr": [
+        "اسم إن منصوب",
+        "خبر إن مرفوع",
+        "فاعل مرفوع",
+        "مبتدأ مرفوع"
+      ],
+      "answer": 0,
+      "explanation": "الطالبَ is the noun of إنَّ and is منصوب.",
+      "explanationAr": "الطالبَ اسم إنَّ منصوب، وعلامة نصبه الفتحة."
+    },
+    {
+      "subject": "tajweed",
+      "level": "beginner",
+      "en": "What does Tajweed mean?",
+      "ar": "ما المقصود بعلم التجويد؟",
+      "options": [
+        "Memorising the Qur'an only",
+        "Reciting the Qur'an correctly with its rules",
+        "Translating the Qur'an",
+        "Writing Arabic calligraphy"
+      ],
+      "optionsAr": [
+        "حفظ القرآن فقط",
+        "قراءة القرآن قراءة صحيحة بأحكامها",
+        "ترجمة القرآن",
+        "كتابة الخط العربي"
+      ],
+      "answer": 1,
+      "explanation": "Tajweed is the discipline of reciting the Qur'an correctly according to its established rules.",
+      "explanationAr": "علم التجويد هو العلم الذي يُعنى بكيفية النطق بحروف القرآن الكريم وإعطاء كل حرف حقَّه ومستحقَّه."
+    },
+    {
+      "subject": "tajweed",
+      "level": "intermediate",
+      "en": "What is the rule of noon sakinah or tanween when followed by a letter of the throat, such as ء or ح?",
+      "ar": "ما حكم النون الساكنة أو التنوين إذا جاء بعدهما حرف حلقي مثل الهمزة أو الحاء؟",
+      "options": [
+        "Idgham",
+        "Iqlab",
+        "Ikhfa",
+        "Izhar"
+      ],
+      "optionsAr": [
+        "الإدغام",
+        "الإقلاب",
+        "الإخفاء",
+        "الإظهار"
+      ],
+      "answer": 3,
+      "explanation": "The throat letters require Izhar, clear pronunciation of noon sakinah or tanween.",
+      "explanationAr": "حروف الحلق توجب الإظهار، أي إظهار النون الساكنة أو التنوين."
+    },
+    {
+      "subject": "tajweed",
+      "level": "advanced",
+      "en": "How many letters are in the group of Ikhfa letters?",
+      "ar": "كم عدد حروف الإخفاء الحقيقي؟",
+      "options": [
+        "10",
+        "12",
+        "15",
+        "17"
+      ],
+      "optionsAr": [
+        "١٠",
+        "١٢",
+        "١٥",
+        "١٧"
+      ],
+      "answer": 2,
+      "explanation": "There are 15 letters of Ikhfa Haqiqi.",
+      "explanationAr": "حروف الإخفاء الحقيقي خمسة عشر حرفاً."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "Which angel brought the Qur'an to Prophet Muhammad (peace be upon him)?",
+      "ar": "مَن المَلَكُ الذي نزل بالقرآن على النبي محمد ﷺ؟",
+      "options": [
+        "Mika'il",
+        "Jibril",
+        "Israfil",
+        "Malik"
+      ],
+      "optionsAr": [
+        "ميكائيل",
+        "جبريل",
+        "إسرافيل",
+        "مالك"
+      ],
+      "answer": 1,
+      "explanation": "Angel Jibril conveyed the revelation of the Qur'an to Prophet Muhammad (peace be upon him).",
+      "explanationAr": "كان جبريل عليه السلام ينزل بالوحي من القرآن على النبي محمد ﷺ."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "In which month did the revelation of the Qur'an begin?",
+      "ar": "في أي شهر بدأ نزول القرآن الكريم؟",
+      "options": [
+        "Muharram",
+        "Rajab",
+        "Ramadan",
+        "Shawwal"
+      ],
+      "optionsAr": [
+        "محرّم",
+        "رجب",
+        "رمضان",
+        "شوّال"
+      ],
+      "answer": 2,
+      "explanation": "The Qur'an began to be revealed in Ramadan, as stated in Surah Al-Baqarah, verse 185.",
+      "explanationAr": "بدأ نزول القرآن الكريم في شهر رمضان، كما ورد في سورة البقرة، الآية ١٨٥."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "Which Surah is recited in every unit of the obligatory prayer?",
+      "ar": "أي سورة تُقرأ في كل ركعة من الصلاة المفروضة؟",
+      "options": [
+        "Al-Ikhlas",
+        "Al-Falaq",
+        "Al-Fatihah",
+        "An-Nas"
+      ],
+      "optionsAr": [
+        "الإخلاص",
+        "الفلق",
+        "الفاتحة",
+        "الناس"
+      ],
+      "answer": 2,
+      "explanation": "Surah Al-Fatihah is recited in every rak'ah of the prayer.",
+      "explanationAr": "تُقرأ سورة الفاتحة في كل ركعة من الصلاة."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "What is the longest Surah in the Qur'an?",
+      "ar": "ما أطول سورة في القرآن الكريم؟",
+      "options": [
+        "Al-Imran",
+        "Al-Baqarah",
+        "An-Nisa",
+        "Al-Ma'idah"
+      ],
+      "optionsAr": [
+        "آل عمران",
+        "البقرة",
+        "النساء",
+        "المائدة"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-Baqarah is the longest Surah in the Qur'an.",
+      "explanationAr": "سورة البقرة هي أطول سورة في القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "How many Juz are there in the commonly used division of the Qur'an?",
+      "ar": "إلى كم جزءًا يُقسَّم القرآن الكريم في التقسيم المشهور؟",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "40"
+      ],
+      "optionsAr": [
+        "٢٠",
+        "٢٥",
+        "٣٠",
+        "٤٠"
+      ],
+      "answer": 2,
+      "explanation": "The Qur'an is commonly divided into 30 Juz to make recitation and study easier.",
+      "explanationAr": "يُقسَّم القرآن الكريم في التقسيم المشهور إلى ثلاثين جزءًا تيسيرًا للتلاوة والدراسة."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "Which Surah is named after the cow?",
+      "ar": "ما السورة التي سُمّيت باسم البقرة؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-An'am",
+        "An-Nahl",
+        "Al-Fil"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "الأنعام",
+        "النحل",
+        "الفيل"
+      ],
+      "answer": 0,
+      "explanation": "Al-Baqarah means 'The Cow' and is the second Surah of the Qur'an.",
+      "explanationAr": "البقرة هي السورة الثانية في القرآن الكريم، ومعنى اسمها الحيوان المعروف."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "Which Surah opens with the words 'Inna a'taynaka al-Kawthar'?",
+      "ar": "ما السورة التي تبدأ بقوله تعالى: ﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾؟",
+      "options": [
+        "Al-Asr",
+        "Al-Kawthar",
+        "An-Nasr",
+        "Al-Ikhlas"
+      ],
+      "optionsAr": [
+        "العصر",
+        "الكوثر",
+        "النصر",
+        "الإخلاص"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-Kawthar opens with this statement in verse 1.",
+      "explanationAr": "تبدأ سورة الكوثر بهذه الآية الكريمة في الآية الأولى."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "Which Surah comes at the end of the Qur'an?",
+      "ar": "ما السورة التي تأتي في آخر المصحف؟",
+      "options": [
+        "Al-Falaq",
+        "Al-Ikhlas",
+        "Al-Fatihah",
+        "An-Nas"
+      ],
+      "optionsAr": [
+        "الفلق",
+        "الإخلاص",
+        "الفاتحة",
+        "الناس"
+      ],
+      "answer": 3,
+      "explanation": "Surah An-Nas is the 114th and final Surah in the Qur'an.",
+      "explanationAr": "سورة الناس هي السورة الرابعة عشرة بعد المائة، وهي آخر سور القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "beginner",
+      "en": "In which language was the Qur'an revealed?",
+      "ar": "بأي لغة نزل القرآن الكريم؟",
+      "options": [
+        "Persian",
+        "Hebrew",
+        "Arabic",
+        "Greek"
+      ],
+      "optionsAr": [
+        "الفارسية",
+        "العبرية",
+        "العربية",
+        "اليونانية"
+      ],
+      "answer": 2,
+      "explanation": "The Qur'an was revealed in clear Arabic, as stated in the Qur'an itself.",
+      "explanationAr": "نزل القرآن الكريم بلسان عربي مبين، كما جاء في القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the verse known as Ayat al-Kursi?",
+      "ar": "في أي سورة تقع آية الكرسي؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-Imran",
+        "An-Nisa",
+        "Al-Ma'idah"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "آل عمران",
+        "النساء",
+        "المائدة"
+      ],
+      "answer": 0,
+      "explanation": "Ayat al-Kursi is verse 255 of Surah Al-Baqarah.",
+      "explanationAr": "آية الكرسي هي الآية الخامسة والخمسون بعد المائتين من سورة البقرة."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "What is the number of Ayat al-Kursi?",
+      "ar": "ما رقم آية الكرسي في سورة البقرة؟",
+      "options": [
+        "255",
+        "256",
+        "257",
+        "258"
+      ],
+      "optionsAr": [
+        "٢٥٥",
+        "٢٥٦",
+        "٢٥٧",
+        "٢٥٨"
+      ],
+      "answer": 0,
+      "explanation": "Ayat al-Kursi is found in Surah Al-Baqarah, verse 255.",
+      "explanationAr": "تقع آية الكرسي في سورة البقرة، الآية ٢٥٥."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah opens with the words 'Alhamdu lillahi alladhi khalaqa as-samawati wal-ard'?",
+      "ar": "ما السورة التي تبدأ بقوله تعالى: ﴿الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ﴾؟",
+      "options": [
+        "Al-Fatihah",
+        "Al-An'am",
+        "Al-Kahf",
+        "Saba"
+      ],
+      "optionsAr": [
+        "الفاتحة",
+        "الأنعام",
+        "الكهف",
+        "سبأ"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-An'am opens with these words in verse 1. The phrase 'Alhamdu lillahi Rabbil-'alamin' occurs in Surah Al-Fatihah, verse 2.",
+      "explanationAr": "تبدأ سورة الأنعام بهذه العبارة في الآية الأولى، أما قوله تعالى: ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾ ففي سورة الفاتحة، الآية الثانية."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah is named after a prophet and contains the story of Yusuf?",
+      "ar": "ما السورة التي سُمّيت باسم نبي وتتناول قصته؟",
+      "options": [
+        "Surah Ibrahim",
+        "Surah Yusuf",
+        "Surah Yunus",
+        "Surah Hud"
+      ],
+      "optionsAr": [
+        "سورة إبراهيم",
+        "سورة يوسف",
+        "سورة يونس",
+        "سورة هود"
+      ],
+      "answer": 1,
+      "explanation": "Surah Yusuf recounts the story of Prophet Yusuf in detail.",
+      "explanationAr": "تتناول سورة يوسف قصة نبي الله يوسف عليه السلام بالتفصيل."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah is named after the family of Imran?",
+      "ar": "ما السورة التي سُمّيت باسم آل عمران؟",
+      "options": [
+        "An-Nisa",
+        "Al-Imran",
+        "Al-Ma'idah",
+        "Al-Anfal"
+      ],
+      "optionsAr": [
+        "النساء",
+        "آل عمران",
+        "المائدة",
+        "الأنفال"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-Imran is the third Surah of the Qur'an.",
+      "explanationAr": "سورة آل عمران هي السورة الثالثة في القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the account of the People of the Cave?",
+      "ar": "في أي سورة وردت قصة أصحاب الكهف؟",
+      "options": [
+        "Maryam",
+        "Ta-Ha",
+        "Al-Kahf",
+        "Al-Qasas"
+      ],
+      "optionsAr": [
+        "مريم",
+        "طه",
+        "الكهف",
+        "القصص"
+      ],
+      "answer": 2,
+      "explanation": "The account of the People of the Cave appears in Surah Al-Kahf.",
+      "explanationAr": "وردت قصة أصحاب الكهف في سورة الكهف."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah describes the Qur'an as a reminder for all the worlds?",
+      "ar": "في أي سورة وُصِفَ القرآن بأنه ذكرٌ للعالمين؟",
+      "options": [
+        "At-Takwir",
+        "Al-Qalam",
+        "Al-An'am",
+        "Al-Hijr"
+      ],
+      "optionsAr": [
+        "التكوير",
+        "القلم",
+        "الأنعام",
+        "الحجر"
+      ],
+      "answer": 0,
+      "explanation": "At-Takwir 81:27 describes the Qur'an as a reminder for all the worlds.",
+      "explanationAr": "تصف سورة التكوير، الآية ٢٧، القرآن بأنه ذكر للعالمين."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah mentions the command to fast in Ramadan?",
+      "ar": "في أي سورة ورد الأمر بصيام شهر رمضان؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-Imran",
+        "At-Tawbah",
+        "Al-Mujadilah"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "آل عمران",
+        "التوبة",
+        "المجادلة"
+      ],
+      "answer": 0,
+      "explanation": "The obligation of fasting is explained in Surah Al-Baqarah, including verses 183–185.",
+      "explanationAr": "ورد بيان فرض الصيام في سورة البقرة، ومنها الآيات ١٨٣ إلى ١٨٥."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah opens with the command 'Read'?",
+      "ar": "ما السورة التي تبدأ بالأمر بالقراءة؟",
+      "options": [
+        "Al-Qadr",
+        "Al-Alaq",
+        "Al-Bayyinah",
+        "Al-Muzzammil"
+      ],
+      "optionsAr": [
+        "القدر",
+        "العلق",
+        "البينة",
+        "المزمل"
+      ],
+      "answer": 1,
+      "explanation": "The opening verses of Surah Al-Alaq begin with the command 'Iqra' (Read).",
+      "explanationAr": "تبدأ الآيات الأولى من سورة العلق بقوله تعالى: ﴿اقْرَأْ﴾."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the verse 'Indeed, with hardship comes ease'?",
+      "ar": "في أي سورة ورد قوله تعالى: ﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾؟",
+      "options": [
+        "Ad-Duha",
+        "Ash-Sharh",
+        "At-Tin",
+        "Al-Asr"
+      ],
+      "optionsAr": [
+        "الضحى",
+        "الشرح",
+        "التين",
+        "العصر"
+      ],
+      "answer": 1,
+      "explanation": "The statement appears in Surah Ash-Sharh, verses 5 and 6.",
+      "explanationAr": "ورد هذا المعنى في سورة الشرح، الآيتين الخامسة والسادسة."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah is named after iron?",
+      "ar": "ما السورة التي سُمّيت باسم الحديد؟",
+      "options": [
+        "Al-Hadid",
+        "Al-Hajj",
+        "Al-Hashr",
+        "Al-Humazah"
+      ],
+      "optionsAr": [
+        "الحديد",
+        "الحج",
+        "الحشر",
+        "الهمزة"
+      ],
+      "answer": 0,
+      "explanation": "Surah Al-Hadid is the 57th Surah of the Qur'an.",
+      "explanationAr": "سورة الحديد هي السورة السابعة والخمسون في القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the story of the people of the elephant?",
+      "ar": "في أي سورة وردت قصة أصحاب الفيل؟",
+      "options": [
+        "Al-Quraysh",
+        "Al-Fil",
+        "Al-Ma'un",
+        "Al-Kawthar"
+      ],
+      "optionsAr": [
+        "قريش",
+        "الفيل",
+        "الماعون",
+        "الكوثر"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-Fil describes the people of the elephant and Allah's protection of the Ka'bah.",
+      "explanationAr": "تذكر سورة الفيل أصحاب الفيل وكيف حمى الله بيته الحرام."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the account of Luqman advising his son?",
+      "ar": "في أي سورة وردت وصايا لقمان لابنه؟",
+      "options": [
+        "Luqman",
+        "As-Sajdah",
+        "Al-Ahzab",
+        "Fatir"
+      ],
+      "optionsAr": [
+        "لقمان",
+        "السجدة",
+        "الأحزاب",
+        "فاطر"
+      ],
+      "answer": 0,
+      "explanation": "Surah Luqman includes his advice to his son about faith, prayer and good conduct.",
+      "explanationAr": "تتضمن سورة لقمان وصايا لقمان لابنه في الإيمان والصلاة وحسن الخلق."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah is named after the bee?",
+      "ar": "ما السورة التي سُمّيت باسم النحل؟",
+      "options": [
+        "An-Naml",
+        "An-Nahl",
+        "Al-Ankabut",
+        "Al-An'am"
+      ],
+      "optionsAr": [
+        "النمل",
+        "النحل",
+        "العنكبوت",
+        "الأنعام"
+      ],
+      "answer": 1,
+      "explanation": "Surah An-Nahl is the 16th Surah of the Qur'an.",
+      "explanationAr": "سورة النحل هي السورة السادسة عشرة في القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah begins with the disconnected letters 'Alif Lam Mim'?",
+      "ar": "أي سورة تبدأ بالحروف المقطعة ﴿الم﴾؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-Fil",
+        "Al-Kawthar",
+        "Al-Masad"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "الفيل",
+        "الكوثر",
+        "المسد"
+      ],
+      "answer": 0,
+      "explanation": "Surah Al-Baqarah begins with the letters Alif Lam Mim.",
+      "explanationAr": "تبدأ سورة البقرة بالحروف المقطعة: ﴿الم﴾."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the verse describing Allah as the Light of the heavens and the earth?",
+      "ar": "في أي سورة ورد قوله تعالى: ﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾؟",
+      "options": [
+        "An-Nur",
+        "Al-Ahzab",
+        "Al-Furqan",
+        "Al-Hadid"
+      ],
+      "optionsAr": [
+        "النور",
+        "الأحزاب",
+        "الفرقان",
+        "الحديد"
+      ],
+      "answer": 0,
+      "explanation": "The verse is found in Surah An-Nur, verse 35.",
+      "explanationAr": "وردت هذه الآية في سورة النور، الآية ٣٥."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the account of the migration of the Prophet and his companion in the cave?",
+      "ar": "في أي سورة ورد ذكر وجود النبي ﷺ وصاحبه في الغار أثناء الهجرة؟",
+      "options": [
+        "Al-Kahf",
+        "At-Tawbah",
+        "Al-Fath",
+        "Al-Hashr"
+      ],
+      "optionsAr": [
+        "الكهف",
+        "التوبة",
+        "الفتح",
+        "الحشر"
+      ],
+      "answer": 1,
+      "explanation": "Surah At-Tawbah, verse 40, mentions the Prophet and his companion in the cave.",
+      "explanationAr": "ورد ذكر النبي ﷺ وصاحبه في الغار في سورة التوبة، الآية ٤٠."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah is named after the consultation of believers?",
+      "ar": "ما السورة التي سُمّيت بالشورى؟",
+      "options": [
+        "Al-Mumtahanah",
+        "Ash-Shura",
+        "Al-Munafiqun",
+        "Al-Jumu'ah"
+      ],
+      "optionsAr": [
+        "الممتحنة",
+        "الشورى",
+        "المنافقون",
+        "الجمعة"
+      ],
+      "answer": 1,
+      "explanation": "Surah Ash-Shura is the 42nd Surah of the Qur'an.",
+      "explanationAr": "سورة الشورى هي السورة الثانية والأربعون في القرآن الكريم."
+    },
+    {
+      "subject": "quran",
+      "level": "intermediate",
+      "en": "Which Surah contains the command to seek refuge in the Lord of daybreak?",
+      "ar": "ما السورة التي تتضمن الأمر بالاستعاذة برب الفلق؟",
+      "options": [
+        "An-Nas",
+        "Al-Falaq",
+        "Al-Ikhlas",
+        "Al-Kafirun"
+      ],
+      "optionsAr": [
+        "الناس",
+        "الفلق",
+        "الإخلاص",
+        "الكافرون"
+      ],
+      "answer": 1,
+      "explanation": "Surah Al-Falaq begins with the command to seek refuge in the Lord of daybreak.",
+      "explanationAr": "تبدأ سورة الفلق بالأمر بالاستعاذة برب الفلق."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the account of Prophet Musa meeting Al-Khidr?",
+      "ar": "في أي سورة وردت قصة لقاء موسى بالخضر عليهما السلام؟",
+      "options": [
+        "Al-Kahf",
+        "Taha",
+        "Al-Qasas",
+        "Al-Isra"
+      ],
+      "optionsAr": [
+        "الكهف",
+        "طه",
+        "القصص",
+        "الإسراء"
+      ],
+      "answer": 0,
+      "explanation": "The account appears in Al-Kahf, verses 60–82.",
+      "explanationAr": "وردت القصة في سورة الكهف، الآيات ٦٠ إلى ٨٢."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the account of the Queen of Sheba and Prophet Sulayman?",
+      "ar": "في أي سورة وردت قصة ملكة سبأ مع سليمان عليه السلام؟",
+      "options": [
+        "An-Naml",
+        "Saba",
+        "Al-Qasas",
+        "Al-Anbiya"
+      ],
+      "optionsAr": [
+        "النمل",
+        "سبأ",
+        "القصص",
+        "الأنبياء"
+      ],
+      "answer": 0,
+      "explanation": "Their account appears in Surah An-Naml.",
+      "explanationAr": "وردت قصتهما في سورة النمل."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah commands believers to verify reports brought by an unreliable person?",
+      "ar": "في أي سورة ورد الأمر بالتثبت من خبر الفاسق؟",
+      "options": [
+        "Al-Hujurat",
+        "Al-Munafiqun",
+        "Al-Hashr",
+        "Al-Mumtahanah"
+      ],
+      "optionsAr": [
+        "الحجرات",
+        "المنافقون",
+        "الحشر",
+        "الممتحنة"
+      ],
+      "answer": 0,
+      "explanation": "Al-Hujurat 49:6 commands believers to verify such reports.",
+      "explanationAr": "أمرت الآية السادسة من سورة الحجرات بالتثبت من هذه الأخبار."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the account of the slander against Aishah (may Allah be pleased with her)?",
+      "ar": "في أي سورة وردت آيات حادثة الإفك؟",
+      "options": [
+        "Al-Ahzab",
+        "An-Nur",
+        "At-Tahrim",
+        "Al-Mujadilah"
+      ],
+      "optionsAr": [
+        "الأحزاب",
+        "النور",
+        "التحريم",
+        "المجادلة"
+      ],
+      "answer": 1,
+      "explanation": "The verses concerning the incident appear in An-Nur, beginning at verse 11.",
+      "explanationAr": "وردت آيات حادثة الإفك في سورة النور، ابتداءً من الآية ١١."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the command to write down deferred debts?",
+      "ar": "في أي سورة ورد الأمر بكتابة الدَّين المؤجل؟",
+      "options": [
+        "Al-Baqarah",
+        "An-Nisa",
+        "Al-Ma'idah",
+        "At-Tawbah"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "النساء",
+        "المائدة",
+        "التوبة"
+      ],
+      "answer": 0,
+      "explanation": "Al-Baqarah 2:282 gives instructions about documenting deferred debts.",
+      "explanationAr": "تضمنت الآية ٢٨٢ من سورة البقرة أحكام توثيق الديون المؤجلة."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah describes the purpose of creating jinn and humans as worshipping Allah?",
+      "ar": "في أي سورة ورد أن الغاية من خلق الجن والإنس هي العبادة؟",
+      "options": [
+        "Adh-Dhariyat",
+        "Al-Mulk",
+        "Ar-Rahman",
+        "Al-Jinn"
+      ],
+      "optionsAr": [
+        "الذاريات",
+        "الملك",
+        "الرحمن",
+        "الجن"
+      ],
+      "answer": 0,
+      "explanation": "Adh-Dhariyat 51:56 states that jinn and humans were created to worship Allah.",
+      "explanationAr": "ذكرت الآية ٥٦ من سورة الذاريات أن الجن والإنس خُلقوا لعبادة الله."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the verse stating that Allah does not burden a soul beyond its capacity?",
+      "ar": "في أي سورة ورد قوله تعالى: ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-An'am",
+        "At-Tawbah",
+        "Al-Mulk"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "الأنعام",
+        "التوبة",
+        "الملك"
+      ],
+      "answer": 0,
+      "explanation": "This statement appears in Al-Baqarah 2:286.",
+      "explanationAr": "ورد هذا القول في سورة البقرة، الآية ٢٨٦."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the command to lower the gaze and guard chastity for believing men and women?",
+      "ar": "أي سورة اشتملت على الأمر بغض البصر وحفظ الفروج للمؤمنين والمؤمنات؟",
+      "options": [
+        "An-Nur",
+        "Al-Ahzab",
+        "Al-Mumtahanah",
+        "Al-Fath"
+      ],
+      "optionsAr": [
+        "النور",
+        "الأحزاب",
+        "الممتحنة",
+        "الفتح"
+      ],
+      "answer": 0,
+      "explanation": "An-Nur 24:30–31 gives these instructions.",
+      "explanationAr": "ورد هذا الأمر في سورة النور، الآيتين ٣٠ و٣١."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the account of the people whose garden was destroyed after they planned to withhold its harvest?",
+      "ar": "في أي سورة وردت قصة أصحاب الجنة الذين عزموا على منع المساكين من ثمارها؟",
+      "options": [
+        "Al-Qalam",
+        "Al-Waqi'ah",
+        "Al-Hadid",
+        "Al-Insan"
+      ],
+      "optionsAr": [
+        "القلم",
+        "الواقعة",
+        "الحديد",
+        "الإنسان"
+      ],
+      "answer": 0,
+      "explanation": "The account appears in Al-Qalam, verses 17–33.",
+      "explanationAr": "وردت القصة في سورة القلم، الآيات ١٧ إلى ٣٣."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the command to stand firmly for justice, even against oneself or relatives?",
+      "ar": "في أي سورة ورد الأمر بالقيام بالقسط ولو على النفس أو الوالدين والأقربين؟",
+      "options": [
+        "An-Nisa",
+        "Al-Ma'idah",
+        "Al-An'am",
+        "Ash-Shura"
+      ],
+      "optionsAr": [
+        "النساء",
+        "المائدة",
+        "الأنعام",
+        "الشورى"
+      ],
+      "answer": 0,
+      "explanation": "An-Nisa 4:135 commands believers to uphold justice in this way.",
+      "explanationAr": "أمرت الآية ١٣٥ من سورة النساء بالعدل ولو على النفس أو الوالدين والأقربين."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the verse describing stages of human creation in the womb?",
+      "ar": "أي سورة ورد فيها ذكر أطوار خلق الإنسان؟",
+      "options": [
+        "Al-Mu'minun",
+        "Al-Qasas",
+        "Ya-Sin",
+        "Al-Furqan"
+      ],
+      "optionsAr": [
+        "المؤمنون",
+        "القصص",
+        "يس",
+        "الفرقان"
+      ],
+      "answer": 0,
+      "explanation": "Al-Mu'minun 23:12–14 describes stages of human creation.",
+      "explanationAr": "وصفت الآيات ١٢ إلى ١٤ من سورة المؤمنون أطوار خلق الإنسان."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the instruction for a group to gain understanding of religion and warn their people?",
+      "ar": "في أي سورة ورد الحث على تفقه طائفة من المؤمنين في الدين وإنذار قومهم؟",
+      "options": [
+        "At-Tawbah",
+        "Al-Anfal",
+        "Al-Hujurat",
+        "Al-Jumu'ah"
+      ],
+      "optionsAr": [
+        "التوبة",
+        "الأنفال",
+        "الحجرات",
+        "الجمعة"
+      ],
+      "answer": 0,
+      "explanation": "At-Tawbah 9:122 describes this responsibility.",
+      "explanationAr": "توضح الآية ١٢٢ من سورة التوبة هذه المسؤولية."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the verse permitting prohibited food in a case of necessity?",
+      "ar": "في أي سورة ورد حكم المضطر الذي لا يجد غير المحرم؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-Kawthar",
+        "Al-Fil",
+        "Al-Masad"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "الكوثر",
+        "الفيل",
+        "المسد"
+      ],
+      "answer": 0,
+      "explanation": "Al-Baqarah 2:173 gives an allowance in cases of necessity.",
+      "explanationAr": "بيّنت الآية ١٧٣ من سورة البقرة رخصة المضطر."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah mentions the covenant taken from the prophets?",
+      "ar": "في أي سورة ورد ذكر الميثاق الذي أخذه الله على النبيين؟",
+      "options": [
+        "Al-Ahzab",
+        "Al-Baqarah",
+        "Al-Ma'idah",
+        "Al-An'am"
+      ],
+      "optionsAr": [
+        "الأحزاب",
+        "البقرة",
+        "المائدة",
+        "الأنعام"
+      ],
+      "answer": 0,
+      "explanation": "Al-Ahzab 33:7 mentions this covenant.",
+      "explanationAr": "ذكرت الآية السابعة من سورة الأحزاب هذا الميثاق."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the detailed inheritance shares in verses 11, 12 and 176?",
+      "ar": "أي سورة وردت فيها أنصبة الميراث المفصلة في الآيات ١١ و١٢ و١٧٦؟",
+      "options": [
+        "Al-Baqarah",
+        "An-Nisa",
+        "Al-Ma'idah",
+        "Al-Anfal"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "النساء",
+        "المائدة",
+        "الأنفال"
+      ],
+      "answer": 1,
+      "explanation": "These inheritance rulings appear in Surah An-Nisa.",
+      "explanationAr": "وردت أحكام الميراث هذه في سورة النساء."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the prohibition of usury and the command to give up what remains of it?",
+      "ar": "في أي سورة ورد النهي عن الربا والأمر بترك ما بقي منه؟",
+      "options": [
+        "Al-Baqarah",
+        "Al-Imran",
+        "An-Nisa",
+        "Ar-Rum"
+      ],
+      "optionsAr": [
+        "البقرة",
+        "آل عمران",
+        "النساء",
+        "الروم"
+      ],
+      "answer": 0,
+      "explanation": "Al-Baqarah 2:278–279 commands believers to give up outstanding usury.",
+      "explanationAr": "أمرت الآيتان ٢٧٨ و٢٧٩ من سورة البقرة بترك ما بقي من الربا."
+    },
+    {
+      "subject": "quran",
+      "level": "advanced",
+      "en": "Which Surah contains the statement that believers should respond to Allah and the Messenger when called to that which gives them life?",
+      "ar": "في أي سورة ورد الأمر بالاستجابة لله وللرسول إذا دعيا المؤمنين لما يحييهم؟",
+      "options": [
+        "Al-Anfal",
+        "Al-Imran",
+        "Al-Fath",
+        "Al-Hashr"
+      ],
+      "optionsAr": [
+        "الأنفال",
+        "آل عمران",
+        "الفتح",
+        "الحشر"
+      ],
+      "answer": 0,
+      "explanation": "This instruction appears in Al-Anfal 8:24.",
+      "explanationAr": "ورد هذا الأمر في سورة الأنفال، الآية ٢٤."
+    }
+  ]
+}

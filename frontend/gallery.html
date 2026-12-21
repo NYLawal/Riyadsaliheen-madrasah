@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -21,9 +21,14 @@
       type="text/css"
       media="screen"
     />
-    <link href="./css/homepage-refresh.css" rel="stylesheet" type="text/css" media="screen"/>
+    <link
+      href="./css/homepage-refresh.css"
+      rel="stylesheet"
+      type="text/css"
+      media="screen"
+    />
   </head>
-  <body>
+  <body class="gallery-page">
     <main>
       <!-- navigation bar begins-->
       <nav
@@ -63,11 +68,7 @@
                 <a class="nav-link" href="../index.html">Home</a>
               </li>
               <li class="nav-item">
-                <a
-                  class="nav-link"
-                  aria-current="page"
-                  href="about.html"
-                >
+                <a class="nav-link" aria-current="page" href="about.html">
                   About Us
                 </a>
               </li>
@@ -122,7 +123,9 @@
                     >
                   </li>
                   <li>
-                    <a class="dropdown-item current" href="gallery.html">Gallery</a>
+                    <a class="dropdown-item current" href="gallery.html"
+                      >Gallery</a
+                    >
                   </li>
                   <li>
                     <a class="dropdown-item" href="donate.html">Donate</a>
@@ -151,268 +154,306 @@
         </div>
       </nav>
       <!-- navigation bar ends-->
-      <div
-        class="text-secondary px-4 py-5 mt-4 text-center page-header"
-        id="header-wrapper"
-      >
-        <h1 class="display-5 fw-bold text-white">Gallery</h1>
+
+      <div class="text-center page-header" id="header-wrapper">
+        <div class="container">
+          <span class="gallery-hero-label">OUR SCHOOL • OUR STORY</span>
+          <h1>Moments at Riyad Saliheen</h1>
+          <p>
+            A glimpse into the daily learning, growth, and vibrant spirit of our
+            students and staff.
+          </p>
+        </div>
       </div>
+
       <!-- Gallery -->
       <section class="bg-light py-3 py-md-5">
         <div class="container">
-          <div class="row justify-content-md-center">
-            <div class="col-12 col-md-10 col-lg-8 col-xl-7 col-xxl-6">
-              <!-- <h2 class="mb-4 display-5 text-center">Our Projects</h2> -->
-              <p class="text-secondary mb-3 text-center lead fs-4">
-                Take a tour around our school premises and activities
-              </p>
-              <hr class="w-50 mx-auto mb-4 mb-xl-9 border-dark-subtle" />
+          <div class="gallery-intro">
+            <span class="section-eyebrow">CAPTURED MOMENTS</span>
+            <h2>A Glimpse of School Life</h2>
+            <p>
+              From classroom activities and Arabic presentations to moments of
+              learning and togetherness, explore the experiences that make life
+              at Riyad Saliheen special.
+            </p>
+          </div>
+
+          <!-- FEATURED SCHOOL MOMENT -->
+          <div class="gallery-featured">
+            <div class="gallery-featured-image">
+              <img
+                src="../images/assembly-top-view.jpg"
+                alt="Students gathered during a school assembly at Riyad Saliheen"
+                loading="lazy"
+              />
+              <div class="gallery-featured-overlay">
+                <span>OUR SCHOOL • OUR COMMUNITY</span>
+                <h3>Growing Together in Knowledge</h3>
+                <p>
+                  Building character, nurturing faith and creating meaningful
+                  learning experiences.
+                </p>
+              </div>
             </div>
           </div>
+
           <div class="row justify-content-md-center mb-5">
-            <div class="col-12 col-md-6" style="text-align: center">
-              <button class="gallery-view" id="videos-view">Videos</button>
-              <button class="gallery-view" id="images-view">Images</button>
-            </div>
-          </div>
-        </div>
-        <!-- //first video row -->
-        <div
-          class="container overflow-hidden gallery-videos"
-          id="gallery-videos1"
-        >
-          <div class="row" style="text-align: center">
-            <div class="col-12 col-md-4 mb-3">
-              <div>
-                <iframe
-                  width="320"
-                  height="240"
-                  class="video"
-                  src="https://www.youtube.com/embed/IsvCpIcnXi0?si=wF9MBsy1PPqQ2IEL"
-                >
-                </iframe>
-                <figcaption>
-                  <h6 class="green-text bsb-hover-fadeInLeft">
-                    Arabic presentation by Faisol Okoro
-                  </h6>
-                </figcaption>
-              </div>
-            </div>
-            <div class="col-12 col-md-4 mb-3">
-              <div>
-                <iframe
-                  width="320"
-                  height="240"
-                  class="video"
-                  src="https://www.youtube.com/embed/_YheomwxD-0?si=VPXP15JMbo5e6MeV"
-                >
-                </iframe>
-                <figcaption>
-                  <h6 class="green-text bsb-hover-fadeInLeft">
-                    Arabic presentation by Sulaimon Ajisafe
-                  </h6>
-                </figcaption>
-              </div>
-            </div>
-            <div class="col-12 col-md-4 mb-3">
-              <div>
-                <iframe
-                  width="320"
-                  height="240"
-                  class="video"
-                  src="https://www.youtube.com/embed/FtmA6-jcwlw?si=hYlJ12--ojacrsVs"
-                >
-                </iframe>
-                <figcaption>
-                  <h6 class="green-text bsb-hover-fadeInLeft">
-                    Arabic presentation by Fawaz AbdulKareem
-                  </h6>
-                </figcaption>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- // second video row -->
-        <div
-          class="container overflow-hidden mt-3 gallery-videos"
-          id="gallery-videos2"
-        >
-          <div class="row" style="text-align: center">
-            <div class="col-12 col-md-4 mb-3">
-              <div>
-                <iframe
-                  width="320"
-                  height="240"
-                  class="video"
-                  src="https://www.youtube.com/embed/CkK7A8xXpKw?si=hDAoZYjr0NMYvV-y"
-                >
-                </iframe>
-                <figcaption>
-                  <h6 class="green-text bsb-hover-fadeInLeft">
-                    Arabic presentation by Faatimah Abdul-lateef
-                  </h6>
-                </figcaption>
-              </div>
-            </div>
-            <div class="col-12 col-md-4 mb-3">
-              <div>
-                <iframe
-                  width="320"
-                  height="240"
-                  class="video"
-                  src="https://www.youtube.com/embed/A0u0NFQDPT4?si=08hbM4CNIopBXuQY"
-                >
-                </iframe>
-                <figcaption>
-                  <h6 class="green-text bsb-hover-fadeInLeft">
-                    Arabic presentation by Abdullah Abdulhakeem
-                  </h6>
-                </figcaption>
-              </div>
-            </div>
-            <div class="col-12 col-md-4 mb-3">
-              <div>
-                <iframe
-                  width="320"
-                  height="240"
-                  class="video"
-                  src="https://www.youtube.com/embed/oVSYerlI06s?si=WTqu5Iz0uXAKkGNP"
-                >
-                </iframe>
-                <figcaption>
-                  <h6 class="green-text bsb-hover-fadeInLeft">
-                    Motivational speech by ustadh Kewulabi
-                  </h6>
-                </figcaption>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="container overflow-hidden gallery-images"
-          id="gallery-images"
-        >
-          <div class="row gy-2 g-md-2 g-xl-3 bsb-project-2-grid">
-            <div class="col-12 col-md-4 bsb-project-2-item">
-              <figure
-                class="rounded rounded-3 overflow-hidden bsb-overlay-hover m-0"
+            <div class="col-12 col-md-6">
+              <div
+                class="gallery-view-controls"
+                role="group"
+                aria-label="Choose gallery view"
               >
-                <a href="#!">
-                  <img
-                    class="img-fluid bsb-scale-up bsb-hover-scale"
+                <button
+                  type="button"
+                  class="gallery-view active"
+                  id="videos-view"
+                  aria-pressed="true"
+                  aria-controls="gallery-videos1 gallery-videos2"
+                >
+                  Videos
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-view"
+                  id="images-view"
+                  aria-pressed="false"
+                  aria-controls="gallery-images"
+                >
+                  Photos
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO GALLERY -->
+        <div class="container gallery-videos" id="gallery-videos1">
+          <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-video-card mb-0">
+                <div class="gallery-video-frame">
+                  <iframe
+                    src="https://www.youtube.com/embed/IsvCpIcnXi0"
+                    title="Arabic presentation by Faisol Okoro"
                     loading="lazy"
-                    src="../images/assembly-back-view.jpg"
-                    alt=""
-                  />
-                </a>
+                    allowfullscreen
+                  ></iframe>
+                </div>
                 <figcaption>
-                  <h5 class="green-text bsb-hover-fadeInLeft mt-2">
-                    Students on assembly
-                  </h5>
+                  <h6>Arabic presentation by Faisol Okoro</h6>
                 </figcaption>
               </figure>
             </div>
-            <div class="col-12 col-md-4 bsb-project-2-item">
-              <figure class="rounded overflow-hidden bsb-overlay-hover m-0">
-                <a href="#!">
-                  <img
-                    class="img-fluid bsb-scale bsb-hover-scale-up"
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-video-card mb-0">
+                <div class="gallery-video-frame">
+                  <iframe
+                    src="https://www.youtube.com/embed/_YheomwxD-0"
+                    title="Arabic presentation by Sulaimon Ajisafe"
                     loading="lazy"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <figcaption>
+                  <h6>Arabic presentation by Sulaimon Ajisafe</h6>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-video-card mb-0">
+                <div class="gallery-video-frame">
+                  <iframe
+                    src="https://www.youtube.com/embed/FtmA6-jcwlw"
+                    title="Arabic presentation by Fawaz AbdulKareem"
+                    loading="lazy"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <figcaption>
+                  <h6>Arabic presentation by Fawaz AbdulKareem</h6>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="container gallery-videos" id="gallery-videos2">
+          <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-video-card mb-0">
+                <div class="gallery-video-frame">
+                  <iframe
+                    src="https://www.youtube.com/embed/CkK7A8xXpKw"
+                    title="Arabic presentation by Faatimah Abdul-lateef"
+                    loading="lazy"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <figcaption>
+                  <h6>Arabic presentation by Faatimah Abdul-lateef</h6>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-video-card mb-0">
+                <div class="gallery-video-frame">
+                  <iframe
+                    src="https://www.youtube.com/embed/A0u0NFQDPT4"
+                    title="Arabic presentation by Abdullah Abdulhakeem"
+                    loading="lazy"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <figcaption>
+                  <h6>Arabic presentation by Abdullah Abdulhakeem</h6>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-video-card mb-0">
+                <div class="gallery-video-frame">
+                  <iframe
+                    src="https://www.youtube.com/embed/oVSYerlI06s"
+                    title="Motivational speech by Ustadh Kewulabi"
+                    loading="lazy"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <figcaption>
+                  <h6>Motivational speech by Ustadh Kewulabi</h6>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHOTO GALLERY -->
+        <div class="container gallery-images" id="gallery-images" hidden>
+          <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-photo-card mb-0">
+                <button
+                  type="button"
+                  class="gallery-photo-trigger"
+                  aria-label="Enlarge photo: Students on assembly"
+                >
+                  <img
+                    src="../images/assembly-back-view.jpg"
+                    alt="Students gathered during school assembly"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption>
+                  <h5>Students on Assembly</h5>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-photo-card mb-0">
+                <button
+                  type="button"
+                  class="gallery-photo-trigger"
+                  aria-label="Enlarge photo: School assembly from above"
+                >
+                  <img
                     src="../images/assembly-top-view.jpg"
-                    alt=""
+                    alt="An overhead view of the school assembly"
+                    loading="lazy"
                   />
-                </a>
+                </button>
                 <figcaption>
-                  <h5 class="green-text bsb-hover-fadeInLeft mt-2">
-                    Learning begins here daily
-                  </h5>
-                  <!-- <div class="text-white bsb-hover-fadeInDown">Nature</div> -->
+                  <h5>Learning Begins Here Daily</h5>
                 </figcaption>
               </figure>
             </div>
-            <div class="col-12 col-md-4 bsb-project-2-item">
-              <figure
-                class="rounded rounded-3 overflow-hidden bsb-overlay-hover m-0"
-              >
-                <a href="#!">
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-photo-card mb-0">
+                <button
+                  type="button"
+                  class="gallery-photo-trigger"
+                  aria-label="Enlarge photo: Active learning"
+                >
                   <img
-                    class="img-fluid bsb-scale-up bsb-hover-scale"
-                    loading="lazy"
                     src="../images/imgschl.jpg"
-                    alt=""
+                    alt="Students participating in school activities"
+                    loading="lazy"
                   />
-                </a>
+                </button>
                 <figcaption>
-                  <h5 class="green-text bsb-hover-fadeInLeft mt-2">
-                    Active learning takes place here
-                  </h5>
-                  <!-- <div class="text-white bsb-hover-fadeInRight">Adventure</div> -->
+                  <h5>Active Learning</h5>
                 </figcaption>
               </figure>
             </div>
-            <div class="col-12 col-md-4 bsb-project-2-item">
-              <figure
-                class="rounded rounded-3 overflow-hidden bsb-overlay-hover m-0"
-              >
-                <a href="#!">
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <figure class="gallery-photo-card mb-0">
+                <button
+                  type="button"
+                  class="gallery-photo-trigger"
+                  aria-label="Enlarge photo: School classrooms"
+                >
                   <img
-                    class="img-fluid bsb-scale bsb-hover-scale-up"
-                    loading="lazy"
                     src="../images/classes.jpg"
-                    alt=""
-                  />
-                </a>
-                <figcaption>
-                  <h5 class="green-text bsb-hover-fadeInLeft mt-2">
-                    A set of classes
-                  </h5>
-                  <!-- <div class="text-white bsb-hover-fadeInDown">Adventure</div> -->
-                </figcaption>
-              </figure>
-            </div>
-            <div class="col-12 col-md-4 bsb-project-2-item">
-              <figure
-                class="rounded rounded-3 overflow-hidden bsb-overlay-hover m-0"
-              >
-                <a href="#!">
-                  <img
-                    class="img-fluid bsb-scale bsb-hover-scale-up"
+                    alt="Classrooms at Riyad Saliheen"
                     loading="lazy"
-                    src="../images/assembly-back-view.jpg"
-                    alt=""
                   />
-                </a>
+                </button>
                 <figcaption>
-                  <h5 class="green-text bsb-hover-fadeInLeft mt-2">
-                    Students on Assembly
-                  </h5>
-                  <!-- <div class="text-white bsb-hover-fadeInDown">Photography</div> -->
+                  <h5>Our Learning Spaces</h5>
                 </figcaption>
               </figure>
             </div>
-            <div class="col-12 col-md-4 bsb-project-2-item">
-              <figure
-                class="rounded rounded-3 overflow-hidden bsb-overlay-hover m-0"
-              >
-                <a href="#!">
-                  <img
-                    class="img-fluid bsb-scale bsb-hover-scale-up"
-                    loading="lazy"
-                    src="../images/assembly-back-view.jpg"
-                    alt=""
-                  />
-                </a>
-                <figcaption>
-                  <h5 class="green-text bsb-hover-fadeInLeft mt-2">
-                    Students on Assembly
-                  </h5>
-                  <!-- <div class="text-white bsb-hover-fadeInDown">Photography</div> -->
-                </figcaption>
-              </figure>
-            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE LIGHTBOX -->
+        <div
+          class="gallery-lightbox"
+          id="galleryLightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged gallery image"
+          tabindex="-1"
+        >
+          <button
+            type="button"
+            class="gallery-lightbox-close"
+            id="galleryLightboxClose"
+            aria-label="Close enlarged image"
+          >
+            &times;
+          </button>
+          <img id="galleryLightboxImage" src="" alt="" />
+        </div>
+      </section>
+
+      <!-- VISIT RIYAD SALIHEN -->
+      <section class="gallery-visit-section">
+        <div class="container">
+          <div class="gallery-visit-content">
+            <span>COME AND EXPERIENCE IT</span>
+            <h2>Visit Riyad Saliheen</h2>
+            <p>
+              Discover our learning environment and see how we nurture
+              knowledge, character and faith.
+            </p>
+            <a href="contact.html" class="gallery-visit-button">
+              Get in Touch
+              <i class="fas fa-arrow-right"></i>
+            </a>
           </div>
         </div>
       </section>
+
       <!-- Footer  -->
       <footer class="footer">
         <section class="py-4 py-md-5 py-xl-8 border-top border-light">
@@ -563,11 +604,11 @@
               <div class="col-xs-12 col-md-5 order-0 order-md-1">
                 <ul class="nav justify-content-center justify-content-md-end">
                   <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
+                    <a class="nav-link social-unavailable" href="#!">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
+                        width="20"
+                        height="20"
                         fill="currentColor"
                         class="bi bi-facebook"
                         viewBox="0 0 16 16"
@@ -579,11 +620,14 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
+                    <a
+                      class="nav-link"
+                      href="https://www.youtube.com/@MadrasatuRiyaadiSaliheen"
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
+                        width="20"
+                        height="20"
                         fill="currentColor"
                         class="bi bi-youtube"
                         viewBox="0 0 16 16"
@@ -595,27 +639,26 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
+                    <a class="nav-link social-unavailable" href="#!">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
+                        width="20"
+                        height="20"
                         fill="currentColor"
-                        class="bi bi-twitter"
-                        viewBox="0 0 16 16"
+                        viewBox="0 0 24 24"
                       >
                         <path
-                          d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"
+                          d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.292 19.49h2.039L6.486 3.24H4.298z"
                         />
                       </svg>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link link-dark" href="#!">
+                    <a class="nav-link social-unavailable" href="#!">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
+                        width="20"
+                        height="20"
                         fill="currentColor"
                         class="bi bi-instagram"
                         viewBox="0 0 16 16"
@@ -638,35 +681,99 @@
       integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
       crossorigin="anonymous"
     ></script>
-    <script>
-      const viewVideos = document.getElementById("videos-view");
-      const viewImages = document.getElementById("images-view");
-      const allImages = document.getElementById("gallery-images");
-      const allVideos1 = document.getElementById("gallery-videos1");
-      const allVideos2 = document.getElementById("gallery-videos2");
-      viewImages.addEventListener("click", (e) => {
-        e.preventDefault();
-        allImages.style.display = "block";
-        allVideos1.style.display = "none";
-        allVideos2.style.display = "none";
-      });
-      viewVideos.addEventListener("click", (e) => {
-        e.preventDefault();
-        allImages.style.display = "none";
-        allVideos1.style.display = "block";
-        allVideos2.style.display = "block";
-      });
-    </script>
-      <script src="./js/back-to-top.js"></script>
-  
-  <script>
-    (() => {
-      const yearElement = document.getElementById("copyright-year");
-      if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-      }
-    })();
-  </script>
 
-</body>
+    <script>
+      (() => {
+        const viewVideos = document.getElementById("videos-view");
+        const viewImages = document.getElementById("images-view");
+        const allImages = document.getElementById("gallery-images");
+        const videoPanels = document.querySelectorAll(".gallery-videos");
+
+        const lightbox = document.getElementById("galleryLightbox");
+        const lightboxImage = document.getElementById("galleryLightboxImage");
+        const closeLightbox = document.getElementById("galleryLightboxClose");
+        const photoButtons = document.querySelectorAll(
+          ".gallery-photo-trigger",
+        );
+
+        function setGalleryView(showVideos) {
+          videoPanels.forEach((panel) => {
+            panel.hidden = !showVideos;
+          });
+
+          allImages.hidden = showVideos;
+
+          viewVideos.classList.toggle("active", showVideos);
+          viewImages.classList.toggle("active", !showVideos);
+
+          viewVideos.setAttribute("aria-pressed", String(showVideos));
+          viewImages.setAttribute("aria-pressed", String(!showVideos));
+        }
+
+        viewVideos.addEventListener("click", () => setGalleryView(true));
+        viewImages.addEventListener("click", () => setGalleryView(false));
+
+        let previousFocus = null;
+
+        function openLightbox(image) {
+          previousFocus = document.activeElement;
+          lightboxImage.src = image.src;
+          lightboxImage.alt = image.alt;
+          lightbox.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+          closeLightbox.focus();
+        }
+
+        function closeImageLightbox() {
+          lightbox.classList.remove("is-open");
+          lightboxImage.src = "";
+          document.body.style.overflow = "";
+
+          if (previousFocus) {
+            previousFocus.focus();
+          }
+        }
+
+        photoButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const image = button.querySelector("img");
+
+            if (image) {
+              openLightbox(image);
+            }
+          });
+        });
+
+        closeLightbox.addEventListener("click", closeImageLightbox);
+
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) {
+            closeImageLightbox();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            lightbox.classList.contains("is-open")
+          ) {
+            closeImageLightbox();
+          }
+        });
+
+        setGalleryView(true);
+      })();
+    </script>
+
+    <script src="./js/back-to-top.js"></script>
+
+    <script>
+      (() => {
+        const yearElement = document.getElementById("copyright-year");
+        if (yearElement) {
+          yearElement.textContent = new Date().getFullYear();
+        }
+      })();
+    </script>
+  </body>
 </html>

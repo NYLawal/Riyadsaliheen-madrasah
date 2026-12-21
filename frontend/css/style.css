@@ -416,38 +416,6 @@ margin-top: 5rem;
     color: black;
 }
 
-/* ==================================================
-                    GALLERY PAGE 
-================================================== */
-.bsb-project-2-item img{
-width: 400px;
-height: 250px;
-overflow: hidden;
-}
-
-.bsb-project-2-item img:hover{
-    transform: scale(2.5);
-    transition: all 0.3s;
-}
-body.homepage iframe[src*="youtube.com/embed"]:hover { 
-    transform: scale(1.1);
-    transition: all 0.3s;
-  }
-
-.gallery-images{
-    display: none;
-}
-.gallery-view{
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px; 
-    background: #5ec52e;
-    width: 100px;
-    font-size: 16px;
-    color: #fff;
-    cursor: pointer;
-    margin-right: 10px;
-}
 
 /* ==================================================
                   Assessment page 

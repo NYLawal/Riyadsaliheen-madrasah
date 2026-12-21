@@ -22,8 +22,9 @@
       type="text/css"
       media="screen"
     />
-  </head>
-  <body>
+    <link href="./css/assessments.css" rel="stylesheet" type="text/css" media="screen"/>
+</head>
+  <body class="assessments-page">
     <main>
       <!-- navigation bar begins-->
       <nav
@@ -150,381 +151,94 @@
         </div>
       </nav>
       <!-- navigation bar ends-->
-      <div
-        class="text-secondary px-4 py-5 mt-4 text-center page-header"
-        id="header-wrapper"
-      >
-        <h1 class="display-5 fw-bold text-white">Test Your Knowledge</h1>
-      </div>
-      <div class="container">
-        <div class="row justify-content-md-center mt-3 mb-3">
-          <p class="" style="text-align: justify;">This quiz changes from time to time. It helps you solidify your knowledge of the deen and covers different aspects of Islamic knowledge.
-            If you have taken the quiz and got all answers correctly, make sure to check back some other time for a different set of questions. </p>
-          <div class="col-12 col-md-6" style="text-align: center">
-            <button class="gallery-view" id="arabicquiz-view">Arabic</button>
-            <button class="gallery-view" id="englishquiz-view">English</button>
-          </div>
-        </div>
-      </div>
-      <!-- result section -->
-      <div class="result d-none text-center mt-5" id="quizresult">
-        <div class="container lead">
-          <p class="display-6">You scored <span class="green-text display-4">0%</span></p>
-          <p class="">If you wish to retake the quiz, simply reselect your answers and click the submit button</p>
-        </div>
-      </div>
-      <!-- Arabic quiz section -->
-      <section class="pt-3" id="arabic-quiz">
+      <header class="assessment-hero">
         <div class="container">
-          <div class="row justify-content-md-center">
-            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-              <h2 class="display-5 mb-4 mb-xl-9 text-center green-text">
-                الاختبار الإسلامي
-              </h2>
-            </div>
-          </div>
+          <span>EXPLORE • LEARN • REFLECT</span>
+          <h1>Islamic Knowledge Quiz</h1>
+          <p>Test your knowledge, strengthen your understanding and learn something new.</p>
         </div>
-        <div class="container-fluid quiz-questions py-5">
-          <div class="row justify-content-md-center">
-            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-              <h2 class="display-6 text-center text-white mb-5">
-                ...وهنا الأسئلة
-              </h2>
-            </div>
+      </header>
+
+      <main class="assessment-main container">
+        <section class="quiz-setup" id="quiz-setup">
+          <div class="assessment-section-heading">
+            <span>YOUR LEARNING JOURNEY</span>
+            <h2>Choose Your Quiz</h2>
+            <p>Choose a topic, difficulty and language to begin.</p>
           </div>
-          <form action="" class="quiz-form text-light" id="quizform-arabic">
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">:١- يجب الوضوء عند</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">الأكل</label>
-                <input type="radio" name="q1" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2 ">
-                <label class="form-check-label">مس المصحف</label>
-                <input type="radio" name="q1" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">النوم</label>
-                <input type="radio" name="q1" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٢- ما هي السورة التي ذكر اسم الله عز وجل في جميع آياتها؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">سورة الفاتحة</label>
-                <input type="radio" name="q2" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">سورة الرحمان</label>
-                <input type="radio" name="q2" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">سورة المجادلة</label>
-                <input type="radio" name="q2" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٣- ما اسم الملك الذي يقف خازن لِجهنم ويطلق عليه لقب خازن النار؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">اسمه جبريل</label>
-                <input type="radio" name="q3" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">اسمه منكار</label>
-                <input type="radio" name="q3" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">اسمه مالك</label>
-                <input type="radio" name="q3" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٤- لماذا خلقنا الله تعالى؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">لاستمتاع الحياة</label>
-                <input type="radio" name="q4" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">لنقوم بعبادته</label>
-                <input type="radio" name="q4" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">للإنجاب</label>
-                <input type="radio" name="q4" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٥- من النبي الذي وهبه الله الذرية في سن كبير؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">زكريا عليه السلام</label>
-                <input type="radio" name="q5" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">يعقوب عليه السلام</label>
-                <input type="radio" name="q5" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">موسى عليه السلام</label>
-                <input type="radio" name="q5" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٦- ما عدد علامات السجدة التي وردت في القرآن الكريم؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">١٥</label>
-                <input type="radio" name="q6" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">٢٥</label>
-                <input type="radio" name="q6" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">٣٠</label>
-                <input type="radio" name="q6" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٧- ما هي السورة القرآنية التي لا يوجد بها بسم الله الرحمن الرحيم في البداية؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">سورة العلق</label>
-                <input type="radio" name="q7" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">سورة الفاتحة</label>
-                <input type="radio" name="q7" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">سورة التوبة</label>
-                <input type="radio" name="q7" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٨- أين اختبأ رسول الله مع أبو بكر أثناء طريقه في الهجرة؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">غار ثور</label>
-                <input type="radio" name="q8" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">غار حراء</label>
-                <input type="radio" name="q8" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">غار قبيس</label>
-                <input type="radio" name="q8" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">٩- من هم المغضوب عليهم عند الله تعالى؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">اليهود</label>
-                <input type="radio" name="q9" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">النصارى</label>
-                <input type="radio" name="q9" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">اليهود والنصارى</label>
-                <input type="radio" name="q9" value="C" />
-              </div>
-            </div>
-            <div class="quiz-question-each">
-              <p class="font-weight-normal">١٠- ما هو لقب زوجات الرسول صلى الله عليه وسلم؟</p>
-              <div class="form-check my-2">
-                <label class="form-check-label">زوجات النبي</label>
-                <input type="radio" name="q10" value="A" checked  id="radio-btn"/>
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">أُمَّهَاتُ الْمُؤْمِنِينَ</label>
-                <input type="radio" name="q10" value="B" />
-              </div>
-              <div class="form-check my-2">
-                <label class="form-check-label">أمَّهَاتُ المساكين</label>
-                <input type="radio" name="q10" value="C" />
-              </div>
-            </div>
-            <div class="col-12 text-center mt-5">
-              <button class="gallery-view" id="submitquiz-arabic">Submit</button>
-            </div>
-          </form>
-        </div>
-      </section>
-      <!-- English quiz section -->
-      <section class="pt-3" id="english-quiz" style="display: none;">
-        <div class="container">
-          <div class="row justify-content-md-center">
-            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-              <h2 class="display-5 mb-5 mb-xl-9 text-center green-text">
-                Islamic Quiz
-              </h2>
-            </div>
+
+          <label for="quiz-category">Quiz category</label>
+          <select id="quiz-category" class="quiz-select">
+            <option value="general">General Islamic Knowledge</option>
+            <option value="subject">Subject-based quiz</option>
+          </select>
+
+          <div id="subject-choice" hidden>
+            <label for="quiz-subject">Subject</label>
+            <select id="quiz-subject" class="quiz-select">
+              <option value="quran">Qur'an</option>
+              <option value="hadith">Hadith</option>
+              <option value="fiqh">Fiqh</option>
+              <option value="seerah">Seerah</option>
+              <option value="aqeedah">Aqeedah</option>
+              <option value="history">Islamic History</option>
+              <option value="manners">Manners and Character</option>
+              <option value="arabic">Arabic Language</option>
+              <option value="tajweed">Tajweed</option>
+            </select>
           </div>
-        </div>
-        <div class="container-fluid quiz-questions py-5">
-          <div class="row justify-content-md-center">
-            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
-              <h2 class="display-6 text-center text-white mb-5">
-                On to the questions...
-              </h2>
-            </div>
+
+          <p class="quiz-field-label">Difficulty level</p>
+          <div class="quiz-level-options">
+            <label><input type="radio" name="quiz-level" value="beginner" checked> Beginner</label>
+            <label><input type="radio" name="quiz-level" value="intermediate"> Intermediate</label>
+            <label><input type="radio" name="quiz-level" value="advanced"> Advanced</label>
           </div>
-          <form action="" class="quiz-form text-light" id="quizform-english">
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">1. Which famous companion wrote down the Quran?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe1" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">Abu Bakr</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe1" value="B" />
-                <label class="form-check-label">Uthman</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe1" value="C" />
-                <label class="form-check-label">Zaid Ibn Thabit</label>
-              </div>
+
+          <label for="quiz-language">Language</label>
+          <select id="quiz-language" class="quiz-select">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select>
+
+          <button type="button" class="assessment-primary-button" id="start-quiz">Start Quiz →</button>
+          <p class="quiz-note">A learning and practice quiz, not a formal school assessment.</p>
+        </section>
+
+        <section id="quiz-play" class="quiz-play-area" hidden>
+          <div class="quiz-play-top">
+            <button type="button" id="exit-quiz">← Exit quiz</button>
+            <span id="quiz-counter"></span>
+          </div>
+          <div class="quiz-progress-track"><div id="quiz-progress"></div></div>
+          <div class="quiz-question-card">
+            <div class="quiz-question-meta">
+              <span id="quiz-topic-label"></span>
+              <span id="quiz-level-label"></span>
             </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">2. What is a chain of narration called?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe2" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">Isnad</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe2" value="B" />
-                <label class="form-check-label">Sahih</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe2" value="C" />
-                <label class="form-check-label">Sunan</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">3. Who is the first female martyr in Islam?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe3" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">Faatimah</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe3" value="B" />
-                <label class="form-check-label">Sumayyah</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe3" value="C" />
-                <label class="form-check-label">Khadeejah</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">4. Which of the following is not an example of major Shirk?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe4" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">Going to a pious person’s grave for blessings</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe4" value="B" />
-                <label class="form-check-label">Showing off</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe4" value="C" />
-                <label class="form-check-label">Denying Allah & His religion</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">5. What is the mannerism of treating neighbours in Islam?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe5" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">The Prophet (PBUH) said: “He is not a true believer, who eats his fill while his neighbour is hungry”</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe5" value="B" />
-                <label class="form-check-label">The Prophet (PBUH) said: “Whoever believes in Allah and the Last Day, let him not harm his neighbour”</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe5" value="C" />
-                <label class="form-check-label">Both A and B</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">6. What do Muslims say when thanking someone?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe6" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">JazakAllah Khaeran (May Allah Reward you)</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe6" value="B" />
-                <label class="form-check-label">Alhamdulillah (Praise be to Allah)</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe6" value="C" />
-                <label class="form-check-label">Subhanallah (Glory be to Allah)</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">7. What do Muslims say when intending to do something in the future?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe7" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">Bismillah (In the name of Allah)</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe7" value="B" />
-                <label class="form-check-label">Alhamdulillah (Praise be to Allah)</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe7" value="C" />
-                <label class="form-check-label">In Sha Allah (By the will of Allah)</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">8. Which one of the pillars of Islam is considered the most important? </p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe8" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">Salaah</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe8" value="B" />
-                <label class="form-check-label">Shahaadah</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe8" value="C" />
-                <label class="form-check-label">Sawm</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">9. What is the percentage of Obligatory Charity (Zakaah) on Muslims?</p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe9" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">3.5%</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe9" value="B" />
-                <label class="form-check-label">2.5%</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe9" value="C" />
-                <label class="form-check-label">1.5%</label>
-              </div>
-            </div>
-            <div class="quiz-question-each mb-2">
-              <p class="font-weight-normal">10. What are the four months which are considered sacred in Islam, when warfare and any kind of fighting is prohibited? </p>
-              <div class="form-check my-2">
-                <input type="radio" name="qe10" value="A" checked  id="radio-btn"/>
-                <label class="form-check-label">There are no sacred months in Islam</label>
-              </div>
-              <div class="form-check my-2 ">
-                <input type="radio" name="qe10" value="B" />
-                <label class="form-check-label">Muharram, Ramadhan, Shawwal, Shaaban</label>
-              </div>
-              <div class="form-check my-2">
-                <input type="radio" name="qe10" value="C" />
-                <label class="form-check-label">Muharram, Rajjab, Dhul-Qaida, Dhul- Hijjah</label>
-              </div>
-            </div>
-            <div class="col-12 text-center mt-5">
-              <button class="gallery-view" id="submitquiz-english">Submit</button>
-            </div>
-          </form>
-        </div>
-      </section>
+            <h2 id="quiz-question"></h2>
+            <div id="quiz-answers" class="quiz-answer-list"></div>
+            <p id="quiz-feedback" aria-live="polite" hidden></p>
+          </div>
+          <div class="quiz-navigation">
+            <button type="button" id="previous-question">Previous</button>
+            <button type="button" id="next-question" class="assessment-primary-button">Next question →</button>
+          </div>
+          <p id="quiz-validation" class="quiz-validation" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section id="quiz-results" class="quiz-results" hidden>
+          <span>QUIZ COMPLETED</span>
+          <h2 id="result-heading">Well done!</h2>
+          <p id="result-score"></p>
+          <p id="result-summary"></p>
+          <div id="quiz-review" class="quiz-review"></div>
+          <button type="button" id="retry-quiz" class="assessment-primary-button">Try Again</button>
+          <button type="button" id="new-quiz">Choose Another Quiz</button>
+        </section>
+      </main>
+
+
       <!-- Footer  -->
       <footer class="footer">
         <!-- Widgets  -->
