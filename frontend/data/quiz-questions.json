@@ -70,69 +70,6 @@
       "explanationAr": "تشتمل سورة الحج على موضعين معروفين لسجود التلاوة."
     },
     {
-      "subject": "hadith",
-      "level": "beginner",
-      "en": "What is a Hadith?",
-      "ar": "ما المقصود بالحديث النبوي؟",
-      "options": [
-        "A report about the Prophet Muhammad ﷺ",
-        "A chapter of the Qur'an",
-        "A book of history only",
-        "A type of prayer"
-      ],
-      "optionsAr": [
-        "ما نُقل عن النبي محمد ﷺ",
-        "سورة من القرآن",
-        "كتاب تاريخ فقط",
-        "نوع من الصلاة"
-      ],
-      "answer": 0,
-      "explanation": "Hadith reports describe the Prophet's sayings, actions and approvals.",
-      "explanationAr": "الحديث النبوي ما أُضيف إلى النبي ﷺ من قول أو فعل أو تقرير أو صفة."
-    },
-    {
-      "subject": "hadith",
-      "level": "intermediate",
-      "en": "Which collection is commonly known as Sahih al-Bukhari?",
-      "ar": "مَن صنَّف كتاب صحيح البخاري؟",
-      "options": [
-        "A collection compiled by Imam Malik",
-        "A collection compiled by Imam al-Bukhari",
-        "A collection compiled by Imam Abu Dawud",
-        "A collection compiled by Imam al-Tirmidhi"
-      ],
-      "optionsAr": [
-        "كتاب جمعه الإمام مالك",
-        "كتاب جمعه الإمام البخاري",
-        "كتاب جمعه الإمام أبو داود",
-        "كتاب جمعه الإمام الترمذي"
-      ],
-      "answer": 1,
-      "explanation": "Sahih al-Bukhari was compiled by Imam Muhammad ibn Isma'il al-Bukhari.",
-      "explanationAr": "جمع صحيح البخاري الإمام محمد بن إسماعيل البخاري."
-    },
-    {
-      "subject": "hadith",
-      "level": "advanced",
-      "en": "What does the term Isnad refer to in Hadith studies?",
-      "ar": "إلى ماذا يشير مصطلح الإسناد في علم الحديث؟",
-      "options": [
-        "The chain of narrators",
-        "The explanation of a Hadith",
-        "The chapter heading",
-        "The wording of a legal ruling"
-      ],
-      "optionsAr": [
-        "سلسلة الرواة",
-        "شرح الحديث",
-        "عنوان الباب",
-        "صيغة الحكم الفقهي"
-      ],
-      "answer": 0,
-      "explanation": "Isnad is the chain of narrators who transmitted a Hadith.",
-      "explanationAr": "الإسناد هو سلسلة الرواة الذين نقلوا الحديث."
-    },
-    {
       "subject": "fiqh",
       "level": "beginner",
       "en": "How many obligatory daily prayers are there?",
@@ -1769,6 +1706,1266 @@
       "answer": 3,
       "explanation": "Surah Al-Masad describes the wife of Abu Lahab as the carrier of firewood.",
       "explanationAr": "وصفت سورة المسد زوجة أبي لهب بأنها حمالة الحطب."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What does the word Hadith commonly mean?",
+      "ar": "ما المعنى الشائع لكلمة حديث؟",
+      "options": [
+        "Speech or report",
+        "A legal ruling",
+        "A Qur’anic chapter",
+        "A form of worship"
+      ],
+      "optionsAr": [
+        "قول أو خبر",
+        "حكم فقهي",
+        "سورة قرآنية",
+        "نوع من العبادة"
+      ],
+      "answer": 0,
+      "explanation": "Hadith linguistically refers to speech, a report or narration.",
+      "explanationAr": "الحديث في اللغة هو الكلام أو الخبر أو الرواية."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What is the Sunnah in Islamic teaching?",
+      "ar": "ما المقصود بالسنة في التعليم الإسلامي؟",
+      "options": [
+        "Only the Qur’anic text",
+        "The Prophet’s teachings, actions and approvals",
+        "Only the opinions of scholars",
+        "The history of Arab tribes"
+      ],
+      "optionsAr": [
+        "النص القرآني فقط",
+        "أقوال النبي وأفعاله وتقريراته",
+        "آراء العلماء فقط",
+        "تاريخ القبائل العربية"
+      ],
+      "answer": 1,
+      "explanation": "The Sunnah includes what the Prophet said, did and approved.",
+      "explanationAr": "تشمل السنة ما قاله النبي وما فعله وما أقرّه."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What does the classification Sahih mean for a Hadith?",
+      "ar": "ماذا يعني وصف الحديث بأنه صحيح؟",
+      "options": [
+        "Fabricated",
+        "Very weak",
+        "Authentic",
+        "Unknown in meaning"
+      ],
+      "optionsAr": [
+        "موضوع مكذوب",
+        "ضعيف جداً",
+        "صحيح ثابت",
+        "مجهول المعنى"
+      ],
+      "answer": 2,
+      "explanation": "Sahih describes a report meeting the conditions of authenticity.",
+      "explanationAr": "الصحيح هو الحديث الذي استوفى شروط القبول والصحة."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What does the classification Da‘if mean for a Hadith?",
+      "ar": "ماذا يعني وصف الحديث بأنه ضعيف؟",
+      "options": [
+        "Authentic",
+        "Good/acceptable",
+        "Mass-transmitted",
+        "Weak"
+      ],
+      "optionsAr": [
+        "صحيح",
+        "حسن",
+        "متواتر",
+        "ضعيف"
+      ],
+      "answer": 3,
+      "explanation": "Da‘if describes a report that does not meet the required conditions of acceptance.",
+      "explanationAr": "الضعيف هو ما لم يستوف شروط القبول المطلوبة."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What is the Arabic term for a person who narrates a Hadith?",
+      "ar": "ما المصطلح العربي للشخص الذي يروي الحديث؟",
+      "options": [
+        "Rawi",
+        "Faqih",
+        "Mufassir",
+        "Qari"
+      ],
+      "optionsAr": [
+        "راوٍ",
+        "فقيه",
+        "مفسّر",
+        "قارئ"
+      ],
+      "answer": 0,
+      "explanation": "A Rawi is a narrator who transmits a Hadith.",
+      "explanationAr": "الراوي هو الشخص الذي ينقل الحديث."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What is the common name for Sahih al-Bukhari and Sahih Muslim together?",
+      "ar": "ما الاسم الشائع لصحيحي البخاري ومسلم معاً؟",
+      "options": [
+        "Al-Muwatta’an",
+        "As-Sahihayn",
+        "As-Sunanayn",
+        "Al-Musnadayn"
+      ],
+      "optionsAr": [
+        "الموطآن",
+        "الصحيحان",
+        "السننان",
+        "المسندان"
+      ],
+      "answer": 1,
+      "explanation": "As-Sahihayn means the two authentic collections: Bukhari and Muslim.",
+      "explanationAr": "الصحيحان هما صحيح البخاري وصحيح مسلم."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "Is Riyad as-Salihin one of the six famous Sunan/Sahih collections known as Kutub al-Sittah?",
+      "ar": "هل كتاب رياض الصالحين واحد من الكتب الستة المشهورة؟",
+      "options": [
+        "Yes, it is one of them",
+        "It is the same book as Sahih Muslim",
+        "No",
+        "It is a Qur’anic commentary"
+      ],
+      "optionsAr": [
+        "نعم، هو واحد منها",
+        "هو نفس صحيح مسلم",
+        "لا",
+        "هو تفسير للقرآن"
+      ],
+      "answer": 2,
+      "explanation": "Riyad as-Salihin is a separate collection compiled by Imam an-Nawawi.",
+      "explanationAr": "رياض الصالحين كتاب مستقل جمعه الإمام النووي، وليس من الكتب الستة."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "Who compiled Al-Arba‘in an-Nawawiyyah?",
+      "ar": "من جمع كتاب الأربعين النووية؟",
+      "options": [
+        "Imam Malik",
+        "Imam Ahmad",
+        "Ibn Hajar",
+        "Imam an-Nawawi"
+      ],
+      "optionsAr": [
+        "الإمام مالك",
+        "الإمام أحمد",
+        "ابن حجر",
+        "الإمام النووي"
+      ],
+      "answer": 3,
+      "explanation": "The collection is associated with Imam Yahya ibn Sharaf an-Nawawi.",
+      "explanationAr": "كتاب الأربعين النووية من جمع الإمام يحيى بن شرف النووي."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What is the subject of the first Hadith in Sahih al-Bukhari?",
+      "ar": "ما موضوع الحديث الأول في صحيح البخاري؟",
+      "options": [
+        "Intentions",
+        "The virtue of fasting",
+        "The rules of inheritance",
+        "The signs of the Hour"
+      ],
+      "optionsAr": [
+        "النيات",
+        "فضل الصيام",
+        "أحكام الميراث",
+        "علامات الساعة"
+      ],
+      "answer": 0,
+      "explanation": "The opening Hadith states that deeds are judged by intentions (Bukhari 1).",
+      "explanationAr": "حديث افتتاح صحيح البخاري يبين أن الأعمال بالنيات (البخاري 1)."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "In the Hadith of Jibril, which three matters are famously explained?",
+      "ar": "ما الأمور الثلاثة المشهورة التي يشرحها حديث جبريل؟",
+      "options": [
+        "Prayer, fasting and charity only",
+        "Islam, Iman and Ihsan",
+        "Hajj, trade and inheritance",
+        "Creation, history and language"
+      ],
+      "optionsAr": [
+        "الصلاة والصيام والصدقة فقط",
+        "الإسلام والإيمان والإحسان",
+        "الحج والتجارة والميراث",
+        "الخلق والتاريخ واللغة"
+      ],
+      "answer": 1,
+      "explanation": "The Hadith of Jibril explains Islam, Iman and Ihsan, and also mentions the Hour.",
+      "explanationAr": "يشرح حديث جبريل الإسلام والإيمان والإحسان، ويذكر الساعة أيضاً."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "According to a well-known Hadith, what is half of faith?",
+      "ar": "بحسب حديث مشهور، ما الذي يمثل شطر الإيمان؟",
+      "options": [
+        "Patience",
+        "Silence",
+        "Purification",
+        "Travel"
+      ],
+      "optionsAr": [
+        "الصبر",
+        "الصمت",
+        "الطُّهور",
+        "السفر"
+      ],
+      "answer": 2,
+      "explanation": "The wording in Sahih Muslim 223 is: “Purification is half of faith.”",
+      "explanationAr": "ورد في صحيح مسلم (223): «الطُّهور شطر الإيمان»."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "Which three deeds continue to benefit a person after death, according to a Hadith?",
+      "ar": "ما الأعمال الثلاثة التي يستمر نفعها للإنسان بعد موته بحسب الحديث؟",
+      "options": [
+        "Wealth, fame and leadership",
+        "Fasting, travel and trade",
+        "A house, a garden and a business",
+        "Ongoing charity, beneficial knowledge and a righteous child who prays for them"
+      ],
+      "optionsAr": [
+        "المال والشهرة والقيادة",
+        "الصيام والسفر والتجارة",
+        "بيت وبستان وتجارة",
+        "صدقة جارية، وعلم ينتفع به، وولد صالح يدعو له"
+      ],
+      "answer": 3,
+      "explanation": "Sahih Muslim 1631 mentions ongoing charity, beneficial knowledge and a righteous child’s supplication.",
+      "explanationAr": "ذكر صحيح مسلم (1631) الصدقة الجارية والعلم النافع ودعاء الولد الصالح."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What does Muttafaqun ‘Alayh commonly indicate in Hadith references?",
+      "ar": "إلى ماذا يشير مصطلح متفق عليه غالباً في تخريج الحديث؟",
+      "options": [
+        "Reported by both al-Bukhari and Muslim",
+        "Reported by all six compilers",
+        "Agreed upon by every scholar",
+        "Reported only by Imam Malik"
+      ],
+      "optionsAr": [
+        "رواه البخاري ومسلم",
+        "رواه أصحاب الكتب الستة",
+        "اتفق عليه جميع العلماء",
+        "رواه الإمام مالك وحده"
+      ],
+      "answer": 0,
+      "explanation": "The term commonly means that both al-Bukhari and Muslim recorded the report.",
+      "explanationAr": "يعني المصطلح غالباً أن البخاري ومسلماً أخرجا الحديث."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "Which teaching is expressed in the Hadith: “None of you truly believes until he loves for his brother…”?",
+      "ar": "أي معنى يقرره حديث «لا يؤمن أحدكم حتى يحب لأخيه...»؟",
+      "options": [
+        "He should prefer wealth over everything",
+        "He should love for his brother what he loves for himself",
+        "He should avoid all people",
+        "He should only help relatives"
+      ],
+      "optionsAr": [
+        "أن يقدم المال على كل شيء",
+        "أن يحب لأخيه ما يحب لنفسه",
+        "أن يعتزل جميع الناس",
+        "ألا يساعد إلا أقاربه"
+      ],
+      "answer": 1,
+      "explanation": "The Hadith teaches sincere goodwill and wishing the same good for others (Bukhari and Muslim).",
+      "explanationAr": "يرشد الحديث إلى صدق النصيحة ومحبة الخير للآخرين كما يحبه المرء لنفسه."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "According to a famous Hadith, who are the best people in relation to learning the Qur’an?",
+      "ar": "بحسب الحديث المشهور، من خير الناس فيما يتعلق بتعلم القرآن؟",
+      "options": [
+        "Those who only memorise its title",
+        "Those who recite without learning",
+        "Those who learn the Qur’an and teach it",
+        "Those who collect written copies"
+      ],
+      "optionsAr": [
+        "من حفظوا اسم القرآن فقط",
+        "من قرؤوه دون تعلم",
+        "من تعلم القرآن وعلمه",
+        "من جمعوا المصاحف"
+      ],
+      "answer": 2,
+      "explanation": "The Prophet said that the best are those who learn the Qur’an and teach it (Bukhari 5027).",
+      "explanationAr": "قال النبي إن خيركم من تعلم القرآن وعلمه (البخاري 5027)."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "Who is widely credited with ordering an early official systematic collection of Hadith?",
+      "ar": "من يُنسب إليه على نطاق واسع الأمر بجمع الحديث جمعاً رسمياً منظماً في مرحلة مبكرة؟",
+      "options": [
+        "Caliph Harun al-Rashid",
+        "Salah al-Din al-Ayyubi",
+        "Nur al-Din Zangi",
+        "Caliph Umar ibn Abd al-Aziz"
+      ],
+      "optionsAr": [
+        "الخليفة هارون الرشيد",
+        "صلاح الدين الأيوبي",
+        "نور الدين زنكي",
+        "الخليفة عمر بن عبد العزيز"
+      ],
+      "answer": 3,
+      "explanation": "Umar ibn Abd al-Aziz is widely credited with directing scholars to collect Hadith systematically.",
+      "explanationAr": "يُنسب إلى عمر بن عبد العزيز توجيه العلماء إلى جمع الحديث بصورة منظمة."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "According to the Hadith, who is truly strong?",
+      "ar": "بحسب الحديث، من هو القوي حقاً؟",
+      "options": [
+        "The person who controls himself when angry",
+        "The person who defeats everyone in wrestling",
+        "The person who speaks the loudest",
+        "The person who never changes his opinion"
+      ],
+      "optionsAr": [
+        "الذي يملك نفسه عند الغضب",
+        "الذي يغلب الناس في المصارعة",
+        "الذي يرفع صوته أكثر",
+        "الذي لا يغير رأيه أبداً"
+      ],
+      "answer": 0,
+      "explanation": "The Prophet taught that true strength is self-control during anger (Bukhari and Muslim).",
+      "explanationAr": "بيّن النبي أن القوة الحقيقية هي ضبط النفس عند الغضب (البخاري ومسلم)."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "According to a Hadith, who is a Muslim in relation to other Muslims?",
+      "ar": "بحسب الحديث، من هو المسلم بالنسبة إلى المسلمين الآخرين؟",
+      "options": [
+        "One who never speaks to anyone",
+        "One from whose tongue and hand they are safe",
+        "One who owns much property",
+        "One who travels frequently"
+      ],
+      "optionsAr": [
+        "من لا يتحدث مع أحد",
+        "من سلم المسلمون من لسانه ويده",
+        "من يملك أموالاً كثيرة",
+        "من يكثر السفر"
+      ],
+      "answer": 1,
+      "explanation": "The Hadith describes a Muslim as one from whose tongue and hand other Muslims are safe.",
+      "explanationAr": "يصف الحديث المسلم بأنه من سلم المسلمون من لسانه ويده."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "Which is one of the three signs of a hypocrite mentioned in a famous Hadith?",
+      "ar": "أيٌّ مما يأتي من علامات المنافق الثلاث المذكورة في الحديث؟",
+      "options": [
+        "He gives charity",
+        "He keeps promises",
+        "When he speaks, he lies",
+        "He fulfils trusts"
+      ],
+      "optionsAr": [
+        "يتصدق",
+        "يوفي بالوعد",
+        "إذا حدث كذب",
+        "يؤدي الأمانة"
+      ],
+      "answer": 2,
+      "explanation": "The Hadith lists lying, breaking promises and betraying trusts (Bukhari and Muslim).",
+      "explanationAr": "ذكر الحديث الكذب وإخلاف الوعد وخيانة الأمانة (البخاري ومسلم)."
+    },
+    {
+      "subject": "hadith",
+      "level": "beginner",
+      "en": "What does the abbreviation (RA) after a Companion’s name mean?",
+      "ar": "ماذا يعني الاختصار (رضي الله عنه) بعد اسم الصحابي؟",
+      "options": [
+        "May Allah have mercy on him",
+        "Peace be upon him",
+        "May Allah forgive him",
+        "May Allah be pleased with him"
+      ],
+      "optionsAr": [
+        "رحمه الله",
+        "عليه السلام",
+        "غفر الله له",
+        "رضي الله عنه"
+      ],
+      "answer": 3,
+      "explanation": "Radiyallahu ‘anhu is a supplication asking Allah to be pleased with him.",
+      "explanationAr": "رضي الله عنه دعاء بأن يرضى الله عنه."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What are the two main parts commonly identified in a Hadith report?",
+      "ar": "ما الجزآن الرئيسيان اللذان يميزان عادة في الحديث؟",
+      "options": [
+        "Isnad and Matn",
+        "Fiqh and Tafsir",
+        "Salah and Zakah",
+        "Nasikh and Mansukh"
+      ],
+      "optionsAr": [
+        "الإسناد والمتن",
+        "الفقه والتفسير",
+        "الصلاة والزكاة",
+        "الناسخ والمنسوخ"
+      ],
+      "answer": 0,
+      "explanation": "The Isnad is the chain of transmission; the Matn is the report’s text.",
+      "explanationAr": "الإسناد سلسلة الرواة، والمتن نص الحديث."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What does the term Isnad refer to?",
+      "ar": "إلى ماذا يشير مصطلح الإسناد؟",
+      "options": [
+        "The explanation of a verse",
+        "The chain of narrators transmitting a report",
+        "The chapter heading",
+        "The legal ruling alone"
+      ],
+      "optionsAr": [
+        "شرح آية",
+        "سلسلة الرواة الناقلين للخبر",
+        "عنوان الباب",
+        "الحكم الفقهي وحده"
+      ],
+      "answer": 1,
+      "explanation": "Isnad identifies the transmitters through whom a report is conveyed.",
+      "explanationAr": "الإسناد يبين الرواة الذين نُقل الخبر من طريقهم."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What does Matn mean in Hadith terminology?",
+      "ar": "ماذا يعني المتن في اصطلاح الحديث؟",
+      "options": [
+        "The narrator’s birthplace",
+        "The chain of narrators",
+        "The wording or content of the report",
+        "The book’s index"
+      ],
+      "optionsAr": [
+        "مكان ولادة الراوي",
+        "سلسلة الرواة",
+        "لفظ الحديث أو مضمونه",
+        "فهرس الكتاب"
+      ],
+      "answer": 2,
+      "explanation": "Matn is the actual text of the Hadith, distinct from its chain.",
+      "explanationAr": "المتن هو نص الحديث نفسه، وهو غير سلسلة الإسناد."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What is a Hadith Qudsi?",
+      "ar": "ما الحديث القدسي؟",
+      "options": [
+        "A verse recited as part of the Qur’an",
+        "A report attributed to a Companion only",
+        "A fabricated report",
+        "A report in which the Prophet relates a statement from Allah, outside the Qur’an"
+      ],
+      "optionsAr": [
+        "آية تُقرأ من القرآن",
+        "خبر منسوب إلى صحابي فقط",
+        "خبر مكذوب",
+        "حديث يرويه النبي عن ربه، وهو خارج القرآن"
+      ],
+      "answer": 3,
+      "explanation": "In common Hadith teaching, a Hadith Qudsi is related by the Prophet from Allah but is not Qur’an.",
+      "explanationAr": "في الاصطلاح التعليمي الشائع، الحديث القدسي يرويه النبي عن الله وليس من القرآن."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "Which Companion is most commonly identified as the most prolific narrator of Hadith?",
+      "ar": "أي صحابي يُذكر غالباً بأنه أكثر الصحابة رواية للحديث؟",
+      "options": [
+        "Abu Hurayrah",
+        "Abdullah ibn Umar",
+        "Abdullah ibn Abbas",
+        "Anas ibn Malik"
+      ],
+      "optionsAr": [
+        "أبو هريرة",
+        "عبد الله بن عمر",
+        "عبد الله بن عباس",
+        "أنس بن مالك"
+      ],
+      "answer": 0,
+      "explanation": "Abu Hurayrah is widely recognised as the Companion who narrated the largest number of reports.",
+      "explanationAr": "يُعرف أبو هريرة على نطاق واسع بأنه أكثر الصحابة رواية للحديث."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "Approximately how many Hadith reports are commonly attributed to Aisha in Hadith indexes?",
+      "ar": "كم يبلغ تقريباً عدد الأحاديث المنقولة عن عائشة في الفهارس الحديثية؟",
+      "options": [
+        "About 210",
+        "About 2,210",
+        "About 610",
+        "About 10,000"
+      ],
+      "optionsAr": [
+        "نحو ٢١٠",
+        "نحو ٢٢١٠",
+        "نحو ٦١٠",
+        "نحو ١٠٠٠٠"
+      ],
+      "answer": 1,
+      "explanation": "Aisha is commonly credited with narrating about 2,210 reports; counts can vary by counting method.",
+      "explanationAr": "يُنسب إلى عائشة نحو ٢٢١٠ روايات، وقد يختلف العدد بحسب طريقة الإحصاء."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What is a Sahabi (Companion) in Hadith terminology?",
+      "ar": "من هو الصحابي في اصطلاح الحديث؟",
+      "options": [
+        "Anyone who lived in Makkah",
+        "A scholar from any later generation",
+        "A person who met the Prophet as a believer and died upon Islam",
+        "A person who wrote a Hadith collection"
+      ],
+      "optionsAr": [
+        "كل من عاش في مكة",
+        "عالم من أي جيل لاحق",
+        "من لقي النبي مؤمناً به ومات على الإسلام",
+        "من ألّف كتاباً في الحديث"
+      ],
+      "answer": 2,
+      "explanation": "This is the commonly used Sunni definition of a Companion.",
+      "explanationAr": "هذا هو التعريف المشهور للصحابي عند أهل السنة."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "Who are the Tabi‘un?",
+      "ar": "من هم التابعون؟",
+      "options": [
+        "People who met the Prophet and became Companions",
+        "The compilers of the six books only",
+        "People who lived before Islam",
+        "Muslims who met Companions but did not meet the Prophet as Companions"
+      ],
+      "optionsAr": [
+        "من لقوا النبي وصاروا من الصحابة",
+        "مصنفو الكتب الستة فقط",
+        "من عاشوا قبل الإسلام",
+        "مسلمون لقوا الصحابة ولم يلقوا النبي بصحبة"
+      ],
+      "answer": 3,
+      "explanation": "The Tabi‘un are the generation that learned from the Companions.",
+      "explanationAr": "التابعون هم الجيل الذي أخذ العلم عن الصحابة."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "Who compiled the Hadith collection Al-Muwatta?",
+      "ar": "من صنف كتاب الموطأ؟",
+      "options": [
+        "Imam Malik ibn Anas",
+        "Imam al-Bukhari",
+        "Imam Abu Dawud",
+        "Imam an-Nasa’i"
+      ],
+      "optionsAr": [
+        "الإمام مالك بن أنس",
+        "الإمام البخاري",
+        "الإمام أبو داود",
+        "الإمام النسائي"
+      ],
+      "answer": 0,
+      "explanation": "Al-Muwatta is the well-known collection associated with Imam Malik.",
+      "explanationAr": "الموطأ هو الكتاب المشهور الذي صنفه الإمام مالك."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "For how long did Anas ibn Malik serve the Prophet, according to his own report?",
+      "ar": "كم سنة خدم أنس بن مالك النبي بحسب روايته؟",
+      "options": [
+        "Three years",
+        "Ten years",
+        "Five years",
+        "Twenty years"
+      ],
+      "optionsAr": [
+        "ثلاث سنوات",
+        "عشر سنوات",
+        "خمس سنوات",
+        "عشرون سنة"
+      ],
+      "answer": 1,
+      "explanation": "Anas reported that he served the Prophet for ten years (Bukhari and Muslim).",
+      "explanationAr": "ذكر أنس أنه خدم النبي عشر سنوات (البخاري ومسلم)."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What does the Hadith grade Hasan generally indicate?",
+      "ar": "ماذا يدل عليه وصف الحديث بأنه حسن عموماً؟",
+      "options": [
+        "A fabricated report",
+        "A report with no chain at all",
+        "An acceptable report whose narrators’ precision is below the level of Sahih",
+        "A report that must be rejected"
+      ],
+      "optionsAr": [
+        "حديث مكذوب",
+        "حديث بلا إسناد مطلقاً",
+        "حديث مقبول ضبط رواته دون درجة الصحيح",
+        "حديث يجب رده"
+      ],
+      "answer": 2,
+      "explanation": "Hasan is generally acceptable; its narrators’ precision is usually less than that required for Sahih.",
+      "explanationAr": "الحسن مقبول عموماً، ويكون ضبط رواته دون ضبط رواة الصحيح."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "In the Hadith about changing wrongdoing, what should a person do if able to act with the hand within proper authority and without causing greater harm?",
+      "ar": "في حديث تغيير المنكر، ماذا يفعل القادر على تغييره باليد ضمن صلاحية مشروعة ومن دون مفسدة أكبر؟",
+      "options": [
+        "Ignore it in every circumstance",
+        "Speak about it only after many years",
+        "Use force without limits",
+        "Change it by the hand"
+      ],
+      "optionsAr": [
+        "يتجاهله في كل حال",
+        "يتحدث عنه بعد سنوات فقط",
+        "يستعمل القوة بلا ضوابط",
+        "يغيره بيده"
+      ],
+      "answer": 3,
+      "explanation": "The Hadith mentions action by hand, then speech, then rejection in the heart; ability, authority and avoiding greater harm matter.",
+      "explanationAr": "ذكر الحديث التغيير باليد ثم باللسان ثم بالقلب، مع مراعاة القدرة والصلاحية وعدم وقوع مفسدة أكبر."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What is Sunnah Taqririyyah?",
+      "ar": "ما السنة التقريرية؟",
+      "options": [
+        "The Prophet’s approval of an action or statement by another",
+        "A statement made only by a narrator",
+        "A later scholar’s personal opinion",
+        "A written chain of narrators"
+      ],
+      "optionsAr": [
+        "إقرار النبي فعلاً أو قولاً صدر من غيره",
+        "قول يصدر من راوٍ فقط",
+        "رأي عالم متأخر",
+        "سلسلة رواة مكتوبة"
+      ],
+      "answer": 0,
+      "explanation": "Taqrir refers to the Prophet’s approval, including his knowing of an action and not objecting to it.",
+      "explanationAr": "التقرير هو إقرار النبي، ومنه علمه بفعل وعدم إنكاره."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What reward is promised to one who guides another person to good?",
+      "ar": "ما الثواب المذكور لمن دل شخصاً على خير؟",
+      "options": [
+        "No reward unless they do it themselves",
+        "A reward like that of the person who does the good",
+        "Half the reward only",
+        "A reward only if they are related"
+      ],
+      "optionsAr": [
+        "لا أجر إلا إذا فعله بنفسه",
+        "مثل أجر فاعل الخير",
+        "نصف الأجر فقط",
+        "الأجر إذا كان قريباً فقط"
+      ],
+      "answer": 1,
+      "explanation": "Sahih Muslim 1893 states that one who guides to good receives a reward like the doer’s.",
+      "explanationAr": "ورد في صحيح مسلم (1893) أن من دل على خير فله مثل أجر فاعله."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What is the name commonly given to Abdullah ibn Amr’s written Hadith collection?",
+      "ar": "ما الاسم المشهور لصحيفة عبد الله بن عمرو المكتوبة في الحديث؟",
+      "options": [
+        "Al-Muwatta",
+        "Sahifah Hammam",
+        "Al-Sahifah al-Sadiqah",
+        "Al-Jami‘ al-Kabir"
+      ],
+      "optionsAr": [
+        "الموطأ",
+        "صحيفة همام",
+        "الصحيفة الصادقة",
+        "الجامع الكبير"
+      ],
+      "answer": 2,
+      "explanation": "Al-Sahifah al-Sadiqah is associated with Abdullah ibn Amr ibn al-As.",
+      "explanationAr": "ترتبط الصحيفة الصادقة بعبد الله بن عمرو بن العاص."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "Which two qualities are central to the reliability of a Hadith narrator?",
+      "ar": "ما الصفتان الأساسيتان في موثوقية راوي الحديث؟",
+      "options": [
+        "Wealth and status",
+        "Age and birthplace",
+        "Fluency and handwriting",
+        "‘Adalah and Dabt"
+      ],
+      "optionsAr": [
+        "المال والمكانة",
+        "العمر ومكان الولادة",
+        "الفصاحة والخط",
+        "العدالة والضبط"
+      ],
+      "answer": 3,
+      "explanation": "‘Adalah concerns uprightness; Dabt concerns accurate retention and transmission.",
+      "explanationAr": "العدالة تتعلق بالاستقامة، والضبط يتعلق بإتقان الحفظ والرواية."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What does Ahad mean when describing a Hadith report?",
+      "ar": "ماذا يعني وصف الحديث بأنه آحاد؟",
+      "options": [
+        "It does not reach the level of mass transmission (Tawatur)",
+        "It is necessarily fabricated",
+        "It has no narrator",
+        "It is always weak"
+      ],
+      "optionsAr": [
+        "لا يبلغ حد التواتر",
+        "هو موضوع بالضرورة",
+        "ليس له راوٍ",
+        "هو ضعيف دائماً"
+      ],
+      "answer": 0,
+      "explanation": "Ahad describes a report below the threshold of Tawatur; it is not automatically weak.",
+      "explanationAr": "الآحاد ما لم يبلغ حد التواتر، وليس ضعيفاً بالضرورة."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What is a Mursal Hadith in the common technical definition?",
+      "ar": "ما الحديث المرسل في التعريف الاصطلاحي المشهور؟",
+      "options": [
+        "A Companion omits the Prophet",
+        "A Tabi‘i attributes a report directly to the Prophet, omitting the Companion",
+        "A narrator changes the wording intentionally",
+        "A report has two different texts"
+      ],
+      "optionsAr": [
+        "أن يحذف الصحابي النبي",
+        "أن يرفع التابعي الحديث إلى النبي ويحذف الصحابي",
+        "أن يغير الراوي اللفظ عمداً",
+        "أن يكون للخبر متنان مختلفان"
+      ],
+      "answer": 1,
+      "explanation": "In the common definition, a Tabi‘i omits the Companion between himself and the Prophet.",
+      "explanationAr": "في التعريف المشهور يحذف التابعي الواسطة بينه وبين النبي، وهي الصحابي."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "To whom is a Maqtu‘ report attributed?",
+      "ar": "إلى من ينسب الخبر المقطوع؟",
+      "options": [
+        "The Prophet",
+        "A Companion",
+        "A Tabi‘i or someone below the Companion level",
+        "Allah as a Hadith Qudsi"
+      ],
+      "optionsAr": [
+        "النبي",
+        "الصحابي",
+        "إلى تابعي أو من دونه",
+        "الله بوصفه حديثاً قدسياً"
+      ],
+      "answer": 2,
+      "explanation": "Maqtu‘ is attributed to a Tabi‘i or later person, not to the Prophet.",
+      "explanationAr": "المقطوع ما أضيف إلى التابعي أو من دونه، وليس إلى النبي."
+    },
+    {
+      "subject": "hadith",
+      "level": "intermediate",
+      "en": "What does Marfu‘ mean when describing a Hadith?",
+      "ar": "ماذا يعني وصف الحديث بأنه مرفوع؟",
+      "options": [
+        "A report attributed to a Companion only",
+        "A report attributed to a Tabi‘i only",
+        "A report with no narrator",
+        "A report attributed to the Prophet"
+      ],
+      "optionsAr": [
+        "خبر منسوب إلى صحابي فقط",
+        "خبر منسوب إلى تابعي فقط",
+        "خبر بلا راوٍ",
+        "خبر منسوب إلى النبي"
+      ],
+      "answer": 3,
+      "explanation": "Marfu‘ describes a report attributed to the Prophet; the term alone does not guarantee that its chain is authentic or connected.",
+      "explanationAr": "المرفوع ما أضيف إلى النبي، ولا يدل الوصف وحده على صحة الإسناد أو اتصاله."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "Who wrote the famous commentary Fath al-Bari on Sahih al-Bukhari?",
+      "ar": "من ألّف الشرح المشهور فتح الباري على صحيح البخاري؟",
+      "options": [
+        "Ibn Hajar al-Asqalani",
+        "Imam an-Nawawi",
+        "Al-Qadi ‘Iyad",
+        "Badr al-Din al-‘Ayni"
+      ],
+      "optionsAr": [
+        "ابن حجر العسقلاني",
+        "الإمام النووي",
+        "القاضي عياض",
+        "بدر الدين العيني"
+      ],
+      "answer": 0,
+      "explanation": "Fath al-Bari is the celebrated commentary by Ahmad ibn Ali ibn Hajar al-Asqalani.",
+      "explanationAr": "فتح الباري شرح مشهور لأحمد بن علي بن حجر العسقلاني."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "Who authored Al-Minhaj, the well-known commentary on Sahih Muslim?",
+      "ar": "من ألّف المنهاج، الشرح المشهور لصحيح مسلم؟",
+      "options": [
+        "Ibn Hajar al-Asqalani",
+        "Imam an-Nawawi",
+        "Imam al-Qurtubi",
+        "Imam al-Dhahabi"
+      ],
+      "optionsAr": [
+        "ابن حجر العسقلاني",
+        "الإمام النووي",
+        "الإمام القرطبي",
+        "الإمام الذهبي"
+      ],
+      "answer": 1,
+      "explanation": "Al-Minhaj Sharh Sahih Muslim was written by Imam an-Nawawi.",
+      "explanationAr": "شرح صحيح مسلم المسمى المنهاج من تأليف الإمام النووي."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What is the principal distinction commonly made between Sahih and Hasan narrations?",
+      "ar": "ما الفرق الأساسي المشهور بين الحديث الصحيح والحسن؟",
+      "options": [
+        "Sahih has a Matn but Hasan has none",
+        "Hasan must be fabricated",
+        "The level of narrator precision, while both can be accepted",
+        "Sahih has no chain"
+      ],
+      "optionsAr": [
+        "الصحيح له متن والحسن بلا متن",
+        "الحسن لا بد أن يكون موضوعاً",
+        "درجة ضبط الرواة، مع إمكان قبول كليهما",
+        "الصحيح بلا إسناد"
+      ],
+      "answer": 2,
+      "explanation": "Both grades are generally accepted; Hasan usually has slightly lower narrator precision than Sahih.",
+      "explanationAr": "كلاهما مقبول عموماً، ويكون ضبط رواة الحسن أقل قليلاً من ضبط رواة الصحيح."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What is Hasan li-Ghayrihi?",
+      "ar": "ما معنى حسن لغيره؟",
+      "options": [
+        "A fabricated report supported by many copies",
+        "A Sahih report with no chain",
+        "A report whose meaning is unknown",
+        "A mildly weak report strengthened by supporting independent routes"
+      ],
+      "optionsAr": [
+        "حديث موضوع تؤيده نسخ كثيرة",
+        "حديث صحيح بلا إسناد",
+        "حديث مجهول المعنى",
+        "حديث ضعيف ضعفاً يسيراً تقويه طرق مستقلة"
+      ],
+      "answer": 3,
+      "explanation": "Hasan li-Ghayrihi gains acceptability through corroboration, provided the weakness is not severe.",
+      "explanationAr": "يرتقي الحسن لغيره بالشواهد والمتابعات إذا كان الضعف غير شديد."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "How should a fabricated Hadith be treated when teaching or quoting?",
+      "ar": "كيف ينبغي التعامل مع الحديث الموضوع عند التعليم أو النقل؟",
+      "options": [
+        "It must not be presented as an authentic saying of the Prophet",
+        "It may be quoted as authentic if its meaning is good",
+        "Its chain should be hidden",
+        "It automatically becomes Hasan"
+      ],
+      "optionsAr": [
+        "لا يجوز عرضه على أنه قول صحيح ثابت عن النبي",
+        "يجوز نسبته صحيحاً إذا كان معناه حسناً",
+        "ينبغي إخفاء إسناده",
+        "يصير حسناً تلقائياً"
+      ],
+      "answer": 0,
+      "explanation": "A fabricated report cannot be attributed as authentic; it may be mentioned to identify and warn against fabrication.",
+      "explanationAr": "لا يجوز نسبة الموضوع إلى النبي على أنه صحيح، ويذكر للتحذير من وضعه وبيان حاله."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "Which of the following is NOT a valid reason for a narrator to be considered weak (Da‘if)?",
+      "ar": "أيّ مما يأتي ليس سبباً صحيحاً للحكم على الراوي بالضعف؟",
+      "options": [
+        "Frequent serious errors in transmission",
+        "Living outside Makkah or Madinah",
+        "Being accused of dishonesty",
+        "Poor retention that affects accuracy"
+      ],
+      "optionsAr": [
+        "كثرة الأخطاء الجسيمة في الرواية",
+        "السكن خارج مكة أو المدينة",
+        "اتهامه بالكذب",
+        "ضعف الحفظ المؤثر في الدقة"
+      ],
+      "answer": 1,
+      "explanation": "A narrator’s place of residence is not, by itself, a criterion of weakness.",
+      "explanationAr": "مكان إقامة الراوي ليس في ذاته معياراً للحكم عليه بالضعف."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What does Gharib mean in Hadith terminology?",
+      "ar": "ماذا يعني غريب في اصطلاح الحديث؟",
+      "options": [
+        "A report with an unusual or strange meaning only",
+        "A report narrated by every Companion",
+        "A report with a point in its chain where only one narrator transmits it",
+        "A report without a Matn"
+      ],
+      "optionsAr": [
+        "حديث ذو معنى غريب فقط",
+        "حديث رواه كل الصحابة",
+        "حديث ينفرد راوٍ بروايته في موضع من الإسناد",
+        "حديث بلا متن"
+      ],
+      "answer": 2,
+      "explanation": "Gharib concerns singularity in transmission at some point in the chain, not necessarily unusual wording.",
+      "explanationAr": "الغريب يتعلق بالتفرد في الرواية في موضع من الإسناد، وليس بغرابة اللفظ بالضرورة."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What does Munqati‘ generally describe?",
+      "ar": "ماذا يصف مصطلح المنقطع عموماً؟",
+      "options": [
+        "A chain with only reliable narrators",
+        "A report narrated by many routes",
+        "A report attributed to Allah",
+        "A report whose chain has an interruption"
+      ],
+      "optionsAr": [
+        "إسناد رواته كلهم ثقات",
+        "حديث روي من طرق كثيرة",
+        "حديث منسوب إلى الله",
+        "حديث وقع انقطاع في إسناده"
+      ],
+      "answer": 3,
+      "explanation": "Munqati‘ is a general description of an interrupted chain; detailed usage can vary among scholars.",
+      "explanationAr": "المنقطع وصف عام للإسناد الذي وقع فيه انقطاع، وقد تختلف تفاصيل استعماله."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "How are Hadiths commonly arranged in books of Sunan and Musannaf?",
+      "ar": "كيف ترتب الأحاديث غالباً في كتب السنن والمصنفات؟",
+      "options": [
+        "By chapters of legal and practical topics",
+        "By the narrators’ birth dates",
+        "Only by alphabetical order of Matn",
+        "By geographical distance between cities"
+      ],
+      "optionsAr": [
+        "على أبواب المسائل الفقهية والعملية",
+        "بحسب تواريخ ولادة الرواة",
+        "حسب الترتيب الهجائي للمتون فقط",
+        "بحسب المسافة بين المدن"
+      ],
+      "answer": 0,
+      "explanation": "Sunan and Musannaf works are commonly organised by subject chapters, with differences in scope and arrangement.",
+      "explanationAr": "ترتب كتب السنن والمصنفات غالباً على أبواب الموضوعات، مع اختلافها في النطاق والترتيب."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What is a common organising feature of a Mu‘jam Hadith collection?",
+      "ar": "ما السمة الشائعة في ترتيب كتب المعاجم الحديثية؟",
+      "options": [
+        "Arrangement only by legal rulings",
+        "Arrangement around names of Companions, teachers or other named authorities",
+        "Arrangement by Qur’anic surah length",
+        "Arrangement by narrator age"
+      ],
+      "optionsAr": [
+        "الترتيب بحسب الأحكام الفقهية فقط",
+        "الترتيب على أسماء الصحابة أو الشيوخ أو الأعلام",
+        "الترتيب بحسب طول السور",
+        "الترتيب بحسب أعمار الرواة"
+      ],
+      "answer": 1,
+      "explanation": "Mu‘jam collections commonly organise reports by named authorities, though the precise scheme differs.",
+      "explanationAr": "ترتب المعاجم غالباً على أسماء الشيوخ أو الصحابة ونحوهم، وتختلف طريقة الترتيب."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What does Ar-Rihlah fi Talab al-Hadith refer to?",
+      "ar": "إلى ماذا تشير الرحلة في طلب الحديث؟",
+      "options": [
+        "Moving books between libraries only",
+        "Travelling to perform Hajj",
+        "Travelling to meet transmitters, hear reports and verify transmission",
+        "Memorising poetry while travelling"
+      ],
+      "optionsAr": [
+        "نقل الكتب بين المكتبات فقط",
+        "السفر لأداء الحج",
+        "السفر للقاء الرواة وسماع الحديث والتحقق من نقله",
+        "حفظ الشعر أثناء السفر"
+      ],
+      "answer": 2,
+      "explanation": "Hadith scholars travelled to hear directly from transmitters, compare reports and examine chains.",
+      "explanationAr": "كان علماء الحديث يرحلون للسماع من الرواة ومقارنة الروايات والنظر في الأسانيد."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What is an Isnad ‘Ali?",
+      "ar": "ما الإسناد العالي؟",
+      "options": [
+        "A chain containing only senior scholars",
+        "A chain with the longest possible route",
+        "A chain that is automatically authentic",
+        "A chain with fewer intermediaries to the source, relative to another chain"
+      ],
+      "optionsAr": [
+        "إسناد لا يضم إلا كبار العلماء",
+        "إسناد هو الأطول طريقاً",
+        "إسناد صحيح تلقائياً",
+        "إسناد يقل فيه عدد الوسائط إلى المصدر مقارنة بغيره"
+      ],
+      "answer": 3,
+      "explanation": "An ‘Ali chain is shorter relative to another; shortness alone does not establish authenticity.",
+      "explanationAr": "الإسناد العالي أقصر من غيره، ولا يكفي قصره وحده للحكم بالصحة."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What is a central purpose of examining the Isnad?",
+      "ar": "ما الغرض الأساسي من دراسة الإسناد؟",
+      "options": [
+        "To assess the route of transmission and the reliability of its narrators",
+        "To determine the beauty of the calligraphy",
+        "To identify the author’s preferred language",
+        "To count the words in the Matn"
+      ],
+      "optionsAr": [
+        "فحص طريق الرواية وموثوقية رواتها",
+        "تحديد جمال الخط",
+        "معرفة اللغة المفضلة للمؤلف",
+        "عد كلمات المتن"
+      ],
+      "answer": 0,
+      "explanation": "Isnad criticism helps scholars trace transmission and evaluate narrators and continuity.",
+      "explanationAr": "يساعد نقد الإسناد العلماء على تتبع الرواية وتقويم الرواة واتصال السند."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "In references such as Bulugh al-Maram, what does Rawahu as-Sab‘ah (Narrated by the Seven) refer to?",
+      "ar": "في مراجع مثل بلوغ المرام، إلى من يشير قولهم رواه السبعة؟",
+      "options": [
+        "The four Sunni legal Imams and three others",
+        "Ahmad, al-Bukhari, Muslim, Abu Dawud, at-Tirmidhi, an-Nasa’i and Ibn Majah",
+        "The authors of the six books plus al-Muwatta only",
+        "Seven unnamed Companion narrators"
+      ],
+      "optionsAr": [
+        "الأئمة الفقهاء الأربعة وثلاثة غيرهم",
+        "أحمد والبخاري ومسلم وأبو داود والترمذي والنسائي وابن ماجه",
+        "أصحاب الكتب الستة ومالك فقط",
+        "سبعة رواة من الصحابة غير مسمين"
+      ],
+      "answer": 1,
+      "explanation": "In this convention, the seven are Ahmad and the six well-known compilers listed in the answer.",
+      "explanationAr": "في هذا الاصطلاح، السبعة هم أحمد وأصحاب الكتب الستة المذكورون."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "Which statement best describes the Qur’an compared with a Hadith Qudsi in common Sunni teaching?",
+      "ar": "أي عبارة تصف الفرق بين القرآن والحديث القدسي في التعليم السني الشائع؟",
+      "options": [
+        "Both are Qur’an and recited as such in prayer",
+        "A Hadith Qudsi replaces a Qur’anic verse",
+        "The Qur’an is recited as Qur’an in prayer; a Hadith Qudsi is not part of the Qur’an",
+        "The Qur’an is attributed to Companions"
+      ],
+      "optionsAr": [
+        "كلاهما قرآن ويتلى في الصلاة كذلك",
+        "الحديث القدسي يحل محل آية قرآنية",
+        "القرآن يُتلى في الصلاة قرآناً، والحديث القدسي ليس من القرآن",
+        "القرآن منسوب إلى الصحابة"
+      ],
+      "answer": 2,
+      "explanation": "The Qur’an has its distinct revealed wording and status; Hadith Qudsi reports are not Qur’anic text.",
+      "explanationAr": "للقرآن لفظه المنزل ومكانته الخاصة، أما الحديث القدسي فليس نصاً قرآنياً."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What does Thiqah mean when describing a Hadith narrator?",
+      "ar": "ماذا تعني كلمة ثقة عند وصف راوي الحديث؟",
+      "options": [
+        "A narrator known only by birthplace",
+        "A narrator whose reports are all fabricated",
+        "A narrator who never reports from anyone",
+        "A reliable narrator combining uprightness and precision"
+      ],
+      "optionsAr": [
+        "راوٍ لا يعرف إلا بمكان ولادته",
+        "راوٍ جميع رواياته موضوعة",
+        "راوٍ لا يروي عن أحد",
+        "راوٍ موثوق يجمع العدالة والضبط"
+      ],
+      "answer": 3,
+      "explanation": "Thiqah generally indicates a narrator judged reliable in both uprightness and precision.",
+      "explanationAr": "الثقة هو الراوي الموثوق في عدالته وضبطه عموماً."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What is the main purpose of Ibn Hajar’s Bulugh al-Maram?",
+      "ar": "ما الغرض الأساسي من كتاب بلوغ المرام لابن حجر؟",
+      "options": [
+        "Collecting Hadith evidence relevant to legal rulings",
+        "Collecting biographies of poets",
+        "Explaining Qur’anic grammar only",
+        "Listing the names of all Companions"
+      ],
+      "optionsAr": [
+        "جمع أحاديث الاستدلال للأحكام الفقهية",
+        "جمع تراجم الشعراء",
+        "شرح النحو القرآني فقط",
+        "حصر أسماء جميع الصحابة"
+      ],
+      "answer": 0,
+      "explanation": "Bulugh al-Maram gathers reports used as evidence in chapters of Islamic jurisprudence.",
+      "explanationAr": "يجمع بلوغ المرام أحاديث يستدل بها في أبواب الفقه الإسلامي."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "According to the majority position of Sunni Hadith scholarship, how are the Companions generally regarded?",
+      "ar": "بحسب قول جمهور علماء الحديث من أهل السنة، كيف يُنظر إلى الصحابة عموماً؟",
+      "options": [
+        "As all specialists in every science",
+        "As upright (‘udul) transmitters",
+        "As narrators whose reports are all weak",
+        "As people whose names must be omitted"
+      ],
+      "optionsAr": [
+        "بأنهم متخصصون في كل العلوم",
+        "بأنهم عدول",
+        "بأن رواياتهم كلها ضعيفة",
+        "بأن أسماءهم يجب حذفها"
+      ],
+      "answer": 1,
+      "explanation": "The majority Sunni position regards the Companions as upright; this is a stated scholarly position.",
+      "explanationAr": "يرى جمهور أهل السنة عدالة الصحابة، وهذا تقرير لموقف علمي مشهور."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "In Hadith terminology, what is a Mutabi‘?",
+      "ar": "ما المتابع في اصطلاح الحديث؟",
+      "options": [
+        "A report supporting it through a different Companion, always called Shahid",
+        "A narrator who explains difficult vocabulary",
+        "A corroborating narration through another chain that supports a narrator’s report",
+        "A report with no chain"
+      ],
+      "optionsAr": [
+        "رواية تؤيده عن صحابي آخر وتسمى دائماً شاهداً",
+        "راوٍ يشرح غريب الألفاظ",
+        "رواية من طريق آخر تتابع رواية راوٍ وتؤيدها",
+        "خبر بلا إسناد"
+      ],
+      "answer": 2,
+      "explanation": "A Mutabi‘ supports a report through another route, commonly within the same Companion’s transmission; Shahid is commonly used for support through another Companion.",
+      "explanationAr": "المتابع يؤيد الرواية من طريق آخر، وغالباً عن الصحابي نفسه؛ والشاهد يكون غالباً من حديث صحابي آخر."
+    },
+    {
+      "subject": "hadith",
+      "level": "advanced",
+      "en": "What does Takhrij of a Hadith involve?",
+      "ar": "ماذا يتضمن تخريج الحديث؟",
+      "options": [
+        "Translating it into several languages only",
+        "Removing its chain from a book",
+        "Arranging its words alphabetically",
+        "Tracing it to source collections and identifying its chains and grading"
+      ],
+      "optionsAr": [
+        "ترجمته إلى لغات متعددة فقط",
+        "حذف إسناده من الكتاب",
+        "ترتيب ألفاظه هجائياً",
+        "عزوه إلى مصادره وبيان أسانيده ودرجته"
+      ],
+      "answer": 3,
+      "explanation": "Takhrij identifies where a report is recorded and examines its routes and scholarly grading.",
+      "explanationAr": "التخريج يبين مصادر الحديث وطرقه وما ذكره العلماء في درجته."
     }
   ]
 }

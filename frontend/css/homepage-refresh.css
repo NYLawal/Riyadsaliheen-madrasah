@@ -1309,10 +1309,11 @@ body.programmes-page .programmes-hero .programmes-eyebrow {
 body.programmes-page .programmes-hero h1 {
   max-width: 700px;
   color: #fff;
-  font-size: clamp(2.7rem, 5.2vw, 4.5rem);
+  font-size: clamp(2.35rem, 4.5vw, 3.8rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -1.5px;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  margin-top: 32px;
   margin-bottom: 22px;
 }
 
@@ -1460,7 +1461,7 @@ body.programmes-page .programmes-art-dot-two {
 
 @media (max-width: 575.98px) {
   body.programmes-page .programmes-hero h1 {
-    font-size: clamp(2.35rem, 10vw, 3.2rem);
+    font-size: clamp(2rem, 8vw, 2.7rem);
     letter-spacing: -.8px;
   }
 
