@@ -1308,13 +1308,14 @@ body.programmes-page .programmes-hero .programmes-eyebrow {
 
 body.programmes-page .programmes-hero h1 {
   max-width: 700px;
-  color: #fff;
-  font-size: clamp(2.35rem, 4.5vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -1.2px;
-  margin-top: 32px;
   margin-bottom: 22px;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+body.programmes-page .programmes-hero h1 span {
+  color: #d6bd7c;
 }
 
 body.programmes-page .programmes-gold-line {
@@ -1460,11 +1461,6 @@ body.programmes-page .programmes-art-dot-two {
 }
 
 @media (max-width: 575.98px) {
-  body.programmes-page .programmes-hero h1 {
-    font-size: clamp(2rem, 8vw, 2.7rem);
-    letter-spacing: -.8px;
-  }
-
   body.programmes-page .programmes-hero-description {
     font-size: .98rem;
   }
@@ -4231,3 +4227,311 @@ body.donate-page #staticBackdrop .modal-footer .btn:hover {
   transform: translateY(-3px);
 }
 
+/* ONLINE STUDIES — COMING SOON PAGE */
+
+body.online-studies-page {
+  background: #f4f6f1;
+}
+
+body.online-studies-page .online-studies-hero {
+  min-height: 620px;
+  padding: clamp(45px, 7vw, 85px) 0;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(214, 189, 124, 0.15), transparent 27%),
+    #f4f6f1;
+}
+
+body.online-studies-page .online-studies-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
+  grid-template-areas:
+    "label visual"
+    "title visual"
+    "copy visual"
+    "copy2 visual"
+    "action visual";
+  align-items: center;
+  column-gap: clamp(35px, 5vw, 70px);
+  row-gap: 0;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(35px, 5vw, 65px);
+  border: 1px solid rgba(34, 75, 49, 0.08);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 22px 65px rgba(31, 59, 39, 0.09);
+}
+
+body.online-studies-page .online-studies-label {
+  grid-area: label;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 9px 15px;
+  border: 1px solid rgba(173, 139, 64, 0.3);
+  border-radius: 50px;
+  background: #fbf7eb;
+  color: #876b2e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+body.online-studies-page .online-studies-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #b38c3f;
+  box-shadow: 0 0 0 4px rgba(179, 140, 63, 0.13);
+}
+
+body.online-studies-page .online-studies-content h1 {
+  grid-area: title;
+  max-width: 540px;
+  margin: 0 0 20px;
+  color: #193e2a;
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+body.online-studies-page .online-studies-content h1 span {
+  display: block;
+  color: #b28b42;
+}
+
+body.online-studies-page .online-studies-content p {
+  max-width: 540px;
+  margin: 0 0 17px;
+  color: #59645b;
+  font-size: 1rem;
+  line-height: 1.85;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+body.online-studies-page .online-studies-content p:nth-of-type(1) {
+  grid-area: copy;
+}
+
+body.online-studies-page .online-studies-content p:nth-of-type(2) {
+  grid-area: copy2;
+}
+
+body.online-studies-page .online-studies-button {
+  grid-area: action;
+  justify-self: start;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 13px 27px;
+  border: 1px solid #1d4b30;
+  border-radius: 7px;
+  background: #1d4b30;
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  visibility: visible;
+  opacity: 1;
+  transition: background 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+}
+
+body.online-studies-page .online-studies-button:hover {
+  border-color: #b28b42;
+  background: #b28b42;
+  color: #172f20;
+  transform: translateY(-3px);
+}
+
+body.online-studies-page .online-studies-visual {
+  grid-area: visual;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(218, 191, 125, 0.18), transparent 28%),
+    linear-gradient(145deg, #173d2a, #24583a 58%, #102f20);
+}
+
+body.online-studies-page .online-studies-visual-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(76%, 300px);
+  min-height: 290px;
+  padding: 30px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+body.online-studies-page .visual-overline {
+  color: #e4d2a4;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+body.online-studies-page .visual-emblem {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: 25px 0 18px;
+  border: 1px solid rgba(230, 207, 155, 0.7);
+  border-radius: 50%;
+  color: #e6cf9b;
+  font-family: Georgia, serif;
+  font-size: 3.8rem;
+}
+
+body.online-studies-page .visual-school-name {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+body.online-studies-page .visual-card-line {
+  width: 45px;
+  height: 2px;
+  margin: 17px 0 13px;
+  background: #d6bd7c;
+}
+
+body.online-studies-page .visual-card-caption {
+  color: rgba(255,255,255,.78);
+  font-size: 0.83rem;
+}
+
+body.online-studies-page .visual-orbit {
+  position: absolute;
+  border: 1px solid rgba(230, 207, 155, 0.2);
+  border-radius: 50%;
+}
+
+body.online-studies-page .visual-orbit-one {
+  width: 390px;
+  height: 390px;
+}
+
+body.online-studies-page .visual-orbit-two {
+  width: 320px;
+  height: 320px;
+}
+
+body.online-studies-page .visual-decoration {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d6bd7c;
+  box-shadow: 0 0 22px rgba(214, 189, 124, 0.65);
+}
+
+body.online-studies-page .visual-decoration-one {
+  top: 16%;
+  left: 16%;
+}
+
+body.online-studies-page .visual-decoration-two {
+  right: 15%;
+  bottom: 17%;
+  width: 7px;
+  height: 7px;
+}
+
+@media (max-width: 767.98px) {
+  body.online-studies-page .online-studies-hero {
+  min-height: auto;
+  padding: 105px 0 48px;
+}
+
+  body.online-studies-page .online-studies-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 28px 24px 25px;
+    border-radius: 20px;
+  }
+
+  body.online-studies-page .online-studies-label {
+    align-self: flex-start;
+    display: inline-flex;
+    visibility: visible;
+    opacity: 1;
+    margin: 0 0 16px;
+  }
+
+  body.online-studies-page .online-studies-content h1 {
+    margin-bottom: 18px;
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
+  }
+
+  body.online-studies-page .online-studies-content p {
+    width: 100%;
+    margin-bottom: 16px;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  body.online-studies-page .online-studies-button {
+    align-self: flex-start;
+    margin: 8px 0 25px;
+  }
+
+  body.online-studies-page .online-studies-visual {
+    display: none;
+  }
+
+  body.online-studies-page .online-studies-visual-card {
+    width: min(78%, 280px);
+    min-height: 235px;
+  }
+
+  body.online-studies-page .visual-emblem {
+    width: 76px;
+    height: 76px;
+    margin: 18px 0 14px;
+    font-size: 3.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  body.online-studies-page .online-studies-content {
+    padding: 25px 19px 21px;
+  }
+
+  body.online-studies-page .online-studies-visual {
+    min-height: 275px;
+  }
+}

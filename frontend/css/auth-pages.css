@@ -254,6 +254,13 @@ body.auth-page a:hover {
   text-decoration: underline;
 }
 
+body.auth-page .site-navbar a:hover,
+body.auth-page .site-navbar .dropdown-item:focus,
+body.auth-page .site-navbar .dropdown-item:active {
+  text-decoration: none !important;
+}
+
+
 body.auth-page .password-change {
   color: #78847b;
   font-size: 12px;
