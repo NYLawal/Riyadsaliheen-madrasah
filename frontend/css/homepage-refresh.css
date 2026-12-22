@@ -1275,88 +1275,6 @@ body.programmes-page {
 
 body.programmes-page .programmes-hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 390px;
-  padding: 125px 0 75px;
-  overflow: hidden;
-  isolation: isolate;
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 82% 45%, rgba(203, 170, 75, .18), transparent 38%),
-    linear-gradient(115deg, #102c20 0%, #173c2b 58%, #10291f 100%);
-}
-
-body.programmes-page .programmes-hero::after {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  right: -130px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 1px solid rgba(203, 170, 75, .22);
-  border-radius: 50%;
-  z-index: -1;
-}
-
-body.programmes-page .programmes-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  text-align: center;
-}
-
-body.programmes-page .programmes-eyebrow {
-  color: #e5cb83;
-  font-size: .82rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
-}
-
-body.programmes-page .programmes-hero h1 {
-  color: #fff;
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.1;
-  margin-bottom: 18px;
-}
-
-body.programmes-page .programmes-hero-content>p:not(.programmes-eyebrow) {
-  max-width: 680px;
-  margin: 0 auto 28px;
-  color: #e4e9e4;
-  font-size: 1.08rem;
-  line-height: 1.8;
-}
-
-body.programmes-page .programmes-gold-line {
-  display: block;
-  width: 72px;
-  height: 4px;
-  margin: 0 auto 22px;
-  background: #cbaa64;
-}
-
-body.programmes-page .programmes-hero-btn {
-  padding: 11px 25px;
-  border: 1px solid #cbaa64;
-  border-radius: 5px;
-  background: #cbaa64;
-  color: #203b26;
-  font-weight: 700;
-}
-
-body.programmes-page .programmes-hero-btn:hover {
-  background: transparent;
-  color: #fff;
-  border-color: #e9d69e;
-}
-
-
-body.programmes-page .programmes-hero {
-  position: relative;
   overflow: hidden;
   isolation: isolate;
   min-height: 510px;
@@ -1380,7 +1298,7 @@ body.programmes-page .programmes-hero-content {
   text-align: left;
 }
 
-body.programmes-page .programmes-eyebrow {
+body.programmes-page .programmes-hero .programmes-eyebrow {
   color: #dfc17a;
   font-size: .78rem;
   font-weight: 700;
@@ -1612,8 +1530,7 @@ body.programmes-page .programme-card h3 {
   margin: 12px 0 18px;
 }
 
-body.programmes-page .programme-card>p,
-body.programmes-page .programme-subsection p {
+body.programmes-page .programme-card>p {
   color: #68736b;
   line-height: 1.8;
 }
@@ -1643,21 +1560,6 @@ body.programmes-page .programme-schedule {
 
 body.programmes-page .programme-schedule strong {
   color: #173c2b;
-}
-
-body.programmes-page .programme-subsection {
-  margin-top: 20px;
-  padding: 18px;
-  border: 1px solid #e8ece5;
-  border-radius: 8px;
-  background: #fbfcfa;
-}
-
-body.programmes-page .programme-subsection h4 {
-  color: #285c35;
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 9px;
 }
 
 body.programmes-page .programme-subsection span {
@@ -1952,6 +1854,10 @@ body.programmes-page .programme-mini-schedule>div {
   padding: 0;
 }
 
+body.programmes-page .programme-mini-schedule>div {
+  padding: 2px 0;
+}
+
 body.programmes-page .programme-schedule-row span,
 body.programmes-page .programme-mini-schedule span {
   flex: 0 0 auto;
@@ -2004,7 +1910,9 @@ body.programmes-page .programme-subsection h4 {
   margin: 0;
   color: #285c35;
   font-size: 1rem;
+  font-weight: 700;
 }
+
 
 body.programmes-page .programme-subsection p {
   margin-bottom: 10px;
@@ -2017,10 +1925,6 @@ body.programmes-page .programme-mini-schedule {
   padding: 8px 11px;
   border-radius: 6px;
   background: #f1f5ee;
-}
-
-body.programmes-page .programme-mini-schedule>div {
-  padding: 2px 0;
 }
 
 body.programmes-page .programme-mini-schedule span,
@@ -2115,10 +2019,6 @@ body.programmes-page .programme-schedule-icon {
   color: #b08b3c;
 }
 
-body.programmes-page .programme-stage {
-  border-left-color: #cbaa64;
-}
-
 body.programmes-page .programme-focus-list span::before {
   background: #cbaa64;
 }
@@ -2185,7 +2085,7 @@ body.programmes-page .programmes-subjects-heading {
   text-align: center;
 }
 
-body.programmes-page .programmes-eyebrow {
+body.programmes-page .programmes-subjects-heading .programmes-eyebrow {
   display: inline-block;
   margin-bottom: 14px;
   color: #a98743;
@@ -2251,6 +2151,11 @@ body.programmes-page .programme-subject-card p {
   text-align: justify;
 }
 
+body.programmes-page .programmes-courses {
+  padding: 60px 0;
+  background: linear-gradient(180deg, #f0f4ed 0%, #fdfdfc 100%);
+}
+
 @media (max-width: 767.98px) {
   body.programmes-page .programmes-courses {
     padding: 65px 0;
@@ -2266,28 +2171,9 @@ body.programmes-page .programme-subject-card p {
   }
 }
 
-/* Subtle entrance animation for subject cards */
-body.programmes-page .programme-subject-card {
-  animation: subjectCardReveal 0.6s ease both;
-}
-
-body.programmes-page .programmes-subjects-grid>div:nth-child(3n + 1) .programme-subject-card {
-  animation-delay: 0.05s;
-}
-
-body.programmes-page .programmes-subjects-grid>div:nth-child(3n + 2) .programme-subject-card {
-  animation-delay: 0.12s;
-}
-
-body.programmes-page .programmes-subjects-grid>div:nth-child(3n) .programme-subject-card {
-  animation-delay: 0.19s;
-}
 
 
-body.programmes-page .programmes-courses {
-  padding: 60px 0;
-  background: linear-gradient(180deg, #f0f4ed 0%, #fdfdfc 100%);
-}
+
 
 /* Scroll reveal for programme and subject cards */
 body.programmes-page .programme-pathway-card,
@@ -4021,7 +3907,7 @@ body.donate-page #staticBackdrop .modal-footer .btn:hover {
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 38px;
+  margin-bottom: 8px;
 }
 
 .gallery-page .gallery-view {
