@@ -1097,3 +1097,95 @@ body.riyad-portal-page {
     font-size: 1.65rem;
   }
 }
+
+/* Programme section and class structure */
+.structure-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 15px 0;
+}
+.structure-create-form {
+  padding: 20px;
+  margin-bottom: 22px;
+  border: 1px solid #e5ebe6;
+  border-radius: 9px;
+  background: #fbfdfb;
+}
+.structure-create-form h4,
+.structure-classes-heading h5 {
+  margin: 0;
+  color: var(--portal-green);
+  font-size: 15px;
+  font-weight: 800;
+}
+.structure-section-card {
+  padding: 20px;
+  margin-top: 15px;
+  border: 1px solid var(--portal-border);
+  border-left: 4px solid var(--portal-gold);
+  border-radius: 9px;
+  background: #fff;
+}
+.structure-item-heading,
+.structure-classes-heading,
+.structure-class-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.structure-item-title h4 {
+  margin: 0;
+  color: var(--portal-green);
+  font-size: 16px;
+  font-weight: 800;
+}
+.structure-arabic {
+  display: block;
+  margin: 5px 0 0;
+  color: #64776a;
+  font-size: 14px;
+}
+.structure-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.structure-status-select {
+  width: auto;
+  min-width: 125px;
+  min-height: 38px;
+  font-size: 12px;
+}
+.structure-classes {
+  margin-top: 18px;
+  padding: 17px;
+  border-radius: 8px;
+  background: #f7faf7;
+}
+.structure-classes-heading {
+  margin-bottom: 12px;
+}
+.structure-class-list {
+  display: grid;
+  gap: 8px;
+}
+.structure-class-row {
+  padding: 12px;
+  border: 1px solid #e3ebe3;
+  border-radius: 7px;
+  background: #fff;
+}
+.structure-class-name strong {
+  display: block;
+  color: #315c43;
+  font-size: 13px;
+}
+@media (max-width: 767px) {
+  .structure-form-grid { grid-template-columns: 1fr; }
+  .structure-item-heading,
+  .structure-class-row { align-items: flex-start; flex-direction: column; }
+  .structure-actions { width: 100%; }
+}
