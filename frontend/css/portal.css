@@ -1097,3 +1097,101 @@ body.riyad-portal-page {
     font-size: 1.65rem;
   }
 }
+
+
+/* Programme structure management */
+.academic-structure-panel {
+  margin-top: 2rem;
+}
+.academic-structure-panel > .academic-session-heading {
+  margin-bottom: 1rem;
+}
+.structure-editor {
+  margin: 1rem 0;
+}
+.structure-editor h4 {
+  margin: 0 0 1rem;
+  color: #174b35;
+  font-weight: 700;
+}
+.structure-form-actions {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  flex-wrap: wrap;
+}
+.structure-item-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.structure-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem;
+  background: #fff;
+  border: 1px solid #e3eae1;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(25,65,43,.05);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.structure-item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(25,65,43,.1);
+}
+.structure-item-heading {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: .4rem;
+  min-width: 0;
+}
+.structure-item-title h5 {
+  margin: 0 0 .25rem;
+  color: #174b35;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.structure-item-code {
+  color: #66736a;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.structure-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.structure-item-actions .programme-status-select {
+  width: 125px;
+}
+.structure-manage-button {
+  padding: .48rem .75rem;
+  border: 1px solid #b18a32;
+  border-radius: 7px;
+  background: #fffaf0;
+  color: #765817;
+  font-size: .82rem;
+  font-weight: 650;
+}
+.structure-manage-button:hover {
+  background: #f7edcf;
+}
+@media (max-width: 767px) {
+  .structure-item-list {
+    grid-template-columns: 1fr;
+  }
+  .structure-item-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .structure-item-actions {
+    justify-content: flex-start;
+  }
+}

@@ -370,6 +370,21 @@
 
   let manageableProgrammes = [];
   let selectedProgrammeId = "";
+  let programmeSections = [];
+  let programmeClasses = [];
+  let selectedSectionId = "";
+  let editingSectionId = "";
+  let editingClassId = "";
+
+  const sectionForm = document.getElementById("section-form");
+  const sectionList = document.getElementById("section-list");
+  const sectionSave = document.getElementById("section-save");
+  const sectionCancel = document.getElementById("section-cancel");
+  const classManagement = document.getElementById("class-management");
+  const classForm = document.getElementById("class-form");
+  const classList = document.getElementById("class-list");
+  const classSave = document.getElementById("class-save");
+  const classCancel = document.getElementById("class-cancel");
 
   function escapeAcademicText(value) {
     return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -641,12 +656,6 @@
       programme.name?.english || "";
     document.getElementById("programme-name-ar").value =
       programme.name?.arabic || "";
-
-    document.getElementById("programme-description-en").value =
-      programme.description?.english || "";
-    document.getElementById("programme-description-ar").value =
-      programme.description?.arabic || "";
-
     programmeFormHeading.textContent = `Edit ${programme.code}`;
     programmeSaveButton.textContent = "Save Changes";
     programmeCancelEdit.hidden = false;
@@ -666,11 +675,6 @@
       arabic: document.getElementById("programme-name-ar").value.trim()
     };
 
-    const description = {
-      english: document.getElementById("programme-description-en").value.trim(),
-      arabic: document.getElementById("programme-description-ar").value.trim()
-    };
-
     if (!name.english && !name.arabic) {
       await Swal.fire({
         icon: "warning",
@@ -681,10 +685,7 @@
       return;
     }
 
-    const data = {
-      name,
-      description
-    };
+    const data = { name };
 
     data.code = document
       .getElementById("programme-code")
@@ -857,7 +858,7 @@
         programmeSelect.value =
           manageableProgrammes[0]._id || manageableProgrammes[0].id;
         selectedProgrammeId = programmeSelect.value;
-        await loadAcademicSessions();
+        await Promise.all([loadAcademicSessions(), loadProgrammeSections()]);
       } else {
         selectedProgrammeId = "";
         sessionList.innerHTML =
@@ -1098,7 +1099,7 @@
 
   programmeSelect?.addEventListener("change", async () => {
     selectedProgrammeId = programmeSelect.value;
-    await loadAcademicSessions();
+    await Promise.all([loadAcademicSessions(), loadProgrammeSections()]);
   });
 
   sessionForm?.addEventListener("submit", async (event) => {
@@ -1276,6 +1277,317 @@
 
   refreshSessionsButton?.addEventListener("click", loadAcademicSessions);
 
+
+  // -------------------------------------------------------
+  // Programme Structure: Sections and Classes
+  // -------------------------------------------------------
+
+  function structureName(value) {
+    return academicName(value) || "Unnamed";
+  }
+
+  function resetSectionForm() {
+    sectionForm.reset();
+    editingSectionId = "";
+    sectionSave.textContent = "Create Section";
+    sectionCancel.hidden = true;
+    document.getElementById("section-code").disabled = false;
+  }
+
+  function resetClassForm() {
+    classForm.reset();
+    editingClassId = "";
+    classSave.textContent = "Create Class";
+    classCancel.hidden = true;
+    document.getElementById("class-code").disabled = false;
+  }
+
+  function renderStructureItems(items, container, type) {
+    container.replaceChildren();
+
+    if (!items.length) {
+      container.appendChild(createElement(
+        "div",
+        "portal-empty",
+        type === "section"
+          ? "No sections have been created for this programme yet."
+          : "No classes have been created in this section yet."
+      ));
+      return;
+    }
+
+    items.forEach((item) => {
+      const id = item._id || item.id;
+      const card = createElement("article", "structure-item-card");
+      const heading = createElement("div", "structure-item-heading");
+      const titleWrap = createElement("div", "structure-item-title");
+      const title = createElement("h5", "", structureName(item.name));
+      titleWrap.appendChild(title);
+
+      if (item.name?.arabic) {
+        const arabic = createElement("span", "programme-arabic-name", item.name.arabic);
+        arabic.lang = "ar";
+        arabic.dir = "rtl";
+        titleWrap.appendChild(arabic);
+      }
+
+      const meta = createElement("span", "structure-item-code", item.code || "—");
+      const status = createElement("span", `programme-status programme-status-${item.status || "unknown"}`, item.status || "unknown");
+      heading.append(titleWrap, meta, status);
+
+      const actions = createElement("div", "structure-item-actions");
+      const edit = createElement("button", "programme-edit", "Edit");
+      edit.type = "button";
+      edit.dataset.action = "edit";
+      edit.dataset.id = id;
+      const statusSelect = document.createElement("select");
+      statusSelect.className = "form-select programme-status-select";
+      statusSelect.dataset.action = "status";
+      statusSelect.dataset.id = id;
+      statusSelect.setAttribute("aria-label", `Change ${type} status for ${item.code || structureName(item.name)}`);
+      ["active", "suspended", "archived"].forEach((value) => {
+        const option = new Option(value.charAt(0).toUpperCase() + value.slice(1), value);
+        option.selected = value === item.status;
+        statusSelect.add(option);
+      });
+      actions.append(edit, statusSelect);
+
+      if (type === "section") {
+        const manage = createElement("button", "structure-manage-button", "Manage Classes");
+        manage.type = "button";
+        manage.dataset.action = "classes";
+        manage.dataset.id = id;
+        actions.appendChild(manage);
+      }
+
+      card.append(heading, actions);
+      container.appendChild(card);
+    });
+  }
+
+  async function loadProgrammeSections() {
+    if (!selectedProgrammeId) {
+      sectionList.replaceChildren(createElement("div", "portal-empty", "Choose a programme to load its sections."));
+      classManagement.hidden = true;
+      return;
+    }
+
+    sectionList.replaceChildren(createElement("div", "portal-loading", "Loading sections..."));
+    try {
+      const response = await academicRequest(
+        "get",
+        `/academics/sections/programme/${encodeURIComponent(selectedProgrammeId)}`
+      );
+      programmeSections = extractArray(responsePayload(response), ["sections", "items", "results"]);
+      renderStructureItems(programmeSections, sectionList, "section");
+      selectedSectionId = "";
+      programmeClasses = [];
+      classManagement.hidden = true;
+      classList.replaceChildren(createElement("div", "portal-empty", "Select a section to load its classes."));
+      resetSectionForm();
+      resetClassForm();
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      console.error("Section loading error:", error);
+      sectionList.replaceChildren(createElement("div", "portal-error", academicErrorMessage(error)));
+    }
+  }
+
+  async function loadSectionClasses(sectionId) {
+    const section = programmeSections.find((item) => (item._id || item.id) === sectionId);
+    if (!section || !selectedProgrammeId) return;
+
+    selectedSectionId = sectionId;
+    classManagement.hidden = false;
+    document.getElementById("class-section-heading").textContent =
+      `Classes — ${section.code || structureName(section.name)}`;
+    classList.replaceChildren(createElement("div", "portal-loading", "Loading classes..."));
+
+    try {
+      const response = await academicRequest(
+        "get",
+        `/academics/classes/programme/${encodeURIComponent(selectedProgrammeId)}/section/${encodeURIComponent(sectionId)}`
+      );
+      programmeClasses = extractArray(responsePayload(response), ["classes", "items", "results"]);
+      renderStructureItems(programmeClasses, classList, "class");
+      resetClassForm();
+      classManagement.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      console.error("Class loading error:", error);
+      classList.replaceChildren(createElement("div", "portal-error", academicErrorMessage(error)));
+    }
+  }
+
+  async function saveStructureItem(event, type) {
+    event.preventDefault();
+    const isSection = type === "section";
+    const form = isSection ? sectionForm : classForm;
+    const saveButton = isSection ? sectionSave : classSave;
+    const editingId = isSection ? editingSectionId : editingClassId;
+    const name = {
+      english: form.elements.nameEnglish.value.trim(),
+      arabic: form.elements.nameArabic.value.trim()
+    };
+    const code = form.elements.code.value.trim().toUpperCase();
+
+    if (!name.english && !name.arabic) {
+      await Swal.fire({
+        icon: "warning",
+        title: "Name required",
+        text: `Enter an English or Arabic ${type} name.`,
+        confirmButtonColor: "#255b3d"
+      });
+      return;
+    }
+
+    if (!selectedProgrammeId || (!isSection && !selectedSectionId)) return;
+
+    const payload = { name, code };
+    const basePath = isSection
+      ? `/academics/sections/programme/${encodeURIComponent(selectedProgrammeId)}`
+      : `/academics/classes/programme/${encodeURIComponent(selectedProgrammeId)}/section/${encodeURIComponent(selectedSectionId)}`;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+    try {
+      if (editingId) {
+        await academicRequest("patch", `/academics/${type}s/${encodeURIComponent(editingId)}`, payload);
+      } else {
+        await academicRequest("post", basePath, payload);
+      }
+
+      if (isSection) resetSectionForm();
+      else resetClassForm();
+
+      await Swal.fire({
+        icon: "success",
+        title: editingId ? `${type} updated` : `${type} created`,
+        text: `The ${type} record has been saved.`,
+        confirmButtonColor: "#255b3d"
+      });
+
+      if (isSection) await loadProgrammeSections();
+      else await loadSectionClasses(selectedSectionId);
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      console.error(`${type} save error:`, error);
+      await Swal.fire({
+        icon: "error",
+        title: `Unable to save ${type}`,
+        text: academicErrorMessage(error),
+        confirmButtonColor: "#255b3d"
+      });
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = (isSection ? editingSectionId : editingClassId)
+        ? `Save ${type}`
+        : `Create ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+    }
+  }
+
+  function beginStructureEdit(item, type) {
+    const isSection = type === "section";
+    const form = isSection ? sectionForm : classForm;
+    if (isSection) editingSectionId = item._id || item.id;
+    else editingClassId = item._id || item.id;
+
+    form.elements.code.value = item.code || "";
+    form.elements.nameEnglish.value = item.name?.english || "";
+    form.elements.nameArabic.value = item.name?.arabic || "";
+    form.elements.code.disabled = false;
+
+    const saveButton = isSection ? sectionSave : classSave;
+    const cancelButton = isSection ? sectionCancel : classCancel;
+    saveButton.textContent = `Save ${type}`;
+    cancelButton.hidden = false;
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  async function changeStructureStatus(itemId, newStatus, type) {
+    const isSection = type === "section";
+    const items = isSection ? programmeSections : programmeClasses;
+    const item = items.find((entry) => (entry._id || entry.id) === itemId);
+    if (!item || item.status === newStatus) return;
+
+    const cascadeNotice = isSection && ["suspended", "archived"].includes(newStatus)
+      ? " Its classes will also be changed to this status. Reactivating the section will not automatically reactivate its classes."
+      : "";
+    const confirmation = await Swal.fire({
+      icon: "warning",
+      title: `Change ${type} status?`,
+      text: `${item.code} will be marked as ${newStatus}.${cascadeNotice}`,
+      showCancelButton: true,
+      confirmButtonText: "Confirm Change",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#255b3d"
+    });
+    if (!confirmation.isConfirmed) {
+      renderStructureItems(items, isSection ? sectionList : classList, type);
+      return;
+    }
+
+    try {
+      await academicRequest(
+        "patch",
+        `/academics/${type}s/${encodeURIComponent(itemId)}/status`,
+        { status: newStatus }
+      );
+      await Swal.fire({
+        icon: "success",
+        title: "Status updated",
+        text: `${item.code} is now ${newStatus}.`,
+        confirmButtonColor: "#255b3d"
+      });
+      if (isSection) {
+        await loadProgrammeSections();
+      } else {
+        await loadSectionClasses(selectedSectionId);
+      }
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      await Swal.fire({
+        icon: "error",
+        title: "Status change failed",
+        text: academicErrorMessage(error),
+        confirmButtonColor: "#255b3d"
+      });
+      renderStructureItems(items, isSection ? sectionList : classList, type);
+    }
+  }
+
+  sectionForm?.addEventListener("submit", (event) => saveStructureItem(event, "section"));
+  classForm?.addEventListener("submit", (event) => saveStructureItem(event, "class"));
+  sectionCancel?.addEventListener("click", resetSectionForm);
+  classCancel?.addEventListener("click", resetClassForm);
+  document.getElementById("class-close")?.addEventListener("click", () => {
+    classManagement.hidden = true;
+    selectedSectionId = "";
+    resetClassForm();
+  });
+
+  sectionList?.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const item = programmeSections.find((entry) => (entry._id || entry.id) === button.dataset.id);
+    if (!item) return;
+    if (button.dataset.action === "edit") beginStructureEdit(item, "section");
+    if (button.dataset.action === "classes") loadSectionClasses(button.dataset.id);
+  });
+  classList?.addEventListener("click", (event) => {
+    const button = event.target.closest('button[data-action="edit"]');
+    if (!button) return;
+    const item = programmeClasses.find((entry) => (entry._id || entry.id) === button.dataset.id);
+    if (item) beginStructureEdit(item, "class");
+  });
+  sectionList?.addEventListener("change", (event) => {
+    const select = event.target.closest('select[data-action="status"]');
+    if (select) changeStructureStatus(select.dataset.id, select.value, "section");
+  });
+  classList?.addEventListener("change", (event) => {
+    const select = event.target.closest('select[data-action="status"]');
+    if (select) changeStructureStatus(select.dataset.id, select.value, "class");
+  });
 
   async function loadCurrentUser() {
     if (isLoading) return;
