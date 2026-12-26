@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#255b3d">
+  <title>My Portal | Riyad Saliheen</title>
+
+  <link rel="shortcut icon" type="image/x-icon" href="../images/logowhite.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./css/portal.css" rel="stylesheet">
+</head>
+
+<body class="riyad-portal-page">
+  <header class="portal-header">
+    <div class="container portal-header-inner">
+      <a class="portal-brand" href="../index.html">
+        <img src="../images/logo2.png" alt="Riyad Saliheen logo">
+        <span>
+          <strong>Riyad Saliheen</strong>
+          <small>School of Arabic and Islamic Studies</small>
+        </span>
+      </a>
+
+      <div class="portal-header-actions">
+        <button id="refresh-profile-btn" class="btn portal-refresh" type="button">
+          ↻ Refresh
+        </button>
+        <button id="logout-btn" class="btn portal-logout" type="button">
+          <span aria-hidden="true">↗</span> Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container portal-main">
+    <section class="portal-welcome">
+      <div>
+        <span class="portal-eyebrow">RIYAD SALIHEEN • MY ACCOUNT</span>
+        <h1>Welcome, <span id="user-name">...</span></h1>
+        <p>Access the workspaces and services assigned to your account.</p>
+      </div>
+      <div class="portal-account-status">
+        <span class="status-indicator"></span>
+        <span>Authenticated session</span>
+      </div>
+    </section>
+
+    <section class="account-overview" aria-labelledby="account-heading">
+      <div class="portal-section-heading">
+        <span class="portal-eyebrow">PERSONAL INFORMATION</span>
+        <h2 id="account-heading">Account Overview</h2>
+        <p>Your account information retrieved securely from the school system.</p>
+      </div>
+
+      <div class="account-details-grid">
+        <article class="account-detail-card">
+          <span>Full Name</span>
+          <strong id="account-full-name">Loading...</strong>
+        </article>
+        <article class="account-detail-card">
+          <span>Username</span>
+          <strong id="account-username">Loading...</strong>
+        </article>
+        <article class="account-detail-card">
+          <span>Email Address</span>
+          <strong id="account-email">Loading...</strong>
+        </article>
+        <article class="account-detail-card">
+          <span>Account Status</span>
+          <strong id="account-status">Loading...</strong>
+        </article>
+        <article class="account-detail-card">
+          <span>Active Assignments</span>
+          <strong id="assignment-count">0</strong>
+        </article>
+        <article class="account-detail-card">
+          <span>Last Profile Refresh</span>
+          <strong id="profile-refresh-time">Not yet refreshed</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="portal-section assignment-section" aria-labelledby="assignment-heading">
+      <div class="portal-section-heading">
+        <span class="portal-eyebrow">AUTHORISED RESPONSIBILITIES</span>
+        <h2 id="assignment-heading">My Role Assignments</h2>
+        <p>Review the roles and organisational boundaries currently assigned to your account.</p>
+      </div>
+      <div id="assignment-list" class="assignment-list" aria-live="polite">
+        <div class="portal-loading">Loading your assignments...</div>
+      </div>
+    </section>
+
+    <section class="portal-section" aria-labelledby="workspace-heading">
+      <div class="portal-section-heading">
+        <div>
+          <span class="portal-eyebrow">YOUR ACCESS</span>
+          <h2 id="workspace-heading">My Workspaces</h2>
+          <p>Available workspaces are based on your current role assignments.</p>
+        </div>
+      </div>
+
+      <div id="workspace-list" class="workspace-grid" aria-live="polite">
+        <div class="portal-loading">
+          <span class="portal-spinner" aria-hidden="true"></span>
+          <span>Verifying your account and loading your workspaces...</span>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="academic-management" class="portal-section academic-management" aria-labelledby="academic-heading" hidden>
+      <div class="portal-section-heading">
+        <span class="portal-eyebrow">ACADEMIC ADMINISTRATION</span>
+        <h2 id="academic-heading">Academic Management</h2>
+        <p>Manage academic sessions and their terms within programmes you are authorised to administer.</p>
+      </div>
+
+      <div id="academic-access-message" class="academic-message" role="status" aria-live="polite">
+        Loading your manageable programmes...
+      </div>
+
+      <div id="academic-workspace" hidden>
+        <div class="academic-panel">
+          <label for="academic-programme-select">Select programme</label>
+          <select id="academic-programme-select" class="form-select">
+            <option value="">Loading programmes...</option>
+          </select>
+          <p class="academic-help">Only programmes available to your active management assignments are listed.</p>
+        </div>
+
+        <div class="academic-panel">
+          <h3>Create Academic Session</h3>
+          <p class="academic-help">A new session will automatically receive its three planned terms.</p>
+
+          <form id="academic-session-form">
+            <div class="academic-form-grid">
+              <div>
+                <label for="academic-session-name">Session name</label>
+                <input id="academic-session-name" name="name" class="form-control"
+                       type="text" maxlength="30" placeholder="e.g. 2026/2027" required>
+              </div>
+              <div>
+                <label for="academic-session-start">Session start date</label>
+                <input id="academic-session-start" name="startDate" class="form-control" type="date">
+              </div>
+              <div>
+                <label for="academic-session-end">Session end date</label>
+                <input id="academic-session-end" name="endDate" class="form-control" type="date">
+              </div>
+            </div>
+            <p class="academic-help">Session dates are optional, but provide both dates together if you enter either one.</p>
+            <button id="academic-create-session" class="btn academic-primary" type="submit">
+              Create Session
+            </button>
+          </form>
+        </div>
+
+        <div class="academic-session-heading">
+          <div>
+            <h3>Academic Sessions</h3>
+            <p class="academic-help">Select a programme to view its sessions and manage individual terms.</p>
+          </div>
+          <button id="academic-refresh-sessions" class="btn portal-refresh" type="button">
+            ↻ Refresh Sessions
+          </button>
+        </div>
+
+        <div id="academic-session-list" class="academic-session-list" aria-live="polite">
+          <div class="portal-loading">Select a programme to load its sessions.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="central-administration" class="portal-section central-administration"
+         aria-labelledby="central-heading" hidden>
+  <div class="portal-section-heading">
+    <span class="portal-eyebrow">CENTRAL SCHOOL ADMINISTRATION</span>
+    <h2 id="central-heading">Central Administration</h2>
+    <p>Manage school programmes and their central administrative settings.</p>
+  </div>
+
+  <div id="central-access-message" class="academic-message" role="status"
+       aria-live="polite">Loading central administration...</div>
+
+  <div id="central-workspace" hidden>
+    <div class="programme-stat-grid">
+      <article class="programme-stat-card">
+        <span>Total programmes</span>
+        <strong id="programme-total">0</strong>
+      </article>
+      <article class="programme-stat-card">
+        <span>Active</span>
+        <strong id="programme-active">0</strong>
+      </article>
+      <article class="programme-stat-card">
+        <span>Suspended</span>
+        <strong id="programme-suspended">0</strong>
+      </article>
+      <article class="programme-stat-card">
+        <span>Archived</span>
+        <strong id="programme-archived">0</strong>
+      </article>
+    </div>
+
+    <div class="academic-panel programme-form-panel">
+      <div class="programme-panel-heading">
+        <div>
+          <h3 id="programme-form-heading">Register a Programme</h3>
+          <p class="academic-help">Enter the programme's official names and identifying code.</p>
+        </div>
+        <button id="programme-cancel-edit" class="btn portal-refresh"
+                type="button" hidden>Cancel editing</button>
+      </div>
+
+      <form id="programme-form">
+        <div class="programme-form-grid">
+          <div>
+            <label for="programme-code">Programme code</label>
+            <input id="programme-code" class="form-control" name="code"
+                   maxlength="30" placeholder="e.g. CHILDREN" required>
+          </div>
+          <div>
+            <label for="programme-name-en">English name</label>
+            <input id="programme-name-en" class="form-control" name="nameEnglish"
+                   maxlength="150" required>
+          </div>
+          <div>
+            <label for="programme-name-ar">Arabic name</label>
+            <input id="programme-name-ar" class="form-control" name="nameArabic"
+                   maxlength="150" dir="rtl">
+          </div>
+          <div>
+            <label for="programme-description-en">English description</label>
+            <textarea id="programme-description-en" class="form-control"
+                      name="descriptionEnglish" rows="3"></textarea>
+          </div>
+          <div>
+            <label for="programme-description-ar">Arabic description</label>
+            <textarea id="programme-description-ar" class="form-control"
+                      name="descriptionArabic" rows="3" dir="rtl"></textarea>
+          </div>
+        </div>
+
+        <button id="programme-save" class="btn academic-primary" type="submit">
+          Create Programme
+        </button>
+      </form>
+    </div>
+
+    <div class="academic-panel programme-register-panel">
+      <div class="programme-panel-heading">
+        <div>
+          <h3>Programme Register</h3>
+          <p class="academic-help">Review and manage registered school programmes.</p>
+        </div>
+        <button id="programme-refresh" class="btn portal-refresh" type="button">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div class="programme-search">
+        <label for="programme-search">Search programmes</label>
+        <input id="programme-search" class="form-control" type="search"
+               placeholder="Search by name or code...">
+      </div>
+
+      <div class="programme-table-wrap">
+        <table class="programme-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Programme</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="programme-table-body">
+            <tr><td colspan="4">Loading programmes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="portal-notice">
+      <div class="notice-icon" aria-hidden="true">i</div>
+      <div>
+        <h3>Account access and security</h3>
+        <p>
+          Your available workspaces are determined by active permissions
+          assigned to your account. Access to individual records and actions
+          is also checked securely by the system.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="container">
+      <span>© <span id="copyright-year"></span> Riyad Saliheen School of Arabic and Islamic Studies</span>
+      <span>Secure School Portal</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/portal.js"></script>
+</body>
+</html>
