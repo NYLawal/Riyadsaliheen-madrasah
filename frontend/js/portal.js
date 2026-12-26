@@ -641,12 +641,6 @@
       programme.name?.english || "";
     document.getElementById("programme-name-ar").value =
       programme.name?.arabic || "";
-
-    document.getElementById("programme-description-en").value =
-      programme.description?.english || "";
-    document.getElementById("programme-description-ar").value =
-      programme.description?.arabic || "";
-
     programmeFormHeading.textContent = `Edit ${programme.code}`;
     programmeSaveButton.textContent = "Save Changes";
     programmeCancelEdit.hidden = false;
@@ -666,11 +660,6 @@
       arabic: document.getElementById("programme-name-ar").value.trim()
     };
 
-    const description = {
-      english: document.getElementById("programme-description-en").value.trim(),
-      arabic: document.getElementById("programme-description-ar").value.trim()
-    };
-
     if (!name.english && !name.arabic) {
       await Swal.fire({
         icon: "warning",
@@ -681,10 +670,7 @@
       return;
     }
 
-    const data = {
-      name,
-      description
-    };
+    const data = { name };
 
     data.code = document
       .getElementById("programme-code")
