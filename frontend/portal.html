@@ -149,11 +149,25 @@
                 <label for="academic-session-end">Session end date</label>
                 <input id="academic-session-end" name="endDate" class="form-control" type="date">
               </div>
+              <div>
+                <label for="academic-session-status">Session status</label>
+                <select id="academic-session-status" name="status" class="form-select">
+                  <option value="planned">Planned</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
             </div>
             <p class="academic-help">Session dates are optional, but provide both dates together if you enter either one.</p>
-            <button id="academic-create-session" class="btn academic-primary" type="submit">
-              Create Session
-            </button>
+            <div class="academic-session-form-actions">
+              <button id="academic-create-session" class="btn academic-primary" type="submit">
+                Create Session
+              </button>
+              <button id="academic-cancel-session-edit" class="btn portal-refresh" type="button" hidden>
+                Cancel Edit
+              </button>
+            </div>
           </form>
         </div>
 

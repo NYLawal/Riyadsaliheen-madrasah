@@ -366,7 +366,12 @@
   const sessionForm = document.getElementById("academic-session-form");
   const sessionList = document.getElementById("academic-session-list");
   const createSessionButton = document.getElementById("academic-create-session");
+  const cancelSessionEditButton = document.getElementById("academic-cancel-session-edit");
   const refreshSessionsButton = document.getElementById("academic-refresh-sessions");
+
+  let editingSessionId = "";
+  let academicSessionsCache = [];
+  let selectedAcademicSessionId = "";
 
   let manageableProgrammes = [];
   let selectedProgrammeId = "";
@@ -922,7 +927,7 @@
     }
 
     const status = document.createElement("span");
-    status.className = "academic-status";
+    status.className = `academic-status ${academicStatusClass(term.status)}`;
     status.textContent = term.status || "planned";
     heading.append(title, status);
 
@@ -997,8 +1002,10 @@
 
   function renderAcademicSessions(sessions, programmeId) {
     sessionList.replaceChildren();
+    academicSessionsCache = Array.isArray(sessions) ? sessions : [];
 
-    if (!sessions.length) {
+    if (!academicSessionsCache.length) {
+      selectedAcademicSessionId = "";
       sessionList.appendChild(
         createElement(
           "div",
@@ -1009,52 +1016,127 @@
       return;
     }
 
-    sessions.forEach((session) => {
-      const card = document.createElement("article");
-      card.className = "academic-session-card";
+    const selectedSessionExists = academicSessionsCache.some(
+      (session) => (session._id || session.id || "") === selectedAcademicSessionId
+    );
 
-      const heading = document.createElement("div");
-      heading.className = "academic-session-card-heading";
+    if (!selectedSessionExists) {
+      selectedAcademicSessionId =
+        academicSessionsCache[0]._id || academicSessionsCache[0].id || "";
+    }
 
-      const title = document.createElement("h3");
-      title.textContent = session.name || "Unnamed academic session";
+    const selector = document.createElement("div");
+    selector.className = "academic-session-selector";
 
-      const status = document.createElement("span");
-      status.className = "academic-status";
-      status.textContent = session.status || "planned";
+    const selectorLabel = document.createElement("label");
+    selectorLabel.htmlFor = "academic-session-select";
+    selectorLabel.textContent = "Choose academic session";
 
-      heading.append(title, status);
+    const sessionSelect = document.createElement("select");
+    sessionSelect.id = "academic-session-select";
+    sessionSelect.className = "form-select";
 
-      const dates = document.createElement("p");
-      dates.className = "academic-help";
-      dates.textContent =
-        `Session period: ${formatAcademicDate(session.startDate)} – ${formatAcademicDate(session.endDate)}`;
-
-      const termsHeading = document.createElement("h4");
-      termsHeading.className = "academic-terms-title";
-      termsHeading.textContent = "Terms";
-
-      const terms = document.createElement("div");
-      terms.className = "academic-term-list";
-
-      (Array.isArray(session.terms) ? session.terms : []).forEach((term) => {
-        terms.appendChild(renderTerm(term, programmeId));
-      });
-
-      if (!session.terms?.length) {
-        terms.appendChild(
-          createElement(
-            "div",
-            "portal-empty",
-            "No terms were returned for this session."
-          )
-        );
-      }
-
-      card.append(heading, dates, termsHeading, terms);
-      sessionList.appendChild(card);
+    academicSessionsCache.forEach((session) => {
+      const option = document.createElement("option");
+      option.value = session._id || session.id || "";
+      option.textContent =
+        `${session.name || "Unnamed academic session"} (${session.status || "planned"})`;
+      option.selected = option.value === selectedAcademicSessionId;
+      sessionSelect.appendChild(option);
     });
+
+    selector.append(selectorLabel, sessionSelect);
+    sessionList.appendChild(selector);
+
+    const session = academicSessionsCache.find(
+      (item) => (item._id || item.id || "") === selectedAcademicSessionId
+    );
+
+    if (!session) return;
+
+    const card = document.createElement("article");
+    card.className = "academic-session-card";
+
+    const heading = document.createElement("div");
+    heading.className = "academic-session-card-heading";
+
+    const title = document.createElement("h3");
+    title.textContent = session.name || "Unnamed academic session";
+
+    const status = document.createElement("span");
+    status.className = `academic-status ${academicStatusClass(session.status)}`;
+    status.textContent = session.status || "planned";
+
+    const actions = document.createElement("div");
+    actions.className = "academic-session-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "btn academic-session-edit";
+    editButton.textContent = "Edit";
+    editButton.dataset.action = "edit-session";
+    editButton.dataset.sessionId = session._id || session.id || "";
+    editButton.dataset.sessionName = session.name || "";
+    editButton.dataset.startDate = session.startDate
+      ? String(session.startDate).slice(0, 10)
+      : "";
+    editButton.dataset.endDate = session.endDate
+      ? String(session.endDate).slice(0, 10)
+      : "";
+    editButton.dataset.sessionStatus = session.status || "planned";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "btn academic-session-delete";
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.action = "delete-session";
+    deleteButton.dataset.sessionId = session._id || session.id || "";
+    deleteButton.dataset.sessionName = session.name || "";
+
+    actions.append(editButton, deleteButton);
+    heading.append(title, status, actions);
+
+    const dates = document.createElement("p");
+    dates.className = "academic-help";
+    dates.textContent =
+      `Session period: ${formatAcademicDate(session.startDate)} – ${formatAcademicDate(session.endDate)}`;
+
+    const termsHeading = document.createElement("h4");
+    termsHeading.className = "academic-terms-title";
+    termsHeading.textContent = "Terms";
+
+    const terms = document.createElement("div");
+    terms.className = "academic-term-list";
+
+    (Array.isArray(session.terms) ? session.terms : []).forEach((term) => {
+      terms.appendChild(renderTerm(term, programmeId));
+    });
+
+    if (!session.terms?.length) {
+      terms.appendChild(
+        createElement(
+          "div",
+          "portal-empty",
+          "No terms were returned for this session."
+        )
+      );
+    }
+
+    card.append(heading, dates, termsHeading, terms);
+    sessionList.appendChild(card);
   }
+
+  function academicStatusClass(status) {
+    const allowedStatuses = ["planned", "active", "completed", "archived"];
+    const safeStatus = allowedStatuses.includes(status) ? status : "planned";
+    return `status-${safeStatus}`;
+  }
+  sessionList?.addEventListener("change", (event) => {
+    if (event.target.id !== "academic-session-select") return;
+
+    selectedAcademicSessionId = event.target.value;
+    renderAcademicSessions(academicSessionsCache, selectedProgrammeId);
+  });
 
   async function loadAcademicSessions() {
     const programmeId = selectedProgrammeId;
@@ -1098,7 +1180,13 @@
   }
 
   programmeSelect?.addEventListener("change", async () => {
+    if (editingSessionId) {
+      resetAcademicSessionForm();
+    }
+
     selectedProgrammeId = programmeSelect.value;
+    selectedAcademicSessionId = "";
+    academicSessionsCache = [];
     await Promise.all([loadAcademicSessions(), loadProgrammeSections()]);
   });
 
@@ -1119,6 +1207,7 @@
     const name = String(formData.get("name") || "").trim();
     const startDate = formData.get("startDate") || "";
     const endDate = formData.get("endDate") || "";
+    const status = formData.get("status") || "planned";
 
     if (!name) return;
 
@@ -1142,23 +1231,36 @@
       return;
     }
 
+    const isEditing = Boolean(editingSessionId);
+
     createSessionButton.disabled = true;
-    createSessionButton.textContent = "Creating...";
+    createSessionButton.textContent = isEditing ? "Saving..." : "Creating...";
 
     try {
-      await academicRequest("post", "/academics/sessions", {
-        programmeId: selectedProgrammeId,
-        name,
-        startDate: startDate || null,
-        endDate: endDate || null
-      });
+      if (isEditing) {
+        await academicRequest(
+          "patch",
+          `/academics/sessions/programme/${encodeURIComponent(selectedProgrammeId)}/${encodeURIComponent(editingSessionId)}`,
+          { name, startDate: startDate || null, endDate: endDate || null, status }
+        );
+      } else {
+        await academicRequest("post", "/academics/sessions", {
+          programmeId: selectedProgrammeId,
+          name,
+          startDate: startDate || null,
+          endDate: endDate || null,
+          status
+        });
+      }
 
-      sessionForm.reset();
+      resetAcademicSessionForm();
 
       await Swal.fire({
         icon: "success",
-        title: "Academic session created",
-        text: "The session and its three planned terms have been created.",
+        title: isEditing ? "Academic session updated" : "Academic session created",
+        text: isEditing
+          ? "The session details have been saved."
+          : "The session and its three planned terms have been created.",
         confirmButtonColor: "#255b3d"
       });
 
@@ -1170,13 +1272,113 @@
 
       await Swal.fire({
         icon: error.response?.status === 403 ? "error" : "warning",
-        title: error.response?.status === 403 ? "Access denied" : "Could not create session",
+        title: error.response?.status === 403
+          ? "Access denied"
+          : isEditing ? "Could not update session" : "Could not create session",
         text: academicErrorMessage(error),
         confirmButtonColor: "#255b3d"
       });
     } finally {
       createSessionButton.disabled = false;
-      createSessionButton.textContent = "Create Session";
+      createSessionButton.textContent = editingSessionId
+        ? "Save Session Changes"
+        : "Create Session";
+    }
+  });
+
+  function resetAcademicSessionForm() {
+    sessionForm.reset();
+    editingSessionId = "";
+    createSessionButton.textContent = "Create Session";
+    cancelSessionEditButton.hidden = true;
+  }
+
+  cancelSessionEditButton?.addEventListener("click", resetAcademicSessionForm);
+
+  sessionList?.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const sessionId = button.dataset.sessionId;
+
+    if (!sessionId) {
+      await Swal.fire({
+        icon: "error",
+        title: "Missing session reference",
+        text: "This session could not be identified. Refresh the sessions and try again.",
+        confirmButtonColor: "#255b3d"
+      });
+      return;
+    }
+
+    if (action === "edit-session") {
+      editingSessionId = sessionId;
+      sessionForm.elements.namedItem("name").value = button.dataset.sessionName || "";
+      sessionForm.elements.namedItem("startDate").value = button.dataset.startDate || "";
+      sessionForm.elements.namedItem("endDate").value = button.dataset.endDate || "";
+      sessionForm.elements.namedItem("status").value = button.dataset.sessionStatus || "planned";
+
+      createSessionButton.textContent = "Save Session Changes";
+      cancelSessionEditButton.hidden = false;
+
+      sessionForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      sessionForm.elements.namedItem("name").focus();
+      return;
+    }
+
+    if (action === "delete-session") {
+      const sessionName = button.dataset.sessionName || "this academic session";
+
+      const confirmation = await Swal.fire({
+        icon: "warning",
+        title: "Delete academic session?",
+        text: `Are you sure you want to delete "${sessionName}"? Its terms will also be deleted if none has academic dates recorded. A session with dated terms cannot be deleted. This cannot be undone.`,
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete session",
+        cancelButtonText: "Keep session",
+        confirmButtonColor: "#b42318",
+        cancelButtonColor: "#255b3d"
+      });
+
+      if (!confirmation.isConfirmed) return;
+
+      button.disabled = true;
+      button.textContent = "Deleting...";
+
+      try {
+        await academicRequest(
+          "delete",
+          `/academics/sessions/programme/${encodeURIComponent(selectedProgrammeId)}/${encodeURIComponent(sessionId)}`
+        );
+
+        if (editingSessionId === sessionId) {
+          resetAcademicSessionForm();
+        }
+
+        await Swal.fire({
+          icon: "success",
+          title: "Session deleted",
+          text: "The academic session and its terms have been deleted.",
+          confirmButtonColor: "#255b3d"
+        });
+
+        await loadAcademicSessions();
+      } catch (error) {
+        if (handleAcademicAuthError(error)) return;
+
+        console.error("Academic session deletion error:", error);
+
+        await Swal.fire({
+          icon: error.response?.status === 403 ? "error" : "warning",
+          title: error.response?.status === 403 ? "Access denied" : "Could not delete session",
+          text: academicErrorMessage(error),
+          confirmButtonColor: "#255b3d"
+        });
+      } finally {
+        button.disabled = false;
+        button.textContent = "Delete";
+      }
     }
   });
 
@@ -1305,64 +1507,109 @@
   function renderStructureItems(items, container, type) {
     container.replaceChildren();
 
+    const tableWrap = createElement("div", "programme-table-wrap");
+    const table = createElement("table", "programme-table structure-table");
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    ["Code", "English Name", "Arabic Name", "Status", "Actions"]
+      .forEach((label) => headerRow.appendChild(createElement("th", "", label)));
+
+    thead.appendChild(headerRow);
+
+    const tbody = document.createElement("tbody");
+
     if (!items.length) {
-      container.appendChild(createElement(
-        "div",
-        "portal-empty",
+      const row = document.createElement("tr");
+      const cell = createElement(
+        "td",
+        "programme-table-empty",
         type === "section"
           ? "No sections have been created for this programme yet."
           : "No classes have been created in this section yet."
-      ));
-      return;
+      );
+      cell.colSpan = 5;
+      row.appendChild(cell);
+      tbody.appendChild(row);
+    } else {
+      items.forEach((item) => {
+        const id = item._id || item.id;
+        const row = document.createElement("tr");
+
+        const codeCell = createElement("td", "", item.code || "—");
+        const englishCell = document.createElement("td");
+        englishCell.appendChild(createElement("strong", "", structureName(item.name)));
+
+        const arabicCell = createElement("td", "structure-arabic-cell");
+        if (item.name?.arabic) {
+          const arabicName = createElement("span", "", item.name.arabic);
+          arabicName.dir = "rtl";
+          arabicName.lang = "ar";
+          arabicCell.appendChild(arabicName);
+        } else {
+          arabicCell.textContent = "—";
+        }
+
+        const statusCell = document.createElement("td");
+        statusCell.appendChild(createElement(
+          "span",
+          `programme-status programme-status-${item.status || "unknown"}`,
+          item.status || "unknown"
+        ));
+
+        const actionsCell = document.createElement("td");
+        const actions = createElement("div", "programme-actions");
+
+        const edit = createElement(
+          "button",
+          "programme-action programme-edit",
+          "Edit"
+        );
+        edit.type = "button";
+        edit.dataset.action = "edit";
+        edit.dataset.id = id;
+
+        const statusSelect = document.createElement("select");
+        statusSelect.className = "form-select programme-status-select";
+        statusSelect.dataset.action = "status";
+        statusSelect.dataset.id = id;
+        statusSelect.setAttribute(
+          "aria-label",
+          `Change ${type} status for ${item.code || structureName(item.name)}`
+        );
+
+        ["active", "suspended", "archived"].forEach((value) => {
+          const option = new Option(
+            value.charAt(0).toUpperCase() + value.slice(1),
+            value
+          );
+          option.selected = value === item.status;
+          statusSelect.add(option);
+        });
+
+        actions.append(edit, statusSelect);
+
+        if (type === "section") {
+          const manage = createElement(
+            "button",
+            "programme-action structure-manage-button",
+            "Manage Classes"
+          );
+          manage.type = "button";
+          manage.dataset.action = "classes";
+          manage.dataset.id = id;
+          actions.appendChild(manage);
+        }
+
+        actionsCell.appendChild(actions);
+        row.append(codeCell, englishCell, arabicCell, statusCell, actionsCell);
+        tbody.appendChild(row);
+      });
     }
 
-    items.forEach((item) => {
-      const id = item._id || item.id;
-      const card = createElement("article", "structure-item-card");
-      const heading = createElement("div", "structure-item-heading");
-      const titleWrap = createElement("div", "structure-item-title");
-      const title = createElement("h5", "", structureName(item.name));
-      titleWrap.appendChild(title);
-
-      if (item.name?.arabic) {
-        const arabic = createElement("span", "programme-arabic-name", item.name.arabic);
-        arabic.lang = "ar";
-        arabic.dir = "rtl";
-        titleWrap.appendChild(arabic);
-      }
-
-      const meta = createElement("span", "structure-item-code", item.code || "—");
-      const status = createElement("span", `programme-status programme-status-${item.status || "unknown"}`, item.status || "unknown");
-      heading.append(titleWrap, meta, status);
-
-      const actions = createElement("div", "structure-item-actions");
-      const edit = createElement("button", "programme-edit", "Edit");
-      edit.type = "button";
-      edit.dataset.action = "edit";
-      edit.dataset.id = id;
-      const statusSelect = document.createElement("select");
-      statusSelect.className = "form-select programme-status-select";
-      statusSelect.dataset.action = "status";
-      statusSelect.dataset.id = id;
-      statusSelect.setAttribute("aria-label", `Change ${type} status for ${item.code || structureName(item.name)}`);
-      ["active", "suspended", "archived"].forEach((value) => {
-        const option = new Option(value.charAt(0).toUpperCase() + value.slice(1), value);
-        option.selected = value === item.status;
-        statusSelect.add(option);
-      });
-      actions.append(edit, statusSelect);
-
-      if (type === "section") {
-        const manage = createElement("button", "structure-manage-button", "Manage Classes");
-        manage.type = "button";
-        manage.dataset.action = "classes";
-        manage.dataset.id = id;
-        actions.appendChild(manage);
-      }
-
-      card.append(heading, actions);
-      container.appendChild(card);
-    });
+    table.append(thead, tbody);
+    tableWrap.appendChild(table);
+    container.appendChild(tableWrap);
   }
 
   async function loadProgrammeSections() {

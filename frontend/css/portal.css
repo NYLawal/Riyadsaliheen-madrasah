@@ -715,6 +715,57 @@ body.riyad-portal-page {
   font-weight: 800;
 }
 
+.academic-session-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.academic-session-actions .btn {
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.academic-session-edit {
+  border: 1px solid var(--portal-green);
+  background: #fff;
+  color: var(--portal-green);
+}
+
+.academic-session-edit:hover {
+  transform: translateY(-1px);
+  background: #edf5ef;
+  color: var(--portal-green-dark);
+}
+
+.academic-session-delete {
+  border: 1px solid #b42318;
+  background: #fff;
+  color: #b42318;
+}
+
+.academic-session-delete:hover {
+  transform: translateY(-1px);
+  background: #fff1f0;
+  color: #8f1d14;
+}
+
+.academic-session-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.academic-session-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .academic-status {
   display: inline-block;
   flex-shrink: 0;
@@ -726,6 +777,51 @@ body.riyad-portal-page {
   font-size: 10px;
   font-weight: 800;
   text-transform: capitalize;
+}
+
+.academic-status.status-active {
+  border-color: #b7dfc5;
+  background: #eaf7ee;
+  color: #176b36;
+}
+
+.academic-status.status-planned {
+  border-color: #c8d9ee;
+  background: #eff6ff;
+  color: #285987;
+}
+
+.academic-status.status-completed {
+  border-color: #d5d9df;
+  background: #f2f4f7;
+  color: #505967;
+}
+
+.academic-status.status-archived {
+  border-color: #ead8b5;
+  background: #fff7e8;
+  color: #8a5a12;
+}
+
+.academic-session-selector {
+  display: grid;
+  gap: 8px;
+  max-width: 440px;
+  padding: 15px 18px;
+  border: 1px solid var(--portal-border);
+  border-radius: 9px;
+  background: #f8fbf8;
+}
+
+.academic-session-selector label {
+  color: var(--portal-green);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.academic-session-selector select {
+  width: 100%;
+  min-height: 42px;
 }
 
 .academic-terms-title {
@@ -1121,19 +1217,50 @@ body.riyad-portal-page {
   flex-wrap: wrap;
 }
 .structure-item-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  display: block;
+  width: 100%;
+  min-width: 0;
   margin-top: 1rem;
 }
-.structure-item-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+
+.structure-table {
+  width: 100%;
+  min-width: 900px;
+}
+
+.structure-table thead th:nth-child(3) {
+  text-align: right;
+}
+
+.structure-table .structure-arabic-cell {
+  direction: rtl;
+  text-align: right;
+  white-space: normal;
+  min-width: 150px;
+}
+
+.structure-table .structure-arabic-cell span {
+  display: block;
+  width: 100%;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.structure-table td:last-child {
+  min-width: 340px;
+}
+
+.structure-table .programme-actions {
   gap: 1rem;
+  flex-wrap: wrap;
+}
+.structure-item-card {
+display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  align-items: start;
   padding: 1.1rem;
-  background: #fff;
-  border: 1px solid #e3eae1;
+  border: 1px solid #dce8de;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(25,65,43,.05);
   transition: transform .2s ease, box-shadow .2s ease;
@@ -1143,10 +1270,9 @@ body.riyad-portal-page {
   box-shadow: 0 8px 20px rgba(25,65,43,.1);
 }
 .structure-item-heading {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: .4rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
   min-width: 0;
 }
 .structure-item-title h5 {
@@ -1155,18 +1281,140 @@ body.riyad-portal-page {
   font-size: 1rem;
   font-weight: 700;
 }
+
+/* Keep bilingual structure names clearly separated. */
+.structure-item-title {
+grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .2rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.structure-item-title h5 {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.structure-item-title .programme-arabic-name {
+  display: block;
+  position: static;
+  width: 100%;
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+  line-height: 1.8;
+  font-size: 1rem;
+  color: #52675a;
+  overflow-wrap: anywhere;
+}
+
+.structure-item-heading > .programme-status {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: .2rem;
+  padding: .3rem .7rem;
+  border-radius: 20px;
+  background: #e8f4eb;
+  color: #17613e;
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.structure-item-heading > .programme-status-suspended {
+  background: #fff2d8;
+  color: #916313;
+}
+
+.structure-item-heading > .programme-status-archived {
+  background: #edf0f2;
+  color: #58636b;
+}
+
+/* Style the actual Edit button used by structure cards. */
+.structure-item-actions .programme-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: .45rem .9rem;
+  border: 1px solid #255b3d;
+  border-radius: 7px;
+  background: #255b3d;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.structure-item-actions .programme-edit:hover {
+  background: #174b35;
+  border-color: #174b35;
+}
 .structure-item-code {
   color: #66736a;
   font-size: .82rem;
   font-weight: 700;
   letter-spacing: .04em;
 }
-.structure-item-actions {
+
+.structure-item-field {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.structure-item-label {
+  color: #66736a;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+
+.structure-item-value {
+  display: block;
+  max-width: 100%;
+  color: #174b35;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.structure-field-arabic {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.structure-field-arabic .structure-item-value {
+  width: 100%;
+  text-align: right;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 520px) {
+  .structure-item-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.structure-item-actions {
+display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: .5rem;
+  justify-content: flex-start;
+  gap: .6rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 .structure-item-actions .programme-status-select {
   width: 125px;
