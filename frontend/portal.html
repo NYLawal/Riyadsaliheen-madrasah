@@ -130,6 +130,29 @@
           <p class="academic-help">Only programmes available to your active management assignments are listed.</p>
         </div>
 
+        <div id="structure-management" class="academic-panel structure-management">
+          <div class="programme-panel-heading">
+            <div>
+              <h3>Programme Structure</h3>
+              <p class="academic-help">Manage sections and classes within the selected programme.</p>
+            </div>
+            <button id="structure-refresh" class="btn portal-refresh" type="button">↻ Refresh Structure</button>
+          </div>
+          <div id="structure-message" class="academic-message" role="status" aria-live="polite">Select a programme to manage its sections and classes.</div>
+          <form id="section-create-form" class="structure-create-form">
+            <h4>Add a Section</h4>
+            <div class="structure-form-grid">
+              <div><label for="section-code">Section code</label><input id="section-code" name="code" class="form-control" maxlength="30" required></div>
+              <div><label for="section-name-en">English name</label><input id="section-name-en" name="nameEnglish" class="form-control" maxlength="150"></div>
+              <div><label for="section-name-ar">Arabic name</label><input id="section-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl"></div>
+            </div>
+            <button class="btn academic-primary" type="submit">Add Section</button>
+          </form>
+          <div id="programme-structure-list" class="programme-structure-list" aria-live="polite">
+            <div class="portal-empty">Choose a programme to load its structure.</div>
+          </div>
+        </div>
+
         <div class="academic-panel">
           <h3>Create Academic Session</h3>
           <p class="academic-help">A new session will automatically receive its three planned terms.</p>
@@ -224,22 +247,12 @@
           <div>
             <label for="programme-name-en">English name</label>
             <input id="programme-name-en" class="form-control" name="nameEnglish"
-                   maxlength="150" required>
+                   maxlength="150">
           </div>
           <div>
             <label for="programme-name-ar">Arabic name</label>
             <input id="programme-name-ar" class="form-control" name="nameArabic"
                    maxlength="150" dir="rtl">
-          </div>
-          <div>
-            <label for="programme-description-en">English description</label>
-            <textarea id="programme-description-en" class="form-control"
-                      name="descriptionEnglish" rows="3"></textarea>
-          </div>
-          <div>
-            <label for="programme-description-ar">Arabic description</label>
-            <textarea id="programme-description-ar" class="form-control"
-                      name="descriptionArabic" rows="3" dir="rtl"></textarea>
           </div>
         </div>
 

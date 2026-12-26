@@ -642,11 +642,6 @@
     document.getElementById("programme-name-ar").value =
       programme.name?.arabic || "";
 
-    document.getElementById("programme-description-en").value =
-      programme.description?.english || "";
-    document.getElementById("programme-description-ar").value =
-      programme.description?.arabic || "";
-
     programmeFormHeading.textContent = `Edit ${programme.code}`;
     programmeSaveButton.textContent = "Save Changes";
     programmeCancelEdit.hidden = false;
@@ -666,11 +661,6 @@
       arabic: document.getElementById("programme-name-ar").value.trim()
     };
 
-    const description = {
-      english: document.getElementById("programme-description-en").value.trim(),
-      arabic: document.getElementById("programme-description-ar").value.trim()
-    };
-
     if (!name.english && !name.arabic) {
       await Swal.fire({
         icon: "warning",
@@ -681,10 +671,7 @@
       return;
     }
 
-    const data = {
-      name,
-      description
-    };
+    const data = { name };
 
     data.code = document
       .getElementById("programme-code")
@@ -857,7 +844,7 @@
         programmeSelect.value =
           manageableProgrammes[0]._id || manageableProgrammes[0].id;
         selectedProgrammeId = programmeSelect.value;
-        await loadAcademicSessions();
+        await Promise.all([loadAcademicSessions(), loadProgrammeStructure()]);
       } else {
         selectedProgrammeId = "";
         sessionList.innerHTML =
@@ -1098,7 +1085,7 @@
 
   programmeSelect?.addEventListener("change", async () => {
     selectedProgrammeId = programmeSelect.value;
-    await loadAcademicSessions();
+    await Promise.all([loadAcademicSessions(), loadProgrammeStructure()]);
   });
 
   sessionForm?.addEventListener("submit", async (event) => {
@@ -1276,6 +1263,253 @@
 
   refreshSessionsButton?.addEventListener("click", loadAcademicSessions);
 
+
+  // -------------------------------------------------------
+  // Programme section and class structure
+  // -------------------------------------------------------
+
+  const structureMessage = document.getElementById("structure-message");
+  const structureList = document.getElementById("programme-structure-list");
+  const sectionCreateForm = document.getElementById("section-create-form");
+  const structureRefresh = document.getElementById("structure-refresh");
+  let currentProgrammeStructure = null;
+
+  function showStructureMessage(message, type = "info") {
+    if (!structureMessage) return;
+    structureMessage.textContent = message;
+    structureMessage.className = `academic-message academic-message-${type}`;
+  }
+
+  function structureRequest(method, path, data) {
+    return academicRequest(method, path, data);
+  }
+
+  function bilingualPayload(english, arabic) {
+    return { english: english.trim(), arabic: arabic.trim() };
+  }
+
+  function renderProgrammeStructure(structure) {
+    currentProgrammeStructure = structure;
+    structureList.replaceChildren();
+
+    const sections = Array.isArray(structure.sections) ? structure.sections : [];
+    if (!sections.length) {
+      structureList.appendChild(createElement("div", "portal-empty", "No sections have been added to this programme yet."));
+      return;
+    }
+
+    sections.forEach((section) => {
+      const sectionCard = createElement("article", "structure-section-card");
+      const heading = createElement("div", "structure-item-heading");
+      const titleWrap = createElement("div", "structure-item-title");
+      const title = createElement("h4", "", `${section.code} — ${academicName(section.name) || "Unnamed section"}`);
+      titleWrap.appendChild(title);
+      if (section.name?.arabic) {
+        const arabic = createElement("p", "structure-arabic", section.name.arabic);
+        arabic.dir = "rtl";
+        titleWrap.appendChild(arabic);
+      }
+      const status = createElement("span", `academic-status structure-status-${section.status}`, section.status || "active");
+      heading.append(titleWrap, status);
+
+      const actions = createElement("div", "structure-actions");
+      const edit = createElement("button", "btn portal-refresh", "Edit section");
+      edit.type = "button";
+      edit.addEventListener("click", () => editStructureItem("section", section));
+      const statusSelect = document.createElement("select");
+      statusSelect.className = "form-select structure-status-select";
+      statusSelect.setAttribute("aria-label", `Status for section ${section.code}`);
+      ["active", "suspended", "archived"].forEach((value) => {
+        const option = new Option(value.charAt(0).toUpperCase() + value.slice(1), value);
+        option.selected = value === section.status;
+        statusSelect.add(option);
+      });
+      statusSelect.addEventListener("change", () => changeStructureStatus("section", section, statusSelect.value));
+      actions.append(edit, statusSelect);
+
+      const classesWrap = createElement("div", "structure-classes");
+      const classesHeading = createElement("div", "structure-classes-heading");
+      classesHeading.appendChild(createElement("h5", "", "Classes"));
+      const addClass = createElement("button", "btn academic-primary", "Add class");
+      addClass.type = "button";
+      addClass.addEventListener("click", () => createClassForSection(section));
+      classesHeading.appendChild(addClass);
+      classesWrap.appendChild(classesHeading);
+
+      const classes = Array.isArray(section.classes) ? section.classes : [];
+      if (!classes.length) {
+        classesWrap.appendChild(createElement("p", "academic-help", "No classes in this section yet."));
+      } else {
+        const list = createElement("div", "structure-class-list");
+        classes.forEach((schoolClass) => {
+          const row = createElement("div", "structure-class-row");
+          const name = createElement("div", "structure-class-name");
+          name.appendChild(createElement("strong", "", `${schoolClass.code} — ${academicName(schoolClass.name) || "Unnamed class"}`));
+          if (schoolClass.name?.arabic) {
+            const arabic = createElement("small", "structure-arabic", schoolClass.name.arabic);
+            arabic.dir = "rtl";
+            name.appendChild(arabic);
+          }
+          const classActions = createElement("div", "structure-actions");
+          const editClass = createElement("button", "btn portal-refresh", "Edit");
+          editClass.type = "button";
+          editClass.addEventListener("click", () => editStructureItem("class", schoolClass));
+          const classStatus = document.createElement("select");
+          classStatus.className = "form-select structure-status-select";
+          classStatus.setAttribute("aria-label", `Status for class ${schoolClass.code}`);
+          ["active", "suspended", "archived"].forEach((value) => {
+            const option = new Option(value.charAt(0).toUpperCase() + value.slice(1), value);
+            option.selected = value === schoolClass.status;
+            classStatus.add(option);
+          });
+          classStatus.addEventListener("change", () => changeStructureStatus("class", schoolClass, classStatus.value));
+          classActions.append(editClass, classStatus);
+          row.append(name, classActions);
+          list.appendChild(row);
+        });
+        classesWrap.appendChild(list);
+      }
+
+      sectionCard.append(heading, actions, classesWrap);
+      structureList.appendChild(sectionCard);
+    });
+  }
+
+  async function loadProgrammeStructure() {
+    if (!selectedProgrammeId || !structureList) return;
+    structureList.replaceChildren(createElement("div", "portal-loading", "Loading programme structure..."));
+    try {
+      const response = await structureRequest("get", `/academics/programmes/${encodeURIComponent(selectedProgrammeId)}/structure`);
+      const structure = responsePayload(response);
+      if (!structure || !Array.isArray(structure.sections)) {
+        throw new Error("The server returned an unexpected programme structure.");
+      }
+      renderProgrammeStructure(structure);
+      showStructureMessage(`Structure loaded: ${structure.sections.length} section(s).`, "success");
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      structureList.replaceChildren(createElement("div", "portal-error", academicErrorMessage(error)));
+      showStructureMessage(academicErrorMessage(error), "error");
+    }
+  }
+
+  async function createClassForSection(section) {
+    const { value: formValues } = await Swal.fire({
+      title: `Add class to ${academicName(section.name) || section.code}`,
+      html: '<input id="swal-class-code" class="swal2-input" placeholder="Class code"><input id="swal-class-en" class="swal2-input" placeholder="English name"><input id="swal-class-ar" class="swal2-input" placeholder="Arabic name" dir="rtl">',
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: "Add class",
+      confirmButtonColor: "#255b3d",
+      preConfirm: () => {
+        const code = document.getElementById("swal-class-code").value.trim();
+        const english = document.getElementById("swal-class-en").value.trim();
+        const arabic = document.getElementById("swal-class-ar").value.trim();
+        if (!code || (!english && !arabic)) {
+          Swal.showValidationMessage("Enter a class code and an English or Arabic name.");
+          return false;
+        }
+        return { code, name: bilingualPayload(english, arabic) };
+      }
+    });
+    if (!formValues) return;
+    try {
+      await structureRequest("post", `/academics/classes/programme/${encodeURIComponent(selectedProgrammeId)}/section/${encodeURIComponent(section._id)}`, formValues);
+      await loadProgrammeStructure();
+      showStructureMessage("Class created successfully.", "success");
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      await Swal.fire({ icon: "error", title: "Could not create class", text: academicErrorMessage(error), confirmButtonColor: "#255b3d" });
+    }
+  }
+
+  async function editStructureItem(type, item) {
+    const label = type === "section" ? "section" : "class";
+    const { value: values } = await Swal.fire({
+      title: `Edit ${label}`,
+      html: `<input id="swal-structure-code" class="swal2-input" placeholder="${label} code" value="${escapeAcademicText(item.code)}"><input id="swal-structure-en" class="swal2-input" placeholder="English name" value="${escapeAcademicText(item.name?.english || "")}"><input id="swal-structure-ar" class="swal2-input" placeholder="Arabic name" dir="rtl" value="${escapeAcademicText(item.name?.arabic || "")}">`,
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: "Save changes",
+      confirmButtonColor: "#255b3d",
+      preConfirm: () => {
+        const code = document.getElementById("swal-structure-code").value.trim();
+        const english = document.getElementById("swal-structure-en").value.trim();
+        const arabic = document.getElementById("swal-structure-ar").value.trim();
+        if (!code || (!english && !arabic)) {
+          Swal.showValidationMessage("Enter a code and an English or Arabic name.");
+          return false;
+        }
+        return { code, name: bilingualPayload(english, arabic) };
+      }
+    });
+    if (!values) return;
+    const path = type === "section"
+      ? `/academics/sections/${encodeURIComponent(item._id)}`
+      : `/academics/classes/${encodeURIComponent(item._id)}`;
+    try {
+      await structureRequest("patch", path, values);
+      await loadProgrammeStructure();
+      showStructureMessage(`${label.charAt(0).toUpperCase() + label.slice(1)} updated successfully.`, "success");
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      await Swal.fire({ icon: "error", title: `Could not update ${label}`, text: academicErrorMessage(error), confirmButtonColor: "#255b3d" });
+    }
+  }
+
+  async function changeStructureStatus(type, item, status) {
+    if (status === item.status) return;
+    const label = type === "section" ? "section" : "class";
+    const result = await Swal.fire({
+      icon: "warning",
+      title: `Change ${label} status?`,
+      text: `${item.code} will be marked as ${status}. Suspending or archiving a section also affects its classes.`,
+      showCancelButton: true,
+      confirmButtonText: "Confirm",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#255b3d"
+    });
+    if (!result.isConfirmed) {
+      await loadProgrammeStructure();
+      return;
+    }
+    const path = type === "section"
+      ? `/academics/sections/${encodeURIComponent(item._id)}/status`
+      : `/academics/classes/${encodeURIComponent(item._id)}/status`;
+    try {
+      await structureRequest("patch", path, { status });
+      await loadProgrammeStructure();
+      showStructureMessage(`${label.charAt(0).toUpperCase() + label.slice(1)} status updated.`, "success");
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      await loadProgrammeStructure();
+      await Swal.fire({ icon: "error", title: "Status update failed", text: academicErrorMessage(error), confirmButtonColor: "#255b3d" });
+    }
+  }
+
+  sectionCreateForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!selectedProgrammeId) return;
+    const form = new FormData(sectionCreateForm);
+    const code = String(form.get("code") || "").trim();
+    const english = String(form.get("nameEnglish") || "").trim();
+    const arabic = String(form.get("nameArabic") || "").trim();
+    if (!code || (!english && !arabic)) return;
+    try {
+      await structureRequest("post", `/academics/sections/programme/${encodeURIComponent(selectedProgrammeId)}`, {
+        code,
+        name: bilingualPayload(english, arabic)
+      });
+      sectionCreateForm.reset();
+      await loadProgrammeStructure();
+      showStructureMessage("Section created successfully.", "success");
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      await Swal.fire({ icon: "error", title: "Could not create section", text: academicErrorMessage(error), confirmButtonColor: "#255b3d" });
+    }
+  });
+
+  structureRefresh?.addEventListener("click", loadProgrammeStructure);
 
   async function loadCurrentUser() {
     if (isLoading) return;
