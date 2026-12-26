@@ -858,7 +858,7 @@
         programmeSelect.value =
           manageableProgrammes[0]._id || manageableProgrammes[0].id;
         selectedProgrammeId = programmeSelect.value;
-        await loadAcademicSessions();
+        await Promise.all([loadAcademicSessions(), loadProgrammeSections()]);
       } else {
         selectedProgrammeId = "";
         sessionList.innerHTML =
