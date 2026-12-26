@@ -170,6 +170,75 @@
         <div id="academic-session-list" class="academic-session-list" aria-live="polite">
           <div class="portal-loading">Select a programme to load its sessions.</div>
         </div>
+
+        <div class="academic-structure-panel">
+          <div class="academic-session-heading">
+            <div>
+              <h3>Programme Structure</h3>
+              <p class="academic-help">Build the hierarchy: Programme → Sections → Classes. No records are deleted; use status controls when a structure is no longer in use.</p>
+            </div>
+          </div>
+
+          <div class="academic-panel structure-editor">
+            <h4>Sections</h4>
+            <form id="section-form">
+              <div class="academic-form-grid">
+                <div>
+                  <label for="section-code">Section code</label>
+                  <input id="section-code" name="code" class="form-control" maxlength="30" required placeholder="e.g. IBTIDAAHIY">
+                </div>
+                <div>
+                  <label for="section-name-en">English name</label>
+                  <input id="section-name-en" name="nameEnglish" class="form-control" maxlength="150" placeholder="English name">
+                </div>
+                <div>
+                  <label for="section-name-ar">Arabic name</label>
+                  <input id="section-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl" placeholder="الاسم بالعربية">
+                </div>
+              </div>
+              <div class="structure-form-actions">
+                <button id="section-save" class="btn academic-primary" type="submit">Create Section</button>
+                <button id="section-cancel" class="btn portal-refresh" type="button" hidden>Cancel editing</button>
+              </div>
+            </form>
+          </div>
+          <div id="section-list" class="structure-item-list" aria-live="polite">
+            <div class="portal-empty">Choose a programme to load its sections.</div>
+          </div>
+
+          <div id="class-management" class="academic-panel structure-editor" hidden>
+            <div class="programme-panel-heading">
+              <div>
+                <h4 id="class-section-heading">Classes</h4>
+                <p class="academic-help">Classes belong to the selected section.</p>
+              </div>
+              <button id="class-close" class="btn portal-refresh" type="button">Close classes</button>
+            </div>
+            <form id="class-form">
+              <div class="academic-form-grid">
+                <div>
+                  <label for="class-code">Class code</label>
+                  <input id="class-code" name="code" class="form-control" maxlength="30" required placeholder="e.g. AWWAL">
+                </div>
+                <div>
+                  <label for="class-name-en">English name</label>
+                  <input id="class-name-en" name="nameEnglish" class="form-control" maxlength="150" placeholder="English name">
+                </div>
+                <div>
+                  <label for="class-name-ar">Arabic name</label>
+                  <input id="class-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl" placeholder="الاسم بالعربية">
+                </div>
+              </div>
+              <div class="structure-form-actions">
+                <button id="class-save" class="btn academic-primary" type="submit">Create Class</button>
+                <button id="class-cancel" class="btn portal-refresh" type="button" hidden>Cancel editing</button>
+              </div>
+            </form>
+            <div id="class-list" class="structure-item-list" aria-live="polite">
+              <div class="portal-empty">Select a section to load its classes.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
