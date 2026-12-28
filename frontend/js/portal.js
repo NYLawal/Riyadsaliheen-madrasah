@@ -11,6 +11,71 @@
   const refreshButton = document.getElementById("refresh-profile-btn");
   const assignmentList = document.getElementById("assignment-list");
 
+  // Portal shell navigation
+  const portalSidebar = document.getElementById("portal-sidebar");
+  const portalMenuToggle = document.getElementById("portal-menu-toggle");
+  const portalNavLinks = document.querySelectorAll("[data-portal-target]");
+  const portalViews = document.querySelectorAll(".portal-view");
+  const academicNavGroup = document.getElementById("academic-nav-group");
+  const centralNavGroup = document.getElementById("central-nav-group");
+
+  function setPortalView(targetId) {
+    const target = document.getElementById(
+      targetId === "dashboard" ? "dashboard-view" : targetId
+    );
+
+    const navLink = Array.from(portalNavLinks).find(
+      (link) => link.dataset.portalTarget === targetId
+    );
+    const navGroup = navLink?.closest(".portal-nav-group");
+
+    // Permission is controlled by the navigation group, not the
+    // section's hidden state (which also changes during navigation).
+    if (!target || !navLink || navGroup?.hidden) return;
+
+    portalViews.forEach((view) => {
+      view.hidden = view !== target;
+    });
+
+    portalNavLinks.forEach((link) => {
+      const active = link.dataset.portalTarget === targetId;
+      link.classList.toggle("active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    if (window.innerWidth <= 767) {
+      portalSidebar?.classList.remove("is-open");
+      portalMenuToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function syncPortalNavigation() {
+    const academicAllowed = academicSection && !academicSection.hidden;
+    const centralAllowed = centralSection && !centralSection.hidden;
+
+    if (academicNavGroup) academicNavGroup.hidden = !academicAllowed;
+    if (centralNavGroup) centralNavGroup.hidden = !centralAllowed;
+  }
+
+  portalNavLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      setPortalView(link.dataset.portalTarget);
+    });
+  });
+
+  portalMenuToggle?.addEventListener("click", () => {
+    const isOpen = portalSidebar.classList.toggle("is-open");
+    portalMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
   const centralSection = document.getElementById("central-administration");
   const centralMessage = document.getElementById("central-access-message");
   const centralWorkspace = document.getElementById("central-workspace");
@@ -640,6 +705,176 @@
     await loadCentralProgrammes();
   }
 
+  const parentSearchInput = document.getElementById("parent-person-search");
+  const parentSearchButton = document.getElementById("parent-person-search-btn");
+  const parentSearchStatus = document.getElementById("parent-search-status");
+  const parentSearchResults = document.getElementById("parent-search-results");
+  const parentSelectedPerson = document.getElementById("parent-selected-person");
+  const parentIssueButton = document.getElementById("parent-issue-invitation");
+  const parentInvitationResult = document.getElementById("parent-invitation-result");
+  const parentInvitationLink = document.getElementById("parent-invitation-link");
+  const parentInvitationMessage = document.getElementById("parent-invitation-message");
+  const parentCopyButton = document.getElementById("parent-copy-invitation");
+
+  let selectedParentPerson = null;
+
+  async function searchParentPeople() {
+    const query = parentSearchInput?.value.trim() || "";
+
+    selectedParentPerson = null;
+    parentIssueButton.disabled = true;
+    parentSelectedPerson.textContent = "";
+    parentSearchResults.replaceChildren();
+    parentInvitationResult.hidden = true;
+
+    if (query.length < 2) {
+      parentSearchStatus.textContent = "Enter at least two characters to search.";
+      return;
+    }
+
+    parentSearchButton.disabled = true;
+    parentSearchStatus.textContent = "Searching...";
+
+    try {
+      const response = await academicRequest(
+        "get",
+        `/staff/people/search?q=${encodeURIComponent(query)}`
+      );
+
+      const people = responsePayload(response);
+      const records = Array.isArray(people) ? people : [];
+
+      parentSearchStatus.textContent = records.length
+        ? `${records.length} matching person(s) found. Select the correct parent record.`
+        : "No matching active people found.";
+
+      records.forEach((person) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn portal-refresh d-block w-100 text-start mb-2";
+
+        const english = person.name?.english || "";
+        const arabic = person.name?.arabic || "";
+        const phones = (person.phoneNumbers || [])
+          .map((item) => item.number)
+          .filter(Boolean)
+          .join(", ");
+
+        button.textContent = [
+          english,
+          arabic,
+          phones
+        ].filter(Boolean).join(" · ") || "Unnamed person";
+
+        button.addEventListener("click", () => {
+          selectedParentPerson = person;
+          parentIssueButton.disabled = false;
+          parentSelectedPerson.textContent = `Selected: ${button.textContent}`;
+          parentSearchResults.replaceChildren();
+          parentSearchStatus.textContent = "Person selected. Confirm before issuing the invitation.";
+          parentInvitationResult.hidden = true;
+        });
+
+        parentSearchResults.appendChild(button);
+      });
+    } catch (error) {
+      parentSearchStatus.textContent = centralErrorMessage(error);
+    } finally {
+      parentSearchButton.disabled = false;
+    }
+  }
+
+  async function issueParentInvitation() {
+    if (!selectedParentPerson) return;
+
+    parentIssueButton.disabled = true;
+    parentIssueButton.textContent = "Issuing invitation...";
+
+    try {
+      const personId = selectedParentPerson._id || selectedParentPerson.id;
+      if (!personId) throw new Error("The selected person record has no valid ID.");
+
+      const response = await academicRequest(
+        "post",
+        "/auth/invitations",
+        { personId, purpose: "parent" }
+      );
+
+      const result = responsePayload(response);
+      const token = result.invitationToken || result.token;
+      const expiresAt = result.expiresAt;
+
+      if (!token || !expiresAt) {
+        throw new Error("The server did not return a complete invitation.");
+      }
+
+      const invitationUrl = new URL("./login.html", window.location.href);
+      invitationUrl.searchParams.set("invitation", token);
+
+      const expiry = new Date(expiresAt);
+      if (Number.isNaN(expiry.getTime())) {
+        throw new Error("The server returned an invalid invitation expiry date.");
+      }
+
+      const expiryText = expiry.toLocaleString(undefined, {
+        dateStyle: "long",
+        timeStyle: "short"
+      });
+
+      const personName =
+        selectedParentPerson.name?.english ||
+        selectedParentPerson.name?.arabic ||
+        "Parent";
+
+      const message =
+        `Assalamu Alaikum ${personName},\n\n` +
+        `You have been invited to create your Riyad Saliheen Parent Portal account. ` +
+        `Please use the secure link below to register:\n\n` +
+        `${invitationUrl.toString()}\n\n` +
+        `This invitation link expires on ${expiryText}. ` +
+        `If you need assistance, please contact the school.`;
+
+      parentInvitationLink.value = invitationUrl.toString();
+      parentInvitationMessage.textContent = message;
+      parentInvitationResult.hidden = false;
+      parentSearchStatus.textContent = "Parent invitation created successfully.";
+    } catch (error) {
+      await Swal.fire({
+        icon: "error",
+        title: "Unable to issue invitation",
+        text: centralErrorMessage(error),
+        confirmButtonColor: "#255b3d"
+      });
+    } finally {
+      parentIssueButton.disabled = !selectedParentPerson;
+      parentIssueButton.textContent = "Issue Parent Invitation";
+    }
+  }
+
+  parentSearchButton?.addEventListener("click", searchParentPeople);
+
+  parentSearchInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchParentPeople();
+    }
+  });
+
+  parentIssueButton?.addEventListener("click", issueParentInvitation);
+
+  parentCopyButton?.addEventListener("click", async () => {
+    const message = parentInvitationMessage.textContent;
+    if (!message) return;
+
+    try {
+      await navigator.clipboard.writeText(message);
+      parentCopyButton.textContent = "Copied";
+    } catch {
+      parentInvitationLink.focus();
+      parentInvitationLink.select();
+      parentCopyButton.textContent = "Select and copy link";
+    }
+  });
   function resetProgrammeForm() {
     programmeForm.reset();
     editingProgrammeId = "";
@@ -1885,6 +2120,9 @@
 
       await loadAcademicManagement(profile.assignments);
       await loadCentralAdministration(profile.assignments);
+
+      syncPortalNavigation();
+      setPortalView("dashboard");
 
     } catch (error) {
       const status = error.response?.status;

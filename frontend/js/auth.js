@@ -8,13 +8,13 @@
   const signupButton = document.getElementById("signup-btn");
 
   function showMessage(icon, title, text) {
-  return Swal.fire({
-    icon,
-    title,
-    text,
-    confirmButtonColor: "#176b45"
-  });
-}
+    return Swal.fire({
+      icon,
+      title,
+      text,
+      confirmButtonColor: "#176b45"
+    });
+  }
 
   function setLoading(button, loading, originalText) {
     button.disabled = loading;
@@ -114,15 +114,127 @@
     }
   });
 
+  const signupTab = document.getElementById("tab-2");
+  const emailInput = document.getElementById("email");
+  const usernameInput = document.getElementById("username");
+  const signupPasswordInput = document.getElementById("passwd");
+  const repeatPasswordInput = document.getElementById("passwd-repeat");
+
+  const invitationToken = new URLSearchParams(window.location.search).get("invitation");
+  let parentInvitationValid = false;
+
+  if (invitationToken && signupButton) {
+    if (signupTab) signupTab.checked = true;
+    signupButton.disabled = true;
+
+    axios.post(`${apiBaseUrl}/auth/validate-invitation`, {
+      token: invitationToken
+    }).then((response) => {
+      const result = response.data?.data;
+
+      if (!result?.valid || result.purpose !== "parent") {
+        throw new Error("This parent invitation is invalid, expired, or unavailable. Please contact the school.");
+      }
+
+      parentInvitationValid = true;
+      signupButton.disabled = false;
+    }).catch((error) => {
+      parentInvitationValid = false;
+      signupButton.disabled = true;
+      showMessage(
+        "error",
+        "Invitation Unavailable",
+        error.response?.data?.message ||
+        error.message ||
+        "This invitation could not be verified. Please contact the school."
+      );
+    });
+  }
+
   if (signupButton) {
-    signupButton.addEventListener("click", (event) => {
+    signupButton.addEventListener("click", async (event) => {
       event.preventDefault();
 
-      showMessage(
-        "info",
-        "Registration Not Yet Available",
-        "The new registration and account approval process is being developed."
-      );
+      if (!invitationToken) {
+        showMessage(
+          "info",
+          "Registration by Invitation",
+          "Parent registration requires an invitation link from the school."
+        );
+        return;
+      }
+
+      if (!parentInvitationValid) {
+        showMessage(
+          "warning",
+          "Invitation Not Verified",
+          "Please wait for the invitation to be verified or contact the school."
+        );
+        return;
+      }
+
+      const email = emailInput?.value.trim().toLowerCase() || "";
+      const username = usernameInput?.value.trim().toLowerCase() || "";
+      const password = signupPasswordInput?.value || "";
+      const repeatPassword = repeatPasswordInput?.value || "";
+
+      if (email && emailInput && !emailInput.checkValidity()) {
+        emailInput.reportValidity();
+        return;
+      }
+
+      if (!email && !username) {
+        showMessage("warning", "Login Details Required", "Enter an email address or choose a username.");
+        return;
+      }
+
+      if (password.length < 10) {
+        showMessage("warning", "Password Too Short", "Your password must contain at least 10 characters.");
+        return;
+      }
+
+      if (password !== repeatPassword) {
+        showMessage("warning", "Passwords Do Not Match", "Please make sure both password fields match.");
+        return;
+      }
+
+      setLoading(signupButton, true, "Sign Up");
+
+      try {
+        await axios.post(`${apiBaseUrl}/auth/claim-invitation`, {
+          token: invitationToken,
+          email: email || undefined,
+          username: username || undefined,
+          password
+        });
+
+        const loginIdentifier = email || username;
+
+        emailInput.value = "";
+        usernameInput.value = "";
+        signupPasswordInput.value = "";
+        repeatPasswordInput.value = "";
+
+        if (identifierInput) identifierInput.value = loginIdentifier;
+        if (signupTab) signupTab.checked = false;
+
+        await showMessage(
+          "success",
+          "Account Created",
+          "Your parent portal account has been created. You can now sign in using your email address or username."
+        );
+      } catch (error) {
+        showMessage(
+          "error",
+          "Registration Failed",
+          error.response?.data?.message ||
+          error.message ||
+          "Unable to complete registration. Please contact the school."
+        );
+      } finally {
+        setLoading(signupButton, false, "Sign Up");
+        if (!parentInvitationValid) signupButton.disabled = true;
+      }
     });
   }
 })();
