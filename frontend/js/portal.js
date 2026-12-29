@@ -339,40 +339,306 @@
     });
   }
 
-  function renderWorkspace(assignment) {
-    const details = roleDetails[assignment.role];
-    if (!details) return null;
+  const workspaceTargets = {
+    superadmin: "central-administration",
+    central_admin: "central-administration",
+    programme_admin: "academic-management"
+  };
 
-    const card = createElement("article", "workspace-card");
+  function renderWorkspace(role, roleAssignments) {
+    const details = roleDetails[role];
+    if (!details || !roleAssignments.length) return null;
+
+    const targetId = workspaceTargets[role];
+    const card = createElement(
+      "article",
+      `workspace-card${targetId ? " workspace-card-action" : ""}`
+    );
+
+    if (targetId) {
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", `Open ${details.title}`);
+
+      card.addEventListener("click", () => setPortalView(targetId));
+
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setPortalView(targetId);
+        }
+      });
+    }
+
     const icon = createElement("div", "workspace-icon", details.icon);
     const title = createElement("h3", "", details.title);
     const description = createElement("p", "", details.description);
     const metadata = createElement("div", "workspace-meta");
 
     metadata.appendChild(
-      createElement("span", "workspace-tag", getScopeLabel(assignment))
+      createElement(
+        "span",
+        "workspace-tag",
+        `${roleAssignments.length} assignment${roleAssignments.length === 1 ? "" : "s"}`
+      )
     );
 
-    [
-      getDisplayName(assignment.programme),
-      getDisplayName(assignment.section),
-      getDisplayName(assignment.class),
-      getDisplayName(assignment.subject)
-    ].filter(Boolean).forEach((label) => {
-      metadata.appendChild(
-        createElement("span", "workspace-tag", label)
+    const assignmentDetails = createElement(
+      "div",
+      "workspace-assignment-list"
+    );
+
+    roleAssignments.forEach((assignment) => {
+      const item = createElement("div", "workspace-assignment-item");
+
+      item.appendChild(
+        createElement(
+          "span",
+          "workspace-tag",
+          getScopeLabel(assignment)
+        )
       );
+
+      [
+        getDisplayName(assignment.programme),
+        getDisplayName(assignment.section),
+        getDisplayName(assignment.class),
+        getDisplayName(assignment.subject)
+      ].filter(Boolean).forEach((label) => {
+        item.appendChild(
+          createElement("span", "workspace-tag", label)
+        );
+      });
+
+      assignmentDetails.appendChild(item);
     });
 
-    card.append(icon, title, description, metadata);
+    card.append(icon, title, description, metadata, assignmentDetails);
+
+    card.appendChild(
+      createElement(
+        "span",
+        "workspace-availability",
+        targetId ? "Open workspace" : "Not yet available"
+      )
+    );
 
     return card;
   }
 
+  function renderRoleDashboard(assignments) {
+    const dashboard = document.getElementById("role-dashboard");
+    const content = document.getElementById("role-dashboard-content");
+
+    if (!dashboard || !content) return;
+
+    content.replaceChildren();
+
+    const isCentralAdmin = assignments.some((item) =>
+      ["central_admin", "superadmin"].includes(item.role)
+    );
+
+    const isSuperadmin = assignments.some(
+      (item) => item.role === "superadmin"
+    );
+
+    const programmeAssignments = assignments.filter(
+      (item) => item.role === "programme_admin"
+    );
+
+    const isProgrammeAdmin = programmeAssignments.length > 0;
+
+    if (!isCentralAdmin && !isProgrammeAdmin) {
+      dashboard.hidden = true;
+      return;
+    }
+
+    dashboard.hidden = false;
+
+    function addDashboardCard(container, title, description, status, targetId) {
+      const card = createElement("article", "role-dashboard-card");
+      const heading = createElement("h3", "", title);
+      const detail = createElement("p", "", description);
+      const statusLabel = createElement(
+        "span",
+        targetId ? "role-dashboard-status available" : "role-dashboard-status planned",
+        status
+      );
+
+      card.append(heading, detail, statusLabel);
+
+      if (targetId) {
+        const action = createElement(
+          "button",
+          "role-dashboard-action",
+          "Open workspace"
+        );
+
+        action.type = "button";
+        action.addEventListener("click", () => setPortalView(targetId));
+        card.appendChild(action);
+      }
+
+      container.appendChild(card);
+    }
+
+    if (isCentralAdmin) {
+      const panel = createElement("section", "role-dashboard-panel");
+      panel.append(
+        createElement("span", "portal-eyebrow", "CENTRAL ADMINISTRATION"),
+        createElement("h3", "", "School-wide management"),
+        createElement(
+          "p",
+          "role-dashboard-intro",
+          "Central authority across school programmes. Finance operations remain in the separate Finance workspace."
+        )
+      );
+
+      const grid = createElement("div", "role-dashboard-grid");
+
+      addDashboardCard(
+        grid,
+        "Programme Register",
+        "Register programmes and manage their central settings.",
+        "Available",
+        "central-administration"
+      );
+
+      addDashboardCard(
+        grid,
+        "Programme Administrators",
+        "Create, update, suspend and assign Programme Administrator access.",
+        "Management module planned",
+        null
+      );
+
+      addDashboardCard(
+        grid,
+        "Teacher Accounts",
+        "Manage teacher accounts and teaching access across programmes.",
+        "Management module planned",
+        null
+      );
+
+      addDashboardCard(
+        grid,
+        "Bursar Access",
+        "Provision Bursar access. Finance operations remain separately permissioned.",
+        "Provisioning module planned",
+        null
+      );
+
+      if (isSuperadmin) {
+        addDashboardCard(
+          grid,
+          "Central Administrator Appointments",
+          "Only Superadmin can create or invite another Central Administrator.",
+          "Superadmin authority",
+          null
+        );
+      }
+
+      panel.appendChild(grid);
+      content.appendChild(panel);
+    }
+
+    if (isProgrammeAdmin) {
+      const panel = createElement("section", "role-dashboard-panel");
+      const programmeKeys = new Set();
+      const programmeNames = [];
+
+      programmeAssignments.forEach((assignment) => {
+        const programme = assignment.programme;
+        const key = programme && typeof programme === "object"
+          ? programme._id || programme.id || programme.code
+          : programme || assignment.id;
+
+        if (key && programmeKeys.has(String(key))) return;
+        if (key) programmeKeys.add(String(key));
+
+        let label = "Assigned programme";
+
+        if (programme && typeof programme === "object") {
+          label =
+            programme.nameEnglish ||
+            programme.nameArabic ||
+            programme.code ||
+            (typeof programme.name === "string" ? programme.name : "") ||
+            "Assigned programme";
+        }
+
+        if (!programmeNames.includes(label)) programmeNames.push(label);
+      });
+
+      panel.append(
+        createElement("span", "portal-eyebrow", "PROGRAMME ADMINISTRATION"),
+        createElement("h3", "", "Your programme responsibilities"),
+        createElement(
+          "p",
+          "role-dashboard-intro",
+          `${programmeKeys.size || programmeAssignments.length} programme assignment(s): ${programmeNames.join(", ") || "See your role assignments below."}`
+        )
+      );
+
+      const grid = createElement("div", "role-dashboard-grid");
+
+      addDashboardCard(
+        grid,
+        "Academic Sessions & Terms",
+        "Manage sessions and their planned academic terms within your assigned programmes.",
+        "Available",
+        "academic-management"
+      );
+
+      addDashboardCard(
+        grid,
+        "Sections, Classes & Subjects",
+        "Manage programme structure within your assigned programme boundaries.",
+        "Structure management module",
+        null
+      );
+
+      addDashboardCard(
+        grid,
+        "Students & Enrolment",
+        "Create and manage student records within your assigned programmes.",
+        "Management module planned",
+        null
+      );
+
+      addDashboardCard(
+        grid,
+        "Parents & Guardians",
+        "Manage parent records, parent–student relationships and secure invitations.",
+        "Programme-scoped module planned",
+        null
+      );
+
+      addDashboardCard(
+        grid,
+        "Teachers & Teaching Assignments",
+        "Manage teacher accounts and assign teaching responsibilities within your programmes.",
+        "Management module planned",
+        null
+      );
+
+      addDashboardCard(
+        grid,
+        "Role Restrictions",
+        "You cannot appoint Programme Administrators, grant Central Admin or Bursar roles, or change your own access.",
+        "Permission boundary",
+        null
+      );
+
+      panel.appendChild(grid);
+      content.appendChild(panel);
+    }
+  }
   function renderWorkspaces(assignments) {
     workspaceList.replaceChildren();
 
     const validAssignments = getUniqueAssignments(assignments);
+    renderRoleDashboard(validAssignments);
 
     if (!validAssignments.length) {
       const empty = createElement("div", "portal-empty");
@@ -390,12 +656,21 @@
       return;
     }
 
+    const groupedAssignments = new Map();
+
     validAssignments.forEach((assignment) => {
-      const card = renderWorkspace(assignment);
+      if (!groupedAssignments.has(assignment.role)) {
+        groupedAssignments.set(assignment.role, []);
+      }
+
+      groupedAssignments.get(assignment.role).push(assignment);
+    });
+
+    groupedAssignments.forEach((roleAssignments, role) => {
+      const card = renderWorkspace(role, roleAssignments);
       if (card) workspaceList.appendChild(card);
     });
   }
-
   function renderError(message) {
     workspaceList.replaceChildren();
 

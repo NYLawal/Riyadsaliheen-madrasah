@@ -35,7 +35,7 @@
     />
     <link href="./css/auth-pages.css" rel="stylesheet" type="text/css" />
   </head>
-  <body class="auth-page login-page">
+  <body class="auth-page login-page auth-login-page">
     <main>
       <!-- navigation bar begins-->
       <nav
@@ -158,34 +158,49 @@
       </nav>
       <!-- navigation bar ends-->
 
-      <div class="container login-bkgd">
-        <div class="row">
-          <div class="col"></div>
-          <div class="col-md-6 mx-auto p-0">
+      <div class="container-fluid login-bkgd">
+        <div class="row auth-layout">
+          <!-- Left: branding -->
+
+          <section class="col-lg-7 auth-brand-panel">
+            <div class="auth-brand-content">
+              <div class="auth-illustration" aria-hidden="true">
+                <span class="auth-diamond">&#10022;</span>
+              </div>
+
+              <h2>MADRASATU RIYAADISALIHEEN PORTAL</h2>
+              <p class="auth-brand-message">
+                Sign in or get started.
+              </p>
+            </div>
+          </section>
+
+          <!-- Right: authentication -->
+          <section class="col-lg-5 auth-form-column">
             <div class="login-box">
               <div class="login-snip">
-                <div class="auth-intro">
-                  <span class="auth-eyebrow"
-                    >MADRASATU RIYAADISALIHEEN PORTAL</span
-                  >
-                  <h1>Welcome Back</h1>
-                  <p>Sign in to continue to your account.</p>
+                <div class="auth-tabs">
+                  <input
+                    id="tab-1"
+                    type="radio"
+                    name="tab"
+                    class="sign-in"
+                    checked
+                  />
+                  <label for="tab-1" class="tab">Login</label>
+
+                  <input id="tab-2" type="radio" name="tab" class="sign-up" />
+                  <label for="tab-2" class="tab">Sign Up</label>
                 </div>
-                <input
-                  id="tab-1"
-                  type="radio"
-                  name="tab"
-                  class="sign-in"
-                  checked
-                /><label for="tab-1" class="tab">Login</label>
-                <input
-                  id="tab-2"
-                  type="radio"
-                  name="tab"
-                  class="sign-up"
-                /><label for="tab-2" class="tab">Sign Up</label>
+
                 <div class="login-space">
+                  <!-- LOGIN -->
                   <div class="login">
+                    <div class="auth-intro auth-intro-login">
+                      <h1>Welcome Back</h1>
+                      <p>Sign in to continue to your account.</p>
+                    </div>
+
                     <div class="group">
                       <label for="user" class="label"
                         >Email Address or Username</label
@@ -199,6 +214,7 @@
                         required
                       />
                     </div>
+
                     <div class="group">
                       <label for="pass" class="label">Password</label>
                       <div class="d-flex">
@@ -209,11 +225,12 @@
                           data-type="password"
                           placeholder="Enter your password"
                         />
-                        <span class="password-toggle-icon"
-                          ><i class="fas fa-eye" id="pl-icon"></i
-                        ></span>
+                        <span class="password-toggle-icon">
+                          <i class="fas fa-eye" id="pl-icon"></i>
+                        </span>
                       </div>
                     </div>
+
                     <div class="group">
                       <input
                         type="submit"
@@ -222,23 +239,39 @@
                         value="Log In"
                       />
                     </div>
-                    <div
-                      class="group password-change"
-                      style="margin-bottom: 30px; margin-top: 25px"
-                    >
-                      <a href="forgotpassword.html">Forgot Password</a>
+
+                    <div class="group password-change">
+                      <a href="forgotpassword.html">Forgot Password?</a>
                     </div>
+
                     <div class="hr"></div>
-                    <div class="foot" style="margin-top: 30px">
+
+                    <div class="foot">
                       <label for="tab-2">
                         Don't have an account?
                         <span class="auth-tab-link">Sign Up</span>
                       </label>
                     </div>
                   </div>
+
+                  <!-- SIGN UP -->
                   <div class="sign-up-form">
-                    <div class="group" autocomplete="on">
-                      <label for="username" class="label">Username (optional)</label>
+                    <div class="auth-intro auth-intro-signup">
+                      <h1>Create Your Account</h1>
+                    </div>
+
+                    <div class="group signup-identifiers" autocomplete="on">
+                      <div class="identifier-guidance">
+                        <strong>Set up your login details</strong>
+                        <p>
+                          You can provide an email address, a username, or both (if you wish).
+                          At least one is required.
+                        </p>
+                      </div>
+
+                      <label for="username" class="label">
+                        Username <span class="optional-label">(Optional)</span>
+                      </label>
                       <input
                         id="username"
                         type="text"
@@ -247,15 +280,20 @@
                         autocomplete="username"
                         maxlength="50"
                       />
-                      <label for="email" class="label">Email Address</label>
+
+                      <label for="email" class="label">
+                        Email Address
+                        <span class="optional-label">(Optional)</span>
+                      </label>
                       <input
                         id="email"
                         type="email"
                         class="input"
                         placeholder="Enter your email address"
-                        autocomplete="on"
+                        autocomplete="email"
                       />
                     </div>
+
                     <div class="group">
                       <label for="passwd" class="label">Password</label>
                       <div class="d-flex">
@@ -266,11 +304,12 @@
                           data-type="password"
                           placeholder="Create your password"
                         />
-                        <span class="password-toggle-icon"
-                          ><i class="fas fa-eye" id="p-icon"></i
-                        ></span>
+                        <span class="password-toggle-icon">
+                          <i class="fas fa-eye" id="p-icon"></i>
+                        </span>
                       </div>
                     </div>
+
                     <div class="group">
                       <label for="passwd-repeat" class="label"
                         >Repeat Password</label
@@ -283,23 +322,22 @@
                           data-type="password"
                           placeholder="Repeat your password"
                         />
-                        <span class="password-toggle-icon"
-                          ><i class="fas fa-eye" id="pr-icon"></i
-                        ></span>
+                        <span class="password-toggle-icon">
+                          <i class="fas fa-eye" id="pr-icon"></i>
+                        </span>
                       </div>
                     </div>
-                    <div
-                      class="group"
-                      style="margin-bottom: -20px; margin-top: -5px"
-                    >
+
+                    <div class="group">
                       <div class="password-guidance">
                         <i class="fas fa-info-circle"></i>
-                        <span
-                          >Choose a password that is easy for you to remember
-                          and not easily guessed.</span
-                        >
+                        <span>
+                          Choose a password that is easy for you to remember and
+                          not easily guessed.
+                        </span>
                       </div>
                     </div>
+
                     <div class="group">
                       <input
                         type="submit"
@@ -308,7 +346,9 @@
                         value="Sign Up"
                       />
                     </div>
+
                     <div class="hr"></div>
+
                     <div class="foot">
                       <label for="tab-1">
                         Already Registered?
@@ -319,11 +359,10 @@
                 </div>
               </div>
             </div>
-            <!-- </div> -->
-          </div>
-          <div class="col"></div>
+          </section>
         </div>
       </div>
+
       <!-- Footer  -->
     </main>
     <script

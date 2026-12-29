@@ -52,7 +52,7 @@
         </a>
 
         <div class="portal-nav-group" id="academic-nav-group" hidden>
-          <span class="portal-nav-group-label">ACADEMIC MANAGEMENT</span>
+          <span class="portal-nav-group-label">PROGRAMME ADMINISTRATION</span>
           <a class="portal-nav-link" href="#academic-management"
              data-portal-target="academic-management">
             <span class="portal-nav-icon" aria-hidden="true">▦</span>
@@ -163,12 +163,17 @@
       </div>
     </section>
 
-    </section>
+
+<section id="role-dashboard" class="portal-section role-dashboard" aria-labelledby="role-dashboard-heading" hidden>
+  <h2 id="role-dashboard-heading" class="visually-hidden">Administration Overview</h2>
+  <div id="role-dashboard-content" class="role-dashboard-content"></div>
+</section>
+</section>
 
     <section id="academic-management" class="portal-section portal-view academic-management" aria-labelledby="academic-heading" hidden>
       <div class="portal-section-heading">
-        <span class="portal-eyebrow">ACADEMIC ADMINISTRATION</span>
-        <h2 id="academic-heading">Academic Management</h2>
+        <span class="portal-eyebrow">PROGRAMME ADMINISTRATION</span>
+        <h2 id="academic-heading">Programme Administration</h2>
         <p>Manage academic sessions and their terms within programmes you are authorised to administer.</p>
       </div>
 
@@ -313,17 +318,12 @@
 
     <section id="central-administration" class="portal-section portal-view central-administration"
          aria-labelledby="central-heading" hidden>
-  <div class="portal-section-heading">
-    <span class="portal-eyebrow">CENTRAL SCHOOL ADMINISTRATION</span>
-    <h2 id="central-heading">Central Administration</h2>
-    <p>Manage school programmes and their central administrative settings.</p>
-  </div>
-
-  <div id="central-access-message" class="academic-message" role="status"
+  <h2 id="central-heading" class="visually-hidden">Central Administration</h2>
+<div id="central-access-message" class="academic-message" role="status"
        aria-live="polite">Loading central administration...</div>
 
   <div id="central-workspace" hidden>
-    <div class="academic-panel" id="parent-invitation-panel">
+    <div class="academic-panel" id="parent-invitation-panel" hidden>
       <div class="programme-panel-heading">
         <div>
           <h3>Parent Account Invitations</h3>

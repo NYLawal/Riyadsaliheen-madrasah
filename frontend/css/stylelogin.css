@@ -142,11 +142,6 @@ body{
 	transform:rotate(0);
 }
 
-/* *,:after,:before{box-sizing:border-box}
-.clearfix:after,.clearfix:before{content:'';display:table}
-.clearfix:after{clear:both;display:block}
-a{color:inherit;text-decoration:none} */
-
 .hr{
 	height:2px;
 	margin:20px 0 20px 0;
@@ -172,21 +167,33 @@ opacity: 0.5;
 .d-flex{
 	position: relative;
 }
+.d-flex {
+  position: relative;
+}
+
 .password-toggle-icon {
-	position: absolute;
-	top: 50%;
-	right: 10px;
-	transform: translateY(-20%);
-	cursor: pointer;
-  }
-  
-  .password-toggle-icon i {
-	font-size: 14px;
-	line-height: 1;
-	color: #71d443;
-	transition: color 0.3s ease-in-out;
-	margin-bottom: 20px;
-  }
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.password-toggle-icon i {
+  display: block;
+  font-size: 14px;
+  line-height: 1;
+  color: #cbaa64;
+  margin: 0;
+}
   
   .password-toggle-icon i:hover {
 	color: #3c6d25;
