@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   "use strict";
 
   const API_BASE_URL = window.APP_CONFIG.apiBaseUrl;
@@ -1233,6 +1233,195 @@
       parentCopyButton.textContent = "Select and copy link";
     }
   });
+  // Central Administration password recovery.
+  const recoverySearchInput = document.getElementById("recovery-account-search");
+  const recoverySearchButton = document.getElementById("recovery-account-search-btn");
+  const recoverySearchStatus = document.getElementById("recovery-account-status");
+  const recoverySearchResults = document.getElementById("recovery-account-results");
+  const recoverySelectedText = document.getElementById("recovery-account-selected");
+  const recoveryGenerateButton = document.getElementById("recovery-generate-link");
+  const recoveryLinkResult = document.getElementById("recovery-link-result");
+  const recoveryGeneratedLink = document.getElementById("recovery-generated-link");
+  const recoveryLinkExpiry = document.getElementById("recovery-link-expiry");
+  const recoveryCopyButton = document.getElementById("recovery-copy-link");
+
+  let selectedRecoveryAccount = null;
+
+  function clearRecoverySelection() {
+    selectedRecoveryAccount = null;
+    recoveryGenerateButton.disabled = true;
+    recoverySelectedText.textContent = "";
+    recoveryLinkResult.hidden = true;
+    recoveryGeneratedLink.value = "";
+    recoveryLinkExpiry.textContent = "";
+    recoveryCopyButton.textContent = "Copy Reset Link";
+  }
+
+  async function searchRecoveryAccounts() {
+    const query = recoverySearchInput?.value.trim() || "";
+
+    clearRecoverySelection();
+    recoverySearchResults.replaceChildren();
+
+    if (query.length < 2) {
+      recoverySearchStatus.textContent = "Enter at least two characters to search.";
+      return;
+    }
+
+    recoverySearchButton.disabled = true;
+    recoverySearchStatus.textContent = "Searching accounts...";
+
+    try {
+      const response = await academicRequest(
+        "get",
+        `/auth/admin/accounts/search?q=${encodeURIComponent(query)}`
+      );
+
+      const payload = responsePayload(response);
+      const accounts = extractArray(payload, ["accounts", "items", "results"]);
+
+      recoverySearchStatus.textContent = accounts.length
+        ? `${accounts.length} matching account(s) found. Select the correct account.`
+        : "No matching accounts were found.";
+
+      accounts.forEach((account) => {
+        const accountId = account._id || account.id || account.accountId;
+        if (!accountId) return;
+
+        const person = account.person || account.personId || {};
+        const personName = person.name || {};
+        const accountName = account.name || {};
+
+        const name = [
+          personName.english || accountName.english ||
+            account.fullName || account.displayName ||
+            (typeof account.name === "string" ? account.name : ""),
+          personName.arabic || accountName.arabic
+        ].filter(Boolean).join(" · ");
+
+        const username = account.username || "";
+        const email = account.email || "";
+        const status = account.status || account.accountStatus ||
+          (account.isActive === false ? "inactive" : "");
+
+        const details = [
+          name || "Name unavailable",
+          username ? `Username: ${username}` : "",
+          email ? `Email: ${email}` : "",
+          status ? `Status: ${status}` : ""
+        ].filter(Boolean).join(" | ");
+
+        const selectButton = document.createElement("button");
+        selectButton.type = "button";
+        selectButton.className =
+          "btn portal-refresh d-block w-100 text-start mb-2";
+        selectButton.textContent = details;
+
+        selectButton.addEventListener("click", () => {
+          clearRecoverySelection();
+          selectedRecoveryAccount = account;
+          recoveryGenerateButton.disabled = false;
+          recoverySelectedText.textContent = `Selected account: ${details}`;
+          recoverySearchStatus.textContent =
+            "Account selected. Confirm that this is the correct person before generating a link.";
+        });
+
+        recoverySearchResults.appendChild(selectButton);
+      });
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      recoverySearchStatus.textContent = centralErrorMessage(error);
+    } finally {
+      recoverySearchButton.disabled = false;
+    }
+  }
+
+  async function generateRecoveryLink() {
+    if (!selectedRecoveryAccount) return;
+
+    const accountId = selectedRecoveryAccount._id ||
+      selectedRecoveryAccount.id ||
+      selectedRecoveryAccount.accountId;
+
+    if (!accountId) {
+      recoverySearchStatus.textContent =
+        "The selected account does not have a valid account ID.";
+      return;
+    }
+
+    recoveryGenerateButton.disabled = true;
+    recoveryGenerateButton.textContent = "Generating...";
+    recoveryLinkResult.hidden = true;
+
+    try {
+      const response = await academicRequest(
+        "post",
+        `/auth/admin/accounts/${encodeURIComponent(accountId)}/password-reset-link`
+      );
+
+      const result = responsePayload(response);
+      const resetUrl = result.resetUrl || result.resetLink ||
+        result.passwordResetUrl || result.url;
+      const expiresAt = result.expiresAt;
+
+      if (!resetUrl || !expiresAt) {
+        throw new Error(
+          "The server did not return a complete password-reset link and expiry."
+        );
+      }
+
+      const expiryDate = new Date(expiresAt);
+      if (Number.isNaN(expiryDate.getTime())) {
+        throw new Error("The server returned an invalid link expiry date.");
+      }
+
+      recoveryGeneratedLink.value = resetUrl;
+      recoveryLinkExpiry.textContent =
+        `This link expires on ${expiryDate.toLocaleString()} (30-minute validity). ` +
+        "It can be used once. Share it securely with the account holder.";
+      recoveryLinkResult.hidden = false;
+      recoverySearchStatus.textContent =
+        "Password-reset link generated successfully. Share it securely with the account holder.";
+    } catch (error) {
+      if (handleAcademicAuthError(error)) return;
+      recoverySearchStatus.textContent = centralErrorMessage(error);
+    } finally {
+      recoveryGenerateButton.disabled = !selectedRecoveryAccount;
+      recoveryGenerateButton.textContent = "Generate Password Reset Link";
+    }
+  }
+
+  recoverySearchButton?.addEventListener("click", searchRecoveryAccounts);
+
+  recoverySearchInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchRecoveryAccounts();
+    }
+  });
+
+  recoverySearchInput?.addEventListener("input", () => {
+    clearRecoverySelection();
+    recoverySearchResults.replaceChildren();
+    recoverySearchStatus.textContent = "";
+  });
+
+  recoveryGenerateButton?.addEventListener("click", generateRecoveryLink);
+
+  recoveryCopyButton?.addEventListener("click", async () => {
+    const link = recoveryGeneratedLink.value;
+    if (!link) return;
+
+    try {
+      await navigator.clipboard.writeText(link);
+      recoveryCopyButton.textContent = "Copied";
+    } catch {
+      recoveryGeneratedLink.focus();
+      recoveryGeneratedLink.select();
+      recoveryCopyButton.textContent = "Select and copy link";
+    }
+  });
+
   function resetProgrammeForm() {
     programmeForm.reset();
     editingProgrammeId = "";

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -379,6 +379,48 @@
         </button>
       </div>
     </div>
+    <section class="academic-panel account-recovery-panel" id="account-recovery-panel">
+      <div class="programme-panel-heading">
+        <div>
+          <h3>Account Password Recovery</h3>
+          <p class="academic-help">
+            Find an existing account and generate a secure, single-use password-reset link.
+            This option also supports accounts without a registered email address.
+          </p>
+        </div>
+      </div>
+
+      <div class="programme-search">
+        <label for="recovery-account-search">Find an account</label>
+        <div class="d-flex gap-2">
+          <input id="recovery-account-search" class="form-control" type="search"
+                 placeholder="Search by name, username or email..." autocomplete="off">
+          <button id="recovery-account-search-btn" class="btn portal-refresh"
+                  type="button">Search</button>
+        </div>
+      </div>
+
+      <p id="recovery-account-status" class="academic-help mt-2"
+         role="status" aria-live="polite"></p>
+      <div id="recovery-account-results" class="recovery-account-results"></div>
+      <p id="recovery-account-selected" class="academic-help mt-2"
+         aria-live="polite"></p>
+
+      <button id="recovery-generate-link" class="btn academic-primary mt-3"
+              type="button" disabled>
+        Generate Password Reset Link
+      </button>
+
+      <div id="recovery-link-result" class="recovery-link-result mt-3" hidden>
+        <label for="recovery-generated-link">Password-reset link</label>
+        <input id="recovery-generated-link" class="form-control"
+               type="text" readonly>
+        <p id="recovery-link-expiry" class="academic-help mt-2"></p>
+        <button id="recovery-copy-link" class="btn portal-refresh mt-2"
+                type="button">Copy Reset Link</button>
+      </div>
+    </section>
+
     <div class="programme-stat-grid">
       <article class="programme-stat-card">
         <span>Total programmes</span>

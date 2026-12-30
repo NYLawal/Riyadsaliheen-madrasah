@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --portal-green: #255b3d;
   --portal-green-dark: #19452e;
   --portal-green-light: #edf4ee;
@@ -1856,4 +1856,35 @@ display: flex;
     align-items: stretch;
     flex-direction: column;
   }
+}
+
+/* Central Administration password recovery */
+.account-recovery-panel {
+  margin: 1.5rem 0;
+  border-left: 4px solid #b18a32;
+}
+.recovery-account-results {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+.recovery-account-results button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.recovery-link-result {
+  padding: 16px;
+  border: 1px solid #dce8de;
+  border-radius: 9px;
+  background: #fbfdfb;
+}
+.recovery-link-result label {
+  display: block;
+  margin-bottom: 7px;
+  color: #294b39;
+  font-size: 13px;
+  font-weight: 700;
+}
+.recovery-link-result input {
+  min-height: 43px;
 }

@@ -695,3 +695,177 @@ body.recovery-page .auth-back-link a:hover {
     font-size: 1.5rem;
   }
 }
+
+/* Central Administration assistance on the Forgot Password page */
+.recovery-help-panel {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #e5e9e2;
+  border-left: 4px solid #b18a32;
+  border-radius: 9px;
+  background: #fbfcfa;
+}
+.recovery-help-panel h2 {
+  margin: 0 0 9px;
+  color: #174b35;
+  font-size: 16px;
+  font-weight: 750;
+}
+.recovery-help-panel p {
+  margin: 7px 0;
+  color: #59685e;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.recovery-help-panel .recovery-help-note {
+  margin-bottom: 0;
+  color: #80652b;
+  font-weight: 650;
+}
+
+
+body.recovery-page .recovery-tabs {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 0 0 25px;
+  border-bottom: 1px solid var(--auth-border);
+}
+
+body.recovery-page .recovery-tabs input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.recovery-page .recovery-tabs .tab {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0 1px 12px;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #718076;
+  font-size: .91rem;
+  font-weight: 650;
+  text-transform: none;
+  cursor: pointer;
+}
+
+body.recovery-page .recovery-tabs .tab:hover {
+  color: var(--auth-green-mid);
+}
+
+body.recovery-page #recovery-tab-reset:checked + label,
+body.recovery-page #recovery-tab-email:checked + label {
+  border-bottom-color: var(--auth-gold);
+  color: var(--auth-green);
+}
+
+body.recovery-page .recovery-space > .recovery-reset-panel,
+body.recovery-page .recovery-space > .recovery-add-email-panel {
+  display: none;
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  backface-visibility: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.recovery-page .recovery-tabs:has(#recovery-tab-reset:checked) ~ .recovery-space > .recovery-reset-panel {
+  display: block;
+}
+
+body.recovery-page .recovery-tabs:has(#recovery-tab-email:checked) ~ .recovery-space > .recovery-add-email-panel {
+  display: block;
+}
+
+body.recovery-page .recovery-space form .group .label {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  color: #405347;
+  font-size: .77rem;
+  font-weight: 650;
+  text-transform: none;
+}
+
+body.recovery-page .recovery-space form .group .input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dce4dc;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--auth-ink);
+  font-size: .84rem;
+  box-shadow: none;
+}
+
+body.recovery-page .recovery-space form .group .input:focus {
+  border-color: var(--auth-green-light);
+  box-shadow: 0 0 0 3px rgba(36, 84, 58, .1);
+}
+
+body.recovery-page .recovery-space form .group .button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 5px;
+  padding: 11px 16px;
+  border: 1px solid var(--auth-gold);
+  border-radius: 7px;
+  background: var(--auth-green);
+  color: #fffdf8;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.recovery-page .recovery-space form .group .button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+body.recovery-page .recovery-help-panel {
+  margin-top: 22px;
+}
+
+body.recovery-page .recovery-add-email-panel .recovery-guidance {
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+@media (max-width: 575.98px) {
+  body.recovery-page .recovery-tabs {
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  body.recovery-page .recovery-tabs .tab {
+    font-size: .85rem;
+  }
+}
+
+/* Collapse Add Email message space until a message appears */
+#riyad-recovery-message {
+    display: none;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+#riyad-recovery-message:not(:empty) {
+    display: block;
+}
