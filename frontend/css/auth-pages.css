@@ -569,3 +569,25 @@ body.auth-login-page .site-navbar {
     font-size: 3rem;
   }
 }
+/* Recovery pages */
+body.forgot-password-page .login-box,
+body.reset-password-page .login-box { max-width: 460px; min-height: 0; }
+body.forgot-password-page .login-snip,
+body.reset-password-page .login-snip { padding: 40px 42px; }
+body.forgot-password-page .auth-intro,
+body.reset-password-page .auth-intro { display: block; margin: 0 0 25px; }
+body.forgot-password-page .login-space,
+body.reset-password-page .login-space { min-height: 0; margin-top: 8px; }
+body.forgot-password-page .login-snip .login,
+body.reset-password-page .login-snip .sign-up-form {
+  position: relative; inset: auto; width: 100%; transform: none;
+  backface-visibility: visible; visibility: visible; opacity: 1;
+}
+body.forgot-password-page .auth-back-link,
+body.reset-password-page .auth-back-link { margin-top: 22px; text-align: center; font-size: 13px; font-weight: 650; }
+body.reset-password-page .login-space .group .button:disabled { opacity: .62; }
+
+@media (max-width: 420px) {
+  body.forgot-password-page .login-snip,
+  body.reset-password-page .login-snip { padding: 28px 21px 25px; }
+}
