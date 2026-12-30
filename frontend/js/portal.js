@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   "use strict";
 
   const API_BASE_URL = window.APP_CONFIG.apiBaseUrl;
@@ -107,7 +107,72 @@
     refreshed: document.getElementById("profile-refresh-time")
   };
 
+  const emailVerificationForm = document.getElementById("email-verification-form");
+  const emailVerificationInput = document.getElementById("account-email-input");
+  const emailVerificationButton = document.getElementById("email-verification-submit");
+  const emailVerificationStatus = document.getElementById("email-verification-status");
+
   let isLoading = false;
+
+  emailVerificationForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!emailVerificationForm.reportValidity()) return;
+
+    const email = emailVerificationInput.value.trim();
+    const token = sessionStorage.getItem(TOKEN_KEY);
+
+    if (!token) {
+      window.location.replace("./login.html");
+      return;
+    }
+
+    emailVerificationButton.disabled = true;
+    emailVerificationButton.textContent = "Sending...";
+
+    try {
+      const response = await axios.post(
+        `${API_BASE_URL}/auth/me/email-verification`,
+        { email },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      const message = response.data?.message ||
+        "A verification request has been submitted.";
+
+      if (window.Swal) {
+        await Swal.fire({
+          icon: "success",
+          title: "Check your email",
+          text: message,
+          confirmButtonColor: "#255b3d"
+        });
+      } else {
+        window.alert(message);
+      }
+
+      emailVerificationStatus.textContent =
+        "A verification request was submitted. Open the link sent to your email.";
+      emailVerificationStatus.dataset.state = "pending";
+    } catch (error) {
+      const message = error.response?.data?.message ||
+        "Unable to send the verification email. Please try again.";
+
+      if (window.Swal) {
+        await Swal.fire({
+          icon: "error",
+          title: "Verification email not sent",
+          text: message,
+          confirmButtonColor: "#255b3d"
+        });
+      } else {
+        window.alert(message);
+      }
+    } finally {
+      emailVerificationButton.disabled = false;
+      emailVerificationButton.textContent = "Send verification link";
+    }
+  });
 
   document.getElementById("copyright-year").textContent =
     new Date().getFullYear();
@@ -115,42 +180,42 @@
   const roleDetails = {
     superadmin: {
       title: "System Super Administrator",
-      icon: "★",
+      icon: "â˜…",
       description: "Central system administration and oversight."
     },
     central_admin: {
       title: "Central Administration",
-      icon: "◆",
+      icon: "â—†",
       description: "Centrally authorised school administration."
     },
     bursar: {
       title: "Bursary",
-      icon: "₦",
+      icon: "â‚¦",
       description: "Centrally assigned financial administration access."
     },
     programme_admin: {
       title: "Programme Administration",
-      icon: "▦",
+      icon: "â–¦",
       description: "Administration within an assigned programme."
     },
     teacher: {
       title: "Teaching Workspace",
-      icon: "✎",
+      icon: "âœŽ",
       description: "Teaching access within assigned classes, sections or subjects."
     },
     parent: {
       title: "Parent Workspace",
-      icon: "♧",
+      icon: "â™§",
       description: "Parent access within the assigned programme."
     },
     student: {
       title: "Student Workspace",
-      icon: "✦",
+      icon: "âœ¦",
       description: "Student access within the assigned programme."
     },
     cms_editor: {
       title: "Content Management",
-      icon: "▤",
+      icon: "â–¤",
       description: "Centrally assigned school content management access."
     }
   };
@@ -233,6 +298,24 @@
     accountFields.username.textContent = account.username || "Not provided";
     accountFields.email.textContent = account.email || "Not provided";
     accountFields.status.textContent = account.status || "Not provided";
+
+    if (emailVerificationInput) {
+      emailVerificationInput.value = account.email || "";
+    }
+
+    if (emailVerificationStatus) {
+      if (account.email && account.emailVerifiedAt) {
+        emailVerificationStatus.textContent = "Your email address is verified.";
+        emailVerificationStatus.dataset.state = "verified";
+      } else if (account.email) {
+        emailVerificationStatus.textContent = "Your email address is linked but not verified.";
+        emailVerificationStatus.dataset.state = "pending";
+      } else {
+        emailVerificationStatus.textContent =
+          "No email is linked yet. Add one to enable email-based password recovery.";
+        emailVerificationStatus.dataset.state = "missing";
+      }
+    }
 
     const assignments = getUniqueAssignments(profile.assignments);
     accountFields.count.textContent = assignments.length;
@@ -609,7 +692,7 @@
       addDashboardCard(
         grid,
         "Parents & Guardians",
-        "Manage parent records, parent–student relationships and secure invitations.",
+        "Manage parent records, parentâ€“student relationships and secure invitations.",
         "Programme-scoped module planned",
         null
       );
@@ -885,7 +968,7 @@
       const statusCell = document.createElement("td");
       const actionsCell = document.createElement("td");
 
-      codeCell.textContent = programme.code || "—";
+      codeCell.textContent = programme.code || "â€”";
 
       const englishName = document.createElement("strong");
       englishName.textContent = centralProgrammeName(programme.name);
@@ -1039,7 +1122,7 @@
           english,
           arabic,
           phones
-        ].filter(Boolean).join(" · ") || "Unnamed person";
+        ].filter(Boolean).join(" Â· ") || "Unnamed person";
 
         button.addEventListener("click", () => {
           selectedParentPerson = person;
@@ -1320,7 +1403,7 @@
       if (!id) return;
 
       const name = academicName(programme.name) || "Unnamed programme";
-      const label = programme.code ? `${programme.code} — ${name}` : name;
+      const label = programme.code ? `${programme.code} â€” ${name}` : name;
 
       programmeSelect.add(new Option(label, id));
     });
@@ -1501,7 +1584,7 @@
     const dates = document.createElement("p");
     dates.className = "academic-help academic-term-current-dates";
     dates.textContent =
-      `Current dates: ${formatAcademicDate(term.startDate)} – ${formatAcademicDate(term.endDate)}. Resumption: ${formatAcademicDate(term.resumptionDate)}.`;
+      `Current dates: ${formatAcademicDate(term.startDate)} â€“ ${formatAcademicDate(term.endDate)}. Resumption: ${formatAcademicDate(term.resumptionDate)}.`;
 
     actions.appendChild(save);
     form.append(grid, dates, actions);
@@ -1609,7 +1692,7 @@
     const dates = document.createElement("p");
     dates.className = "academic-help";
     dates.textContent =
-      `Session period: ${formatAcademicDate(session.startDate)} – ${formatAcademicDate(session.endDate)}`;
+      `Session period: ${formatAcademicDate(session.startDate)} â€“ ${formatAcademicDate(session.endDate)}`;
 
     const termsHeading = document.createElement("h4");
     termsHeading.className = "academic-terms-title";
@@ -2046,7 +2129,7 @@
         const id = item._id || item.id;
         const row = document.createElement("tr");
 
-        const codeCell = createElement("td", "", item.code || "—");
+        const codeCell = createElement("td", "", item.code || "â€”");
         const englishCell = document.createElement("td");
         englishCell.appendChild(createElement("strong", "", structureName(item.name)));
 
@@ -2057,7 +2140,7 @@
           arabicName.lang = "ar";
           arabicCell.appendChild(arabicName);
         } else {
-          arabicCell.textContent = "—";
+          arabicCell.textContent = "â€”";
         }
 
         const statusCell = document.createElement("td");
@@ -2157,7 +2240,7 @@
     selectedSectionId = sectionId;
     classManagement.hidden = false;
     document.getElementById("class-section-heading").textContent =
-      `Classes — ${section.code || structureName(section.name)}`;
+      `Classes â€” ${section.code || structureName(section.name)}`;
     classList.replaceChildren(createElement("div", "portal-loading", "Loading classes..."));
 
     try {
@@ -2430,7 +2513,7 @@
 
       if (refreshButton) {
         refreshButton.disabled = false;
-        refreshButton.textContent = "↻ Refresh";
+        refreshButton.textContent = "â†» Refresh";
       }
     }
   }
@@ -2483,3 +2566,4 @@
 
   loadCurrentUser();
 })();
+

@@ -1,60 +1,42 @@
+(() => {
+  const form = document.getElementById('forgot-password-form');
+  const emailInput = document.getElementById('forgotpassword-email');
+  const button = document.getElementById('forgotpassword-submitbtn');
+  const message = document.getElementById('forgot-password-message');
 
-const baseUrl = window.APP_CONFIG.apiBaseUrl
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-const forgotPasswordEmail = document.getElementById("forgotpassword-email");
-const forgotPasswordSubmitBtn = document.getElementById("forgotpassword-submitbtn");
+    const email = emailInput.value.trim();
 
-const forgotPassword = (userData) => {
-    let errorMsg;
-    axios
-        .post(`${baseUrl}/user/forgotPassword`, userData)
-        .then(function (response) {
-            Swal.fire({
-                icon: "success",
-                title: "Check Your Mail",
-                text: response.data,
-            });
-        })
-        .catch(function (error) {
-            if (error.response) {
-              // The request was made and the server responded with a status code
-              // that falls out of the range of 2xx
-              console.log(error.response.data);
-              console.log(error.response.status);
-              console.log(error.response.headers);
-              errorMsg = error.response.data.message
-            } else if (error.request) {
-              // The request was made but no response was received
-              // `error.request` is an instance of XMLHttpRequest in the browser and an instance of
-              // http.ClientRequest in node.js
-              console.log(error.request);
-              errorMsg = "Network Error"
-            } else {
-              // Something happened in setting up the request that triggered an Error
-              console.log('Error', error.message);
-              errorMsg = error.message
-            }
-
-            Swal.fire({
-                icon: "error",
-                title: "Error Processing Input",
-                text:  errorMsg
-            });
-        });
-};
-
-forgotPasswordSubmitBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    const email = forgotPasswordEmail.value.trim();
-    if (!email) {
-        Swal.fire({
-            icon: "warning",
-            title: "Email Required",
-            text: "Please enter your email address."
-        });
-        return;
+    if (!email || !emailInput.checkValidity()) {
+      emailInput.reportValidity();
+      return;
     }
-    const formData = { email };
-    forgotPassword(formData);
-});
 
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    message.textContent = '';
+    message.className = 'recovery-message';
+
+    try {
+      const response = await axios.post(
+        `${window.APP_CONFIG.apiBaseUrl}/auth/forgot-password`,
+        { email }
+      );
+
+      message.textContent = response.data.message ||
+        'If an active account exists with that email address, a reset link will be sent shortly.';
+      message.classList.add('recovery-success');
+      emailInput.value = '';
+    } catch (error) {
+      message.textContent =
+        error.response?.data?.message ||
+        'We could not process your request right now. Please try again later.';
+      message.classList.add('recovery-error');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send Reset Link';
+    }
+  });
+})();

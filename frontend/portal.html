@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -24,10 +24,10 @@
 
       <div class="portal-header-actions">
         <button id="refresh-profile-btn" class="btn portal-refresh" type="button">
-          ↻ Refresh
+          â†» Refresh
         </button>
         <button id="logout-btn" class="btn portal-logout" type="button">
-          <span aria-hidden="true">↗</span> Sign Out
+          <span aria-hidden="true">â†—</span> Sign Out
         </button>
       </div>
     </div>
@@ -39,7 +39,7 @@
         <span class="portal-sidebar-kicker">MAIN MENU</span>
         <button class="portal-menu-toggle" id="portal-menu-toggle"
                 type="button" aria-expanded="true" aria-controls="portal-navigation">
-          <span aria-hidden="true">☰</span>
+          <span aria-hidden="true">â˜°</span>
           <span class="visually-hidden">Toggle navigation</span>
         </button>
       </div>
@@ -47,7 +47,7 @@
       <nav id="portal-navigation" class="portal-navigation">
         <a class="portal-nav-link active" href="#dashboard"
            data-portal-target="dashboard" aria-current="page">
-          <span class="portal-nav-icon" aria-hidden="true">⌂</span>
+          <span class="portal-nav-icon" aria-hidden="true">âŒ‚</span>
           <span>Dashboard</span>
         </a>
 
@@ -55,7 +55,7 @@
           <span class="portal-nav-group-label">PROGRAMME ADMINISTRATION</span>
           <a class="portal-nav-link" href="#academic-management"
              data-portal-target="academic-management">
-            <span class="portal-nav-icon" aria-hidden="true">▦</span>
+            <span class="portal-nav-icon" aria-hidden="true">â–¦</span>
             <span>Programmes & Structure</span>
           </a>
         </div>
@@ -64,7 +64,7 @@
           <span class="portal-nav-group-label">SCHOOL ADMINISTRATION</span>
           <a class="portal-nav-link" href="#central-administration"
              data-portal-target="central-administration">
-            <span class="portal-nav-icon" aria-hidden="true">◆</span>
+            <span class="portal-nav-icon" aria-hidden="true">â—†</span>
             <span>Central Administration</span>
           </a>
         </div>
@@ -77,7 +77,7 @@
     <section id="dashboard-view" class="portal-view">
     <section class="portal-welcome">
       <div>
-        <span class="portal-eyebrow">RIYAD SALIHEEN • MY ACCOUNT</span>
+        <span class="portal-eyebrow">RIYAD SALIHEEN â€¢ MY ACCOUNT</span>
         <h1>Welcome, <span id="user-name">...</span></h1>
         <p>Access the workspaces and services assigned to your account.</p>
       </div>
@@ -120,6 +120,29 @@
           <strong id="profile-refresh-time">Not yet refreshed</strong>
         </article>
       </div>
+
+      <section class="email-verification-panel" aria-labelledby="email-verification-heading">
+        <div class="email-verification-copy">
+          <span class="portal-eyebrow">ACCOUNT SECURITY</span>
+          <h3 id="email-verification-heading">Email Address Verification</h3>
+          <p id="email-verification-status" aria-live="polite">
+            Checking your email verification status...
+          </p>
+        </div>
+        <form id="email-verification-form" class="email-verification-form">
+          <label for="account-email-input">Email address</label>
+          <input id="account-email-input" name="email" type="email"
+            maxlength="254" autocomplete="email"
+            placeholder="Enter an email address" required>
+          <button id="email-verification-submit" type="submit">
+            Send verification link
+          </button>
+        </form>
+        <p class="email-verification-note">
+          Your username and password will not change. Your new email becomes
+          active only after you verify it using the link sent to that address.
+        </p>
+      </section>
     </section>
 
     <section class="portal-section assignment-section" aria-labelledby="assignment-heading">
@@ -237,7 +260,7 @@
             <p class="academic-help">Select a programme to view its sessions and manage individual terms.</p>
           </div>
           <button id="academic-refresh-sessions" class="btn portal-refresh" type="button">
-            ↻ Refresh Sessions
+            â†» Refresh Sessions
           </button>
         </div>
 
@@ -249,7 +272,7 @@
           <div class="academic-session-heading">
             <div>
               <h3>Programme Structure</h3>
-              <p class="academic-help">Build the hierarchy: Programme → Sections → Classes. No records are deleted; use status controls when a structure is no longer in use.</p>
+              <p class="academic-help">Build the hierarchy: Programme â†’ Sections â†’ Classes. No records are deleted; use status controls when a structure is no longer in use.</p>
             </div>
           </div>
 
@@ -267,7 +290,7 @@
                 </div>
                 <div>
                   <label for="section-name-ar">Arabic name</label>
-                  <input id="section-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl" placeholder="الاسم بالعربية">
+                  <input id="section-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl" placeholder="Ø§Ù„Ø§Ø³Ù… Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©">
                 </div>
               </div>
               <div class="structure-form-actions">
@@ -300,7 +323,7 @@
                 </div>
                 <div>
                   <label for="class-name-ar">Arabic name</label>
-                  <input id="class-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl" placeholder="الاسم بالعربية">
+                  <input id="class-name-ar" name="nameArabic" class="form-control" maxlength="150" dir="rtl" placeholder="Ø§Ù„Ø§Ø³Ù… Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©">
                 </div>
               </div>
               <div class="structure-form-actions">
@@ -417,7 +440,7 @@
           <p class="academic-help">Review and manage registered school programmes.</p>
         </div>
         <button id="programme-refresh" class="btn portal-refresh" type="button">
-          ↻ Refresh
+          â†» Refresh
         </button>
       </div>
 
@@ -453,7 +476,7 @@
 
   <footer class="portal-footer">
     <div class="container">
-      <span>© <span id="copyright-year"></span> Riyad Saliheen School of Arabic and Islamic Studies</span>
+      <span>Â© <span id="copyright-year"></span> Riyad Saliheen School of Arabic and Islamic Studies</span>
       <span>RIYAD SALIHEEN Secure School Portal</span>
     </div>
   </footer>
@@ -464,3 +487,4 @@
   <script src="./js/portal.js"></script>
 </body>
 </html>
+

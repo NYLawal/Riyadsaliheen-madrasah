@@ -1,5 +1,5 @@
 /* =========================================
-   RIYAD SALIHEEN — AUTHENTICATION
+   RIYAD SALIHEEN â€” AUTHENTICATION
    Desktop split-screen design
 ========================================= */
 
@@ -590,4 +590,108 @@ body.reset-password-page .login-space .group .button:disabled { opacity: .62; }
 @media (max-width: 420px) {
   body.forgot-password-page .login-snip,
   body.reset-password-page .login-snip { padding: 28px 21px 25px; }
+}
+
+/* RIYAD PASSWORD RECOVERY STYLES */
+body.recovery-page .login-box {
+  width: 100%;
+  max-width: 560px;
+  min-height: 0;
+}
+
+body.recovery-page .login-snip {
+  padding: 38px 42px;
+}
+
+body.recovery-page .auth-intro {
+  display: block;
+  margin-bottom: 25px;
+}
+
+body.recovery-page .auth-intro h1 {
+  margin-bottom: 10px;
+  font-size: 1.75rem;
+  font-weight: 750;
+}
+
+body.recovery-page .auth-intro p {
+  color: var(--auth-muted, #68766d);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+body.recovery-page .login-space {
+  min-height: 0;
+  margin-top: 0;
+}
+
+body.recovery-page .login-space .group {
+  margin-bottom: 18px;
+}
+
+body.recovery-page .login-space .group .button {
+  width: 100%;
+  border: 1px solid var(--auth-green, #176b45);
+  border-radius: 6px;
+  background: var(--auth-green, #176b45);
+  color: #fff;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+
+body.recovery-page .login-space .group .button:hover {
+  background: #102c20;
+  transform: translateY(-1px);
+}
+
+body.recovery-page .login-space .group .button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+  transform: none;
+}
+
+body.recovery-page .recovery-message {
+  min-height: 1.4em;
+  margin: 8px 0 14px;
+  font-size: .84rem;
+  line-height: 1.6;
+}
+
+body.recovery-page .recovery-success {
+  color: #176b45;
+}
+
+body.recovery-page .recovery-error {
+  color: #a83232;
+}
+
+body.recovery-page .recovery-guidance {
+  color: var(--auth-muted, #68766d);
+  font-size: .78rem;
+}
+
+body.recovery-page .auth-back-link {
+  margin-top: 18px;
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+body.recovery-page .auth-back-link a {
+  color: var(--auth-green, #176b45);
+  text-decoration: none;
+}
+
+body.recovery-page .auth-back-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 575.98px) {
+  body.recovery-page .login-snip {
+    padding: 27px 21px;
+  }
+
+  body.recovery-page .auth-intro h1 {
+    font-size: 1.5rem;
+  }
 }
